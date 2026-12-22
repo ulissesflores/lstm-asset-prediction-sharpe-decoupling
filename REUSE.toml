@@ -47,3 +47,14 @@ path = "assets/brand/lab-lockup-*.png"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Codex Hash Ltda."
 SPDX-License-Identifier = "LicenseRef-Codex-Hash-mark"
+
+[[annotations]]
+# Community-health files: the Contributor Covenant text (CC BY 4.0, Coraline Ada Ehmke) and our own forms and translations.
+path = [
+  "CODE_OF_CONDUCT.md",
+  "docs/community/**",
+  ".github/PULL_REQUEST_TEMPLATE.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2014 Coraline Ada Ehmke", "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"]
+SPDX-License-Identifier = "CC-BY-4.0"

@@ -1,5 +1,7 @@
 # Contributing
 
+**English** · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)
+
 This package records two experiments that have already run, so most of it cannot change: the
 files under `part2/` are the bytes that were hashed and timestamped, and any edit breaks their
 proof.
@@ -26,3 +28,5 @@ Useful contributions:
 
 Code follows `ruff` (line length 100, numpy docstrings) and `interrogate` at 100%. Commits are
 signed. Security and privacy reports: see [SECURITY.md](SECURITY.md).
+
+Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
