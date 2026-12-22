@@ -67,8 +67,7 @@ nell'articolo.
    bootstrap e uno studio di stabilità con 20 semi.
 3. **Un'anatomia misurata della distanza tra accuratezza e rendimento.** In questa riesecuzione, l'unità del MAPE da sola
    inverte l'ordinamento tra i due asset; lo studio originale aveva letto il suo ordinamento normalizzato come
-   "criptovaluta più prevedibile di un'azione blue-chip", e se l'unità spieghi anche quell'ordinamento storico non si
-   decide senza i suoi vettori di previsione, che non sono disponibili. L'articolo lo presenta come un'istanza di un principio già formalizzato nella letteratura sulla
+   "criptovaluta più prevedibile di un'azione blue-chip", e i MAPE esatti in prezzo di quell'ordinamento storico non si recuperano senza i suoi vettori di previsione, che non sono disponibili; sotto l'ipotesi documentata di stessi giorni di test e stesso minimo di addestramento, i MAPE normalizzati archiviati implicano che anche Bitcoin avesse il MAPE più basso in prezzo. L'articolo lo presenta come un'istanza di un principio già formalizzato nella letteratura sulla
    valutazione delle previsioni, non come un principio nuovo; il contributo è confermativo e un'autoverifica.
 4. **Un secondo test sotto regole fissate prima di eseguire (Parte II).** Un protocollo che dice che cosa
    confermerebbe e che cosa confuterebbe ciascuna affermazione ha ricevuto hash e marca temporale esterna prima che
@@ -192,7 +191,7 @@ la distorsione relativa media di livello.
 | Affermazione | Criterio di conferma | Risultato | Verdetto |
 |---|---|---|---|
 | C1. Il rapporto ρ della LSTM di livello segue la mediana di *w*, calcolata con i soli prezzi (53 serie dello strato «libero»: rapporto massimo/minimo di almeno 1.10, che include USDT/USD) | correlazione di rango di almeno 0.90 | 0.97, intervallo al 95% [0.94, 0.97] | confermata |
-| C2. La condizione di discordanza classifica tutte le coppie | tutte le coppie | 12320 su 12320 | confermata |
+| C2. La condizione di discordanza classifica tutte le coppie | tutte le coppie | 12320 su 12320 | identità, verificata nel codice |
 | C3. All'interno di ciascuna classe, l'errore in prezzo della LSTM di livello segue quello della passeggiata casuale | correlazione di rango di almeno 0.80 nelle tre classi | 0.77, 0.99, 0.68 | non conclusiva |
 | P4. La LSTM di livello non batte la passeggiata casuale in nessuna serie | *S* pari a zero o inferiore in tutte le 56 | nessuna serie con *S* positivo | confermata |
 | P5. Con lo scalatore riadattato a ogni fold, il collasso di livello su BTC si riduce | *B* sotto 0.0366 in valore assoluto e *S* sopra -4.4425 | 0.0017 e -1.03 (le 551 date di test della Parte I); 0.0028 e -1.20 (i 799 giorni di calendario dello stesso intervallo) | confermata |

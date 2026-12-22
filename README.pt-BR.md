@@ -66,8 +66,7 @@ números impressos no artigo contra os artefatos congelados. As figuras têm ró
    estabilidade com 20 sementes.
 3. **Uma anatomia medida da distância entre acurácia e retorno.** Nesta reexecução, a unidade do MAPE sozinha inverte
    o ordenamento entre os dois ativos; o estudo original leu o ordenamento normalizado como "criptoativo mais previsível
-   que uma ação blue-chip", e se a unidade também explica esse ordenamento histórico não se decide sem os vetores de
-   previsão dele, que não estão disponíveis.
+   que uma ação blue-chip", e os MAPE exatos em preço desse ordenamento histórico não se recuperam sem os vetores de previsão dele, que não estão disponíveis; sob a hipótese documentada de mesmos dias de teste e mesmo mínimo de treino, os MAPE normalizados arquivados implicam que o Bitcoin também tinha o menor MAPE em preço.
    O artigo apresenta isso como uma instância de um princípio já formalizado na literatura de avaliação de previsões, não
    como um princípio novo; a contribuição é confirmatória e uma autoauditoria.
 4. **Um segundo teste sob regras fixadas antes de rodar (Parte II).** Um protocolo que diz o que confirmaria e o que
@@ -188,7 +187,7 @@ razão entre o MAPE normalizado e o MAPE em preço de uma série, *S* = 1 - MAE 
 | Afirmação | Critério para confirmar | Resultado | Veredito |
 |---|---|---|---|
 | C1. A razão ρ da LSTM de nível segue a mediana de *w*, calculada só com preços (53 séries do estrato "livre": razão máximo/mínimo de ao menos 1.10, o que inclui USDT/USD) | correlação de postos de ao menos 0.90 | 0.97, intervalo de 95% [0.94, 0.97] | confirma |
-| C2. A condição de discordância classifica todos os pares | todos os pares | 12320 de 12320 | confirma |
+| C2. A condição de discordância classifica todos os pares | todos os pares | 12320 de 12320 | identidade, verificada no código |
 | C3. Dentro de cada classe, o erro em preço da LSTM de nível acompanha o do passeio aleatório | correlação de postos de ao menos 0.80 nas três classes | 0.77, 0.99, 0.68 | inconclusivo |
 | P4. A LSTM de nível não ganha do passeio aleatório em nenhuma série | *S* igual a zero ou menor nas 56 | nenhuma série com *S* positivo | confirma |
 | P5. Com o escalonador reajustado a cada dobra, o colapso de nível no BTC diminui | *B* abaixo de 0.0366 em módulo e *S* acima de -4.4425 | 0.0017 e -1.03 (as 551 datas de teste da Parte I); 0.0028 e -1.20 (os 799 dias corridos do mesmo intervalo) | confirma |

@@ -66,8 +66,7 @@ which also checks the numbers printed in the paper against the frozen artifacts.
    study.
 3. **A measured anatomy of the gap between accuracy and return.** In this re-execution the unit of the MAPE alone reverses
    the ordering between the two assets; the original study read its normalized ordering as "cryptocurrency more
-   predictable than a blue-chip stock", and whether the unit also explains that historical ordering cannot be settled
-   without its prediction vectors, which are not available. The paper presents this as one instance of a principle already formalized in the forecast-evaluation
+   predictable than a blue-chip stock", and the exact price MAPEs of that historical ordering cannot be recovered without its prediction vectors, which are not available; under the documented same-test-days and same-scaler-minimum assumption, the archived normalized MAPEs imply that Bitcoin also had the lower price MAPE. The paper presents this as one instance of a principle already formalized in the forecast-evaluation
    literature, not as a new principle; the contribution is confirmatory and a self-audit.
 4. **A second test under rules fixed before running (Part II).** A protocol that states what would confirm and what
    would refute each claim was hashed and externally timestamped before any forecast existed, and then run on 56
@@ -188,7 +187,7 @@ less means the forecaster does not win), and *B* is the mean relative level bias
 | Claim | Criterion to confirm | Result | Verdict |
 |---|---|---|---|
 | C1. The ratio ρ of the level LSTM follows the median of *w*, computed from prices alone (53 series of the "free" stratum: maximum-to-minimum ratio of at least 1.10, which includes USDT/USD) | rank correlation of at least 0.90 | 0.97, 95% interval [0.94, 0.97] | confirmed |
-| C2. The discordance condition classifies every pair | all pairs | 12320 of 12320 | confirmed |
+| C2. The discordance condition classifies every pair | all pairs | 12320 of 12320 | identity, verified in the code |
 | C3. Within each class, the price error of the level LSTM follows that of the random walk | rank correlation of at least 0.80 in the three classes | 0.77, 0.99, 0.68 | inconclusive |
 | P4. The level LSTM beats the random walk in no series | *S* of zero or less in all 56 | no series with positive *S* | confirmed |
 | P5. With the scaler refitted at every fold, the level collapse on BTC shrinks | absolute *B* below 0.0366 and *S* above -4.4425 | 0.0017 and -1.03 (the 551 test dates of Part I); 0.0028 and -1.20 (the 799 calendar days of the same span) | confirmed |

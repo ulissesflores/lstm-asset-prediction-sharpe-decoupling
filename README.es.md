@@ -67,8 +67,7 @@ artículo.
    bootstrap y un estudio de estabilidad con 20 semillas.
 3. **Una anatomía medida de la distancia entre precisión y retorno.** En esta reejecución, la unidad del MAPE por sí sola
    invierte el orden entre los dos activos; el estudio original leyó su orden normalizado como "criptoactivo más
-   predecible que una acción blue-chip", y si la unidad también explica ese orden histórico no se decide sin sus
-   vectores de predicción, que no están disponibles. El artículo lo presenta como una instancia de un principio ya formalizado en la literatura de evaluación de
+   predecible que una acción blue-chip", y los MAPE exactos en precio de ese orden histórico no se recuperan sin sus vectores de predicción, que no están disponibles; bajo la hipótesis documentada de mismos días de prueba y mismo mínimo de entrenamiento, los MAPE normalizados archivados implican que Bitcoin también tenía el menor MAPE en precio. El artículo lo presenta como una instancia de un principio ya formalizado en la literatura de evaluación de
    pronósticos, no como un principio nuevo; la contribución es confirmatoria y una autoauditoría.
 4. **Una segunda prueba bajo reglas fijadas antes de ejecutar (Parte II).** Un protocolo que dice qué confirmaría y
    qué refutaría cada afirmación recibió hash y sello externo de fecha antes de que existiera pronóstico alguno, y
@@ -192,7 +191,7 @@ es el sesgo relativo medio de nivel.
 | Afirmación | Criterio para confirmar | Resultado | Veredicto |
 |---|---|---|---|
 | C1. La razón ρ de la LSTM de nivel sigue la mediana de *w*, calculada solo con precios (53 series del estrato «libre»: razón máximo/mínimo de al menos 1.10, que incluye USDT/USD) | correlación de rangos de al menos 0.90 | 0.97, intervalo del 95% [0.94, 0.97] | confirma |
-| C2. La condición de discordancia clasifica todos los pares | todos los pares | 12320 de 12320 | confirma |
+| C2. La condición de discordancia clasifica todos los pares | todos los pares | 12320 de 12320 | identidad, verificada en el código |
 | C3. Dentro de cada clase, el error en precio de la LSTM de nivel sigue al del paseo aleatorio | correlación de rangos de al menos 0.80 en las tres clases | 0.77, 0.99, 0.68 | no concluyente |
 | P4. La LSTM de nivel no le gana al paseo aleatorio en ninguna serie | *S* igual a cero o menor en las 56 | ninguna serie con *S* positivo | confirma |
 | P5. Con el escalador reajustado en cada pliegue, el colapso de nivel en BTC disminuye | *B* por debajo de 0.0366 en valor absoluto y *S* por encima de -4.4425 | 0.0017 y -1.03 (las 551 fechas de prueba de la Parte I); 0.0028 y -1.20 (los 799 días naturales del mismo intervalo) | confirma |

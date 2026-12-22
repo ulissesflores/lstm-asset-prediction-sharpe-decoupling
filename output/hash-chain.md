@@ -1,6 +1,6 @@
 # Hash chain
 
-chain_hash: `406a2b11f46e8383645d9f3ce20cb34398eab54a7a71b600c9cb685949299971` (197 files)
+chain_hash: `a29308b308fa5fdc564b9a0157693a1977cc79a0b7bbe61ea712c282632645bd` (197 files)
 
 Verify: `python make_provenance.py --verify`
 
