@@ -814,6 +814,7 @@ def test_c3_crypto_rank_correlation_without_tether():
     crypto = table[table["classe"] == "cripto"]
 
     def rho(frame):
+        """Return the number of series and the rank correlation of RW and LN price MAPE."""
         wide = frame.pivot(index="serie", columns="previsor", values="mape")
         return len(wide), float(wide["RW"].rank().corr(wide["LN"].rank()))
 
