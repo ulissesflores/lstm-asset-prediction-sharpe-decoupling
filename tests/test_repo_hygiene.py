@@ -68,14 +68,15 @@ def test_no_forbidden_file_in_the_tree():
     assert not found, found
 
 
-def test_no_article_pdf_or_docx_before_the_doi():
-    """The article PDF and DOCX enter the repository only with the DOI of the package."""
-    found = [
-        str(p.relative_to(ROOT))
+def test_article_pdf_and_docx_only_under_docs_paper():
+    """The article PDF and DOCX are distributed only as docs/paper/paper-final.* with the DOI."""
+    found = sorted(
+        p.relative_to(ROOT).as_posix()
         for p in _files()
         if p.suffix.lower() in {".pdf", ".docx"} and "docs" in p.relative_to(ROOT).parts
-    ]
-    assert not found, found
+    )
+    assert found == ["docs/paper/paper-final.docx", "docs/paper/paper-final.pdf"], found
+    assert (ROOT / "docs/paper/paper-final.pdf").read_bytes()[:5] == b"%PDF-"
 
 
 def test_no_personal_absolute_path_in_files_written_for_the_package():

@@ -44,14 +44,14 @@
 
 ## L'articolo
 
-L'articolo alla base di questo repository (in portoghese, con abstract in inglese) non è distribuito in questa versione.
+L'articolo alla base di questo repository (in portoghese, con abstract in inglese) è distribuito in [`docs/paper/`](docs/paper/) (PDF e DOCX), con il DOI del proprio record: https://doi.org/10.5281/zenodo.25532922.
 Ogni numero di due o più cifre citato in questa pagina (verificato come insieme, non riga per riga) è elencato, con l'espressione dell'artefatto che lo calcola, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), che
 verifica anche i numeri stampati nell'articolo rispetto agli artefatti congelati. Le figure hanno etichette in portoghese, come
 nell'articolo.
 
 | Edizione | Stato |
 |---|---|
-| Portoghese (Brasile), originale: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Definitiva; il suo PDF entra in questo repository insieme al DOI di questo pacchetto |
+| Portoghese (Brasile), originale: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Definitiva; PDF e DOCX in `docs/paper/`, DOI https://doi.org/10.5281/zenodo.25532922 |
 | Inglese, spagnolo, italiano, ebraico | Nessuna edizione in queste lingue fa parte di questo pacchetto |
 
 ## Che cosa apporta questo lavoro
@@ -338,11 +338,12 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brasi
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
   version = {1.0.0},
+  doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
 ```
 
-Per questa versione non è stato emesso alcun identificatore persistente; citare l'URL e la versione. Vedi anche
+Citare il DOI di concetto, che punta sempre alla versione più recente: https://doi.org/10.5281/zenodo.25532860. Vedi anche
 [`CITATION.cff`](CITATION.cff).
 
 ## Licenza

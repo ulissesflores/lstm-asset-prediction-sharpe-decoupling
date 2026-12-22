@@ -10,8 +10,6 @@ venv/
 .track2/
 
 # The article PDF and DOCX enter only with the DOI (the Zenodo deposit is permanent)
-docs/**/*.pdf
-docs/**/*.docx
 
 # Provider price data that is not redistributed (see data/README.md): MSFT (Yahoo Finance)
 # and BTC (CoinMarketCap terms forbid redistribution; the CC0 label on Kaggle does not cure it)
@@ -51,5 +49,3 @@ part2/parte-ii/saida/logs/*
 part2/dados-parte-ii/cripto-kaggle/
 part2/dados-parte-ii/*.log
 
-# The article folder (PDF, DOCX and working files) never enters the repository
-docs/paper/

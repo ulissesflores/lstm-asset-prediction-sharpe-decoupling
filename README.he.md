@@ -44,13 +44,13 @@
 
 ## המאמר
 
-המאמר שעומד מאחורי המאגר הזה (בפורטוגזית, עם תקציר באנגלית) אינו מופץ בגרסה זו. כל מספר בן שתי ספרות או יותר שמצוטט בעמוד הזה (נבדק כקבוצה, לא שורה אחר שורה) רשום, עם ביטוי התוצר שמחשב אותו,
+המאמר שעומד מאחורי המאגר הזה (בפורטוגזית, עם תקציר באנגלית) מופץ ב-[`docs/paper/`](docs/paper/) (PDF ו-DOCX), עם ה-DOI של הרשומה שלו: https://doi.org/10.5281/zenodo.25532922. כל מספר בן שתי ספרות או יותר שמצוטט בעמוד הזה (נבדק כקבוצה, לא שורה אחר שורה) רשום, עם ביטוי התוצר שמחשב אותו,
 ב-[`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) ו-[`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), שגם בודק את המספרים המודפסים במאמר מול התוצרים הקפואים.
 לאיורים יש תוויות בפורטוגזית, כמו במאמר.
 
 | מהדורה | מצב |
 |---|---|
-| פורטוגזית (ברזיל), המקור: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | סופית; קובץ ה-PDF שלה ייכנס למאגר הזה יחד עם ה-DOI של החבילה |
+| פורטוגזית (ברזיל), המקור: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | סופית; PDF ו-DOCX ב-`docs/paper/`, DOI https://doi.org/10.5281/zenodo.25532922 |
 | אנגלית, ספרדית, איטלקית, עברית | אף מהדורה בשפות אלה אינה חלק מהחבילה הזו |
 
 ## מה העבודה הזו תורמת
@@ -316,11 +316,12 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., בר�
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
   version = {1.0.0},
+  doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
 ```
 
-לא הונפק מזהה קבוע לגרסה זו; יש לצטט את הכתובת ואת הגרסה. ראו גם [`CITATION.cff`](CITATION.cff).
+יש לצטט את ה-DOI של המושג, שמפנה תמיד לגרסה האחרונה: https://doi.org/10.5281/zenodo.25532860. ראו גם [`CITATION.cff`](CITATION.cff).
 
 ## רישיון
 

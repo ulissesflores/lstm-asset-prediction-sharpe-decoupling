@@ -44,13 +44,13 @@
 
 ## The paper
 
-The paper behind this repository (Portuguese, with an English abstract) is not distributed in this version.
+The paper behind this repository (Portuguese, with an English abstract) is distributed in [`docs/paper/`](docs/paper/) (PDF and DOCX), with the DOI of its own record: https://doi.org/10.5281/zenodo.25532922.
 Every number of two or more digits quoted on this page (checked as a set, not row by row) is listed, with the artifact expression that computes it, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) and [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py),
 which also checks the numbers printed in the paper against the frozen artifacts. The figures carry Portuguese labels, as in the paper.
 
 | Edition | Status |
 |---|---|
-| Portuguese (Brazil), original: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Final; its PDF enters this repository together with the DOI of this package |
+| Portuguese (Brazil), original: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Final; PDF and DOCX in `docs/paper/`, DOI https://doi.org/10.5281/zenodo.25532922 |
 | English, Spanish, Italian, Hebrew | No edition in these languages is part of this package |
 
 ## What this contributes
@@ -336,11 +336,12 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brazi
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
   version = {1.0.0},
+  doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
 ```
 
-No persistent identifier has been issued for this version; cite the URL and the version. See also
+Cite the concept DOI, which always resolves to the latest version: https://doi.org/10.5281/zenodo.25532860. See also
 [`CITATION.cff`](CITATION.cff).
 
 ## License

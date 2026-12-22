@@ -44,14 +44,14 @@
 
 ## El artículo
 
-El artículo detrás de este repositorio (en portugués, con resumen en inglés) no se distribuye en esta versión. Todo
+El artículo detrás de este repositorio (en portugués, con resumen en inglés) se distribuye en [`docs/paper/`](docs/paper/) (PDF y DOCX), con el DOI de su propio registro: https://doi.org/10.5281/zenodo.25532922. Todo
 número de dos o más dígitos citado en esta página (comprobado como conjunto, no fila a fila) figura, con la expresión del artefacto que lo calcula, en [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) y [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que también
 comprueba los números impresos en el artículo frente a los artefactos congelados. Las figuras llevan etiquetas en portugués, como en el
 artículo.
 
 | Edición | Estado |
 |---|---|
-| Portugués (Brasil), original: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Final; su PDF entra en este repositorio junto con el DOI de este paquete |
+| Portugués (Brasil), original: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Final; PDF y DOCX en `docs/paper/`, DOI https://doi.org/10.5281/zenodo.25532922 |
 | Inglés, español, italiano, hebreo | Ninguna edición en esos idiomas forma parte de este paquete |
 
 ## Qué aporta este trabajo
@@ -340,11 +340,12 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brasi
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
   version = {1.0.0},
+  doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
 ```
 
-No se ha emitido ningún identificador persistente para esta versión; cite la URL y la versión. Véase también
+Cite el DOI de concepto, que siempre apunta a la versión más reciente: https://doi.org/10.5281/zenodo.25532860. Véase también
 [`CITATION.cff`](CITATION.cff).
 
 ## Licencia
