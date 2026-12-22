@@ -384,6 +384,20 @@ def test_archival_gap_is_more_extreme_than_every_paired_retraining_gap():
     assert len(gaps) == 20
 
 
+def test_network_price_mape_multiple_of_naive_across_seeds():
+    """Across 20 seeds the network's price MAPE is 3.0-4.3x (BTC), 5.8-11.0x (MSFT) the naive's."""
+    naive = pd.read_csv(ROOT / "output" / "tables" / "summary_metrics.csv").set_index("Ativo")[
+        "MAPE_naive_price_pct"
+    ]
+    table = pd.read_csv(ROOT / "output" / "tables" / "multiseed_metrics.csv")
+    expected = {"BTC": (3.0, 4.3), "MSFT": (5.8, 11.0)}
+    for asset, (low, high) in expected.items():
+        ratio = table[table["asset"] == asset]["mape_price_pct"] / naive[asset]
+        assert len(ratio) == 20
+        assert round(float(ratio.min()), 1) == low
+        assert round(float(ratio.max()), 1) == high
+
+
 def test_every_seed_sharpe_inside_seed42_interval():
     """Each of the 20 seeds' long-short Sharpe lies inside the seed-42 block-bootstrap interval."""
     results = json.loads((ROOT / "output" / "results.json").read_text(encoding="utf-8"))
