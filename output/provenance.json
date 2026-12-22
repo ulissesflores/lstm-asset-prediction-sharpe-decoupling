@@ -1,5 +1,5 @@
 {
- "chain_hash": "f7350d48a2f39122f473e8c610794a25d6e6b0d6de6111e1c5fd8ad1d09a8ffa",
+ "chain_hash": "685a84d0ade822cdff92eee3b6bc40484703f2300d7aef600e88578504ed774b",
  "n_files": 195,
  "files": [
   {
@@ -92,7 +92,7 @@
   },
   {
    "file": "README.pt-BR.md",
-   "sha256": "9644412c894aa3f6b59404a46399011246119486afe4bab03558b9f49dbe5d1a"
+   "sha256": "cdec1f8c8716a2ebca9280460d3bd65524694ac0a72b4294123fe9ecfddac8c3"
   },
   {
    "file": "REPRODUCIBILITY.md",
@@ -296,7 +296,7 @@
   },
   {
    "file": "manifest/SHA256SUMS.txt",
-   "sha256": "ce71046e5df63a4cbbeb830dfcf9469559af2251032bee65b29bb3de07197b78"
+   "sha256": "c86334b0248b8c0ac6f7b21a99b9cdb2f8c7b9d62d33db539e3ad60058bf160b"
   },
   {
    "file": "manifest/SOURCE-2025.sha256",
