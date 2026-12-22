@@ -1,0 +1,5 @@
+Provider price data. The author grants no licence to the price values of Bitcoin (BTC-USD) and Microsoft (MSFT)
+that remain in the files annotated with this identifier (see NOTICE). They are data of their providers
+(CoinMarketCap through the Kaggle dataset, and Yahoo Finance through yfinance) and remain subject to the
+providers' terms. The author's own computations, text and layout in the same files are CC-BY-4.0 where REUSE.toml
+says so.

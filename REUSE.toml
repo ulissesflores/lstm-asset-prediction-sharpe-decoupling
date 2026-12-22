@@ -58,3 +58,23 @@ path = [
 precedence = "aggregate"
 SPDX-FileCopyrightText = ["2014 Coraline Ada Ehmke", "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"]
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# Files that plot or hold provider price values: NOTICE says the remaining price values are provider data,
+# outside the CC-BY-4.0 grant. The four figures are raster images of price curves; results.json holds the
+# author's own results and, besides them, four single provider prices (peak_analysis), so both licences are named.
+[[annotations]]
+path = [
+  "output/figures/fig2_btc_forecast_price.png",
+  "output/figures/fig3_msft_forecast_price.png",
+  "output/figures/fig5_cumulative_strategies.png",
+  "output/figures/fig6_persistence_zoom.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "LicenseRef-Provider-data"
+
+[[annotations]]
+path = "output/results.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-Provider-data"
