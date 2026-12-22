@@ -1,10 +1,10 @@
 {
- "chain_hash": "feec7553274d0ec36462570ac670a87969202439a214454a994924c16f36cc8a",
- "n_files": 213,
+ "chain_hash": "8dafebc17e32e216aeb02b8d8d7bfbe7fc50ab4dde71427f5b872e86c5fe57a6",
+ "n_files": 214,
  "files": [
   {
    "file": ".bestpractices.json",
-   "sha256": "e2ab0beaac63308fd2198d6ac7fb236c35d46df763d5fee85204383bcaff30cd"
+   "sha256": "7fc7f8be43906f8b348f33152b858fef07099b20b44efbbc799dd679e7516d29"
   },
   {
    "file": ".gitattributes",
@@ -104,23 +104,23 @@
   },
   {
    "file": "README.es.md",
-   "sha256": "c9f67feb23bd2560c3b003edeb04de17310d0c50ee63eb5b126577a89fc8ba05"
+   "sha256": "2fd96d789fa46ae31c4d5db225b07d8769fb2572509e506e720e8134cdbaed38"
   },
   {
    "file": "README.he.md",
-   "sha256": "44b1eb65d47eaebc4619e888b21ece89d2d40543778c71142f0e1da8732d8b4b"
+   "sha256": "7a1e94e7c5a36e603afe68304c2d4471a0281a4c9b80d5d8fa06ae83d364b103"
   },
   {
    "file": "README.it.md",
-   "sha256": "2e12130d02d2ef2e788917b0361c10737f98e332f55a48a386308c5e9e476c19"
+   "sha256": "7bef1748fa61e129fa871c1e6728d1b45b2b321a1a2b0e73e37487b028bb41e2"
   },
   {
    "file": "README.md",
-   "sha256": "aa94401dd974544924128f430f59fd43c35ce26afa692e5dca7b2e1a03b53db4"
+   "sha256": "ba487fb2a9a11bbafa77e4630fafb1d91dfb2ada4bb0534a2873061e25dfb629"
   },
   {
    "file": "README.pt-BR.md",
-   "sha256": "716565b8851d8601c6dadabd38b520e4f3650253d191b922ffc7862228f1856a"
+   "sha256": "e2f974abb9f91efd5d2ebf056afda6d860b07457101419da2fe0876ce971fbed"
   },
   {
    "file": "REPRODUCIBILITY.md",
@@ -319,6 +319,10 @@
    "sha256": "c7d3c56cb39147c7c974e4fa8a22412975e1beed38a20f15386a48ae96660349"
   },
   {
+   "file": "docs/adr/0009-best-practices-badge-and-the-seal.md",
+   "sha256": "0087f0e7780c1645d380093c618bcdfa9ccf8abd600a22c790838968bfe89c00"
+  },
+  {
    "file": "docs/code-reference.md",
    "sha256": "99dcb51f96d555d7c295281b0ba52e1c77b2ee149f13e8a59a1b8cf81f9a8915"
   },
@@ -360,7 +364,7 @@
   },
   {
    "file": "manifest/SHA256SUMS.txt",
-   "sha256": "5cf4ac2f58e418da194e22d63fc238bab0c1c45650a2355494211225ee935821"
+   "sha256": "2ccd27ae76caeabfb85356f44231c138a1c8a7df1d23ca6e20e3f01948d3bcd6"
   },
   {
    "file": "manifest/SOURCE-2025.sha256",
