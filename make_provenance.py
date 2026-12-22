@@ -73,11 +73,14 @@ EXCLUDED_DIRS = {
     ".venv",
     "venv",
 }
-EXCLUDED_PREFIXES = ("docs/paper/", "assets/demo/")
+# part2/repo is a link to the package root. Where a zip extractor or a system without symbolic
+# links turns it into a plain file or a copy of the whole package, it must not enter the seal.
+EXCLUDED_PREFIXES = ("docs/paper/", "assets/demo/", "part2/repo/")
 EXCLUDED_FILES = {
     ".DS_Store",
     "output/provenance.json",
     "output/hash-chain.md",
+    "part2/repo",
     # what .gitignore keeps out: provider price files a user may drop in
     "data/msft.csv",
     "data/msft_with_features.csv",
