@@ -18,7 +18,7 @@ points to the package root, so that every relative path written in the chain fil
 | `dados-parte-ii/` | Scripts that obtain the exchange-rate data and build the series list, the manifest of the raw files and the list of the 74 candidate series (unit factor computed from prices only) |
 | `parte-ii/*.py`, `parte-ii/testes/` | Execution code (`rodar.py`, `previsores.py`, `series.py`), evaluation code (`avaliar.py`), the checks written after the results (`conferencia_independente.py`, `p5_datas_parte_i.py`, `numeros_texto.py`) and the tests of the code |
 | `parte-ii/CADEIA-*.sha256`, `*.ots` | The hash chain: code -> forecasts -> results -> amendment 5 -> numbers quoted in the text, each link carrying the hash of the previous one, each with its timestamp receipt |
-| `parte-ii/saida/resultados/` | Result tables T-A to T-E, per series and per forecaster, and the secondary analyses |
+| `parte-ii/saida/resultados/` | Result tables T-A to T-E, per series and per forecaster, and the secondary analyses. The CSV tables are the authoritative representation of the p-values: the JSON tables are written at default precision and round some very small values to 0.0 (for example CHF/BRL, level LSTM: 2.98711335e-14 in the CSV, 0.0 in the JSON) |
 | `parte-ii/saida/texto/numeros-parte-ii.json` | The aggregates the paper quotes, derived from the result tables and from the P5 log `saida/logs/p5-datas-parte-i.txt` |
 
 ## What is not here, and why

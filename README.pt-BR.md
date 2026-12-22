@@ -216,8 +216,7 @@ da Parte I; as duas leituras satisfazem o critério e a diferença está registr
 
 Sem modelo algum, a unidade normalizada faz dos criptoativos a classe de menor erro, quando em preço o erro deles é de
 cinco a dez vezes o do câmbio. Nos oito previsores, 7357 das 12320 comparações entre duas séries são ordenadas pela
-unidade normalizada de modo oposto ao preço: 944 dos 1540 pares com o passeio aleatório e 859 com a LSTM de nível. A
-unidade normalizada fica indefinida em uma mediana de 3.7% dos dias (no máximo 19.1%), e 51 das 56 séries têm ao menos
+unidade normalizada de modo oposto ao preço: 944 dos 1540 pares com o passeio aleatório e 859 com a LSTM de nível. A regra que exclui os dias com valor normalizado de até 0.01 retira uma mediana de 3.7% dos dias (no máximo 19.1%), e 51 das 56 séries têm ao menos
 um dia assim.
 
 **Os sete previsores contra o passeio aleatório** (teste principal depois da correção de Holm sobre as 56 séries;
@@ -236,7 +235,7 @@ um dia assim.
 O ganho *S* da LSTM de nível vai de -2.50 a -0.20. O conjunto de confiança de modelos (análise secundária) mantém o
 passeio aleatório nas 56 séries. Duas análises fora do teste principal vão em sentido contrário e são relatadas: o teste
 de Clark-West, que o protocolo previa só para o ARIMA, unilateral e sem correção de Holm, sob outra hipótese nula,
-rejeita a favor do ARIMA em 13 das 56 séries (restaria uma com a correção de Holm); e a sensibilidade com janela
+rejeita a favor do ARIMA em 13 das 56 séries (restaria uma com a correção de Holm: USDT/USD, uma stablecoin); e a sensibilidade com janela
 expansiva tem uma rejeição a favor de um previsor (deriva, lira turca contra o euro). A correção de Harvey não muda
 nenhuma das 392 decisões do teste sem correção.
 ## O que é e o que não é afirmado
@@ -245,7 +244,7 @@ nenhuma das 392 decisões do teste sem correção.
 |---|---|
 | Neste caso os números de acurácia originais vieram de uma unidade normalizada, e em unidades de preço a LSTM é pior que o passeio aleatório em todo ativo e perda testados | Que o aprendizado profundo não possa agregar valor em finanças: a literatura o encontra em cortes transversais de muitos ativos e em dados de livro de ordens, que este estudo não toca |
 | Nesta reexecução o ordenamento entre ativos se inverte com a unidade da métrica | Que o mesmo valha para outros ativos, outros períodos ou um protocolo walk-forward: são dois ativos, uma partição fixa 70/30 e uma LSTM de camada única |
-| A acurácia direcional é indistinguível do acaso e fica abaixo da regra "sempre alta"; o Sharpe da estratégia executada é indistinguível de zero | Que os índices de Sharpe sejam corrigidos por múltiplos testes: não são, o que só importa para uma afirmação positiva, e toda afirmação de estratégia aqui é nula ou negativa |
+| A acurácia direcional é indistinguível do acaso e fica abaixo da regra "sempre alta"; o Sharpe da estratégia executada é indistinguível de zero | Que os índices de Sharpe sejam corrigidos por múltiplos testes: não são; quatro dos seis intervalos do Sharpe diário excluem o zero no lado positivo (long-cash e comprar e manter, nos dois ativos), o que não sustenta afirmação de habilidade: a diferença pareada contra comprar e manter contém zero nos dois ativos |
 | Na Parte II, em 56 séries e sob critérios escritos antes de rodar, a LSTM de nível não ganha do passeio aleatório em nenhuma série, e o fator pelo qual a unidade normalizada multiplica o erro percentual pode ser calculado só com preços | Que a LSTM de nível seja o melhor que essa arquitetura consegue: ela roda com os hiperparâmetros originais, sem ajuste; o que se afirma é o desempenho histórico destas previsões nestes períodos |
 | O protocolo da Parte II foi congelado por hash e ancorado por carimbo externo de data antes de a execução ser lançada | Que a Parte II seja um pré-registro em registro público: é um protocolo datado por hash, escrito depois de o autor ver os preços e antes de qualquer previsão. Os carimbos provam só que o protocolo congelado precede a primeira previsão; a ordem dos elos seguintes (código, previsões, resultados) vem do registro do autor |
 | C1, C2 e P6 são conferências e uma medida, não previsões | Que as séries tenham sido escolhidas às cegas: a regra de admissão (comprimento mínimo, tamanho da janela, limiares) foi fixada depois de ver o fator da unidade calculado só com preços |

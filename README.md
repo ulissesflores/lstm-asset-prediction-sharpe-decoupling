@@ -217,7 +217,7 @@ of Part I; both readings satisfy it and the difference is recorded as an amendme
 With no model at all, the normalized unit makes crypto-assets the class of lowest error, while in price their error is
 five to ten times that of the exchange rates. Across the eight forecasters, 7357 of the 12320 comparisons between two
 series are ordered by the normalized unit opposite to price: 944 of the 1540 pairs with the random walk and 859 with
-the level LSTM. The normalized unit is undefined on a median of 3.7% of the days (at most 19.1%), and 51 of the 56
+the level LSTM. The rule that excludes days with a normalized value of at most 0.01 removes a median of 3.7% of the days (at most 19.1%), and 51 of the 56
 series have at least one such day.
 
 **The seven forecasters against the random walk** (main test after Holm correction over the 56 series; "against" when
@@ -236,7 +236,7 @@ the forecaster's mean loss is the larger one).
 The gain *S* of the level LSTM runs from -2.50 to -0.20. The model confidence set (secondary analysis) keeps the random
 walk in all 56 series. Two analyses outside the main test point the other way and are reported: the Clark-West test,
 which the protocol foresaw for ARIMA only, one-sided and without Holm correction, under a different null hypothesis,
-rejects in favour of ARIMA in 13 of the 56 series (one would remain with Holm correction); and the expanding-window
+rejects in favour of ARIMA in 13 of the 56 series (one would remain with Holm correction: USDT/USD, a stablecoin); and the expanding-window
 sensitivity has one rejection in favour of a forecaster (drift, Turkish lira against the euro). The Harvey correction
 changes none of the 392 decisions of the uncorrected test.
 
@@ -246,7 +246,7 @@ changes none of the 392 decisions of the uncorrected test.
 |---|---|
 | In this case the original accuracy figures came from a normalized unit, and in price units the LSTM is worse than the random walk in every asset and loss tested | That deep learning cannot add value in finance: the literature finds it in cross-sections of many assets and in order-book data, which this study does not touch |
 | In this re-execution the cross-asset ordering reverses with the unit of the metric | That the same holds for other assets, other periods or a walk-forward protocol: this is two assets, one fixed 70/30 split and one single-layer LSTM |
-| Directional accuracy is indistinguishable from chance and below the "always up" rule; the executed strategy's Sharpe ratio is indistinguishable from zero | That the Sharpe ratios are corrected for multiple testing: they are not, which only matters for a positive claim, and every strategy claim here is null or negative |
+| Directional accuracy is indistinguishable from chance and below the "always up" rule; the executed strategy's Sharpe ratio is indistinguishable from zero | That the Sharpe ratios are corrected for multiple testing: they are not; four of the six daily-Sharpe intervals exclude zero on the positive side (long-cash and buy-and-hold, both assets), which supports no claim of skill: the paired difference against buy-and-hold contains zero in both assets |
 | In Part II, on 56 series and under criteria written before running, the level LSTM does not beat the random walk in any series, and the factor by which the normalized unit multiplies the percentage error can be computed from prices alone | That the level LSTM is the best this architecture can do: it runs with the original hyperparameters, untuned; what is stated is the historical performance of these forecasts in these periods |
 | The protocol of Part II was frozen by hash and anchored by an external timestamp before the execution was launched | That Part II is a pre-registration in a public registry: it is a protocol dated by hash, written after the author had seen the prices and before any forecast. The timestamps prove only that the frozen protocol precedes the first forecast; the order of the later links (code, forecasts, results) rests on the author's record |
 | C1, C2 and P6 are checks and a measurement, not predictions | That the series were chosen blind: the admission rule (minimum length, window size, thresholds) was fixed after seeing the unit factor computed from prices alone |

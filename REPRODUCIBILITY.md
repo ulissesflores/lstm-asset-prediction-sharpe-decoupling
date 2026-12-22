@@ -192,8 +192,9 @@ tables. None of them changes a published number or a verdict.
   about 0.0004 (BTC) and 0.0018 (MSFT), an order of magnitude below the distance between the archival
   values and the edges of the 20-seed range.
 - **Exploratory intervals.** Four of the six daily-Sharpe intervals (long-cash and buy-and-hold, both
-  assets) exclude zero on the positive side. None is adjusted for multiplicity and they reflect the drift
-  of the assets; the only comparison that measures the model is the paired difference against
+  assets) exclude zero on the positive side. None is adjusted for multiplicity; the buy-and-hold intervals reflect the drift
+  of the assets, and the long-cash was exposed on a minority of days (36.9% for BTC, 2.7% for MSFT),
+  so none of them is evidence of skill; the only comparison that measures the model is the paired difference against
   buy-and-hold, and its interval contains zero in both assets.
 - **Counts are descriptions.** "16 of 20" and "9 of 20" describe seeds. The paired tests are on the mean
   difference of the per-seed MAPE; in price units its 95% interval is wide (about plus or minus 1.4
@@ -248,6 +249,41 @@ tables. None of them changes a published number or a verdict.
   tables) and checks that the figures that need no price series can be drawn. With the author's
   predictions and price files it recomputes every metric, test and strategy simulation, with the same
   functions and the same seeded generator.
+- **Differences and intervals behind the seed counts.** In price units the paired mean difference
+  (BTC minus MSFT) over the 20 retrainings is +0.49 percentage points, 95% interval [-0.41, +1.39]
+  (paired t, p = 0.26; Wilcoxon p = 0.43); in the normalized unit it is -1.46 points, interval
+  [-2.48, -0.44] (p = 0.007). The counts describe the 20 retrainings; the intervals describe
+  variation across training seeds, conditional on the one data sample.
+- **Signals, indexing the day by t.** Directional accuracy compares the sign of the forecast change
+  (forecast of day t minus forecast of day t-1) with the sign of the actual change. The executed
+  long-short takes +1 when the forecast of day t exceeds the close of day t and -1 otherwise, and
+  earns the return from t to t+1. The described long-cash holds the asset over t to t+1 when the
+  forecast of day t+1 exceeds the close of day t. Execution is idealized: at the close that formed
+  the signal, with no one-day execution delay (not tested), the entry charged and the final
+  liquidation not (at most 0.25 percentage points at 25 basis points); BTC returns are computed on
+  the MSFT trading calendar, so one return can span a weekend or a holiday.
+- **Sharpe convention.** The archival Sharpe ratios follow the notebook convention (cumulative
+  product, differenced, first return dropped); the 20-seed study uses the full daily series. On
+  seed 42 the two differ by +0.0004 (BTC) and -0.0018 (MSFT), an order of magnitude below the
+  distance between the archival values and the edges of the 20-seed range.
+- **Persistence is modest.** The forecast is slightly closer to yesterday's close than to today's
+  (RMSE 7589 against 7649 US$ for BTC; 26.77 against 27.18 for MSFT), but far from a copy of it: its
+  RMSE against yesterday's close is about 6 times the random walk's RMSE on BTC and about 7.5 times
+  on MSFT.
+- **What the Part II choices rest on.** The sample cut, the rolling window and the 1.10 stratum
+  threshold were chosen with prices alone, after the Part I results were known and before any Part
+  II model output existed; they could still have affected the rate of prediction P4. The
+  expanding-window sensitivity is the only check with another window. The smaller level collapse
+  of P5 is observed under the whole Part II procedure (rolling window, median of five seeds, daily
+  calendar); attributing it to refitting the scaler at each fold would need a controlled ablation,
+  which was not run.
+- **Like-for-like factor.** With the same statistic (mean of w within each series) the rolling
+  window gives medians of 12.78, 24.32 and 2.08 for the three classes against 1.34, 3.88 and 1.01
+  for the single 70/30 split; eligibility still differs (defined days above 0.01 in one case,
+  test prices above the training minimum in the other), so the comparison is descriptive.
+- **Validation data.** The test set is passed to the training call as `validation_data` for
+  monitoring only: there is no callback and no early stopping; the 20 epochs and the other
+  hyperparameters are inherited from the original study and were not tuned here.
 - **The frozen causality test and the failure flags.** `part2/parte-ii/testes/test_b_sem_futuro.py`
   checks that forecasts up to day *t* do not change when the data after *t* change; it discards the
   per-day failure flags that `previsores.py` returns when a forecaster raises an error and falls back

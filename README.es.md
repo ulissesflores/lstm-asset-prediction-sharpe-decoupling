@@ -222,8 +222,7 @@ enmienda.
 Sin modelo alguno, la unidad normalizada hace de los criptoactivos la clase de menor error, cuando en precio su error es
 de cinco a diez veces el de los tipos de cambio. En los ocho pronosticadores, 7357 de las 12320 comparaciones entre dos
 series quedan ordenadas por la unidad normalizada de modo opuesto al precio: 944 de los 1540 pares con el paseo
-aleatorio y 859 con la LSTM de nivel. La unidad normalizada queda indefinida en una mediana del 3.7% de los días (como
-máximo 19.1%), y 51 de las 56 series tienen al menos un día así.
+aleatorio y 859 con la LSTM de nivel. La regla que excluye los días con valor normalizado de hasta 0.01 retira una mediana del 3.7% de los días (como máximo 19.1%), y 51 de las 56 series tienen al menos un día así.
 
 **Los siete pronosticadores frente al paseo aleatorio** (prueba principal después de la corrección de Holm sobre las 56
 series; "en contra" cuando la pérdida media del pronosticador es la mayor).
@@ -241,7 +240,7 @@ series; "en contra" cuando la pérdida media del pronosticador es la mayor).
 La ganancia *S* de la LSTM de nivel va de -2.50 a -0.20. El conjunto de confianza de modelos (análisis secundario)
 mantiene el paseo aleatorio en las 56 series. Dos análisis fuera de la prueba principal apuntan en sentido contrario y
 se informan: la prueba de Clark-West, que el protocolo preveía solo para ARIMA, unilateral y sin corrección de Holm,
-bajo otra hipótesis nula, rechaza a favor de ARIMA en 13 de las 56 series (quedaría una con la corrección de Holm); y
+bajo otra hipótesis nula, rechaza a favor de ARIMA en 13 de las 56 series (quedaría una con la corrección de Holm: USDT/USD, una stablecoin); y
 la sensibilidad con ventana expansiva tiene un rechazo a favor de un pronosticador (deriva, lira turca contra el euro).
 La corrección de Harvey no cambia ninguna de las 392 decisiones de la prueba sin corrección.
 ## Qué se afirma y qué no
@@ -250,7 +249,7 @@ La corrección de Harvey no cambia ninguna de las 392 decisiones de la prueba si
 |---|---|
 | En este caso las cifras de precisión originales provenían de una unidad normalizada, y en unidades de precio la LSTM es peor que el paseo aleatorio en todo activo y pérdida probados | Que el aprendizaje profundo no pueda aportar valor en finanzas: la literatura lo encuentra en cortes transversales de muchos activos y en datos del libro de órdenes, que este estudio no toca |
 | En esta reejecución el orden entre activos se invierte con la unidad de la métrica | Que lo mismo valga para otros activos, otros periodos o un protocolo walk-forward: son dos activos, una partición fija 70/30 y una LSTM de una capa |
-| La precisión direccional es indistinguible del azar y queda por debajo de la regla "siempre al alza"; el Sharpe de la estrategia ejecutada es indistinguible de cero | Que las razones de Sharpe estén corregidas por pruebas múltiples: no lo están, lo que solo importa para una afirmación positiva, y toda afirmación de estrategia aquí es nula o negativa |
+| La precisión direccional es indistinguible del azar y queda por debajo de la regla "siempre al alza"; el Sharpe de la estrategia ejecutada es indistinguible de cero | Que las razones de Sharpe estén corregidas por pruebas múltiples: no lo están; cuatro de los seis intervalos del Sharpe diario excluyen el cero por el lado positivo (long-cash y comprar y mantener, en los dos activos), lo que no sustenta afirmación de habilidad: la diferencia pareada frente a comprar y mantener contiene el cero en los dos activos |
 | En la Parte II, en 56 series y bajo criterios escritos antes de ejecutar, la LSTM de nivel no le gana al paseo aleatorio en ninguna serie, y el factor por el que la unidad normalizada multiplica el error porcentual puede calcularse solo con precios | Que la LSTM de nivel sea lo mejor que esta arquitectura puede dar: se ejecuta con los hiperparámetros originales, sin ajuste; lo que se afirma es el desempeño histórico de estos pronósticos en estos períodos |
 | El protocolo de la Parte II se congeló por hash y se ancló con un sello externo de fecha antes de lanzar la ejecución | Que la Parte II sea un prerregistro en un registro público: es un protocolo fechado por hash, escrito después de que el autor viera los precios y antes de cualquier pronóstico. Los sellos prueban solo que el protocolo congelado precede al primer pronóstico; el orden de los eslabones siguientes (código, pronósticos, resultados) descansa en el registro del autor |
 | C1, C2 y P6 son comprobaciones y una medida, no predicciones | Que las series se eligieran a ciegas: la regla de admisión (longitud mínima, tamaño de la ventana, umbrales) se fijó después de ver el factor de la unidad calculado solo con precios |

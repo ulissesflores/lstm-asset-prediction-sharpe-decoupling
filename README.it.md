@@ -222,8 +222,7 @@ registrata come emendamento.
 Senza alcun modello, l'unità normalizzata fa delle criptoattività la classe con l'errore più basso, mentre in prezzo il
 loro errore è da cinque a dieci volte quello dei tassi di cambio. Sugli otto previsori, 7357 dei 12320 confronti tra
 due serie sono ordinati dall'unità normalizzata in modo opposto al prezzo: 944 delle 1540 coppie con la passeggiata
-casuale e 859 con la LSTM di livello. L'unità normalizzata è indefinita in una mediana del 3.7% dei giorni (al massimo
-19.1%), e 51 delle 56 serie hanno almeno un giorno così.
+casuale e 859 con la LSTM di livello. La regola che esclude i giorni con valore normalizzato fino a 0.01 elimina una mediana del 3.7% dei giorni (al massimo 19.1%), e 51 delle 56 serie hanno almeno un giorno così.
 
 **I sette previsori contro la passeggiata casuale** (test principale dopo la correzione di Holm sulle 56 serie;
 "contro" quando la perdita media del previsore è la maggiore).
@@ -241,8 +240,7 @@ casuale e 859 con la LSTM di livello. L'unità normalizzata è indefinita in una
 Il guadagno *S* della LSTM di livello va da -2.50 a -0.20. L'insieme di confidenza dei modelli (analisi secondaria)
 mantiene la passeggiata casuale in tutte le 56 serie. Due analisi fuori dal test principale vanno in senso contrario e
 sono riportate: il test di Clark-West, che il protocollo prevedeva solo per ARIMA, unilaterale e senza correzione di
-Holm, sotto un'altra ipotesi nulla, rifiuta a favore di ARIMA in 13 delle 56 serie (ne resterebbe una con la correzione
-di Holm); e la sensibilità con finestra espandibile ha un rifiuto a favore di un previsore (deriva, lira turca contro
+Holm, sotto un'altra ipotesi nulla, rifiuta a favore di ARIMA in 13 delle 56 serie (ne resterebbe una con la correzione di Holm: USDT/USD, una stablecoin); e la sensibilità con finestra espandibile ha un rifiuto a favore di un previsore (deriva, lira turca contro
 l'euro). La correzione di Harvey non cambia nessuna delle 392 decisioni del test senza correzione.
 ## Che cosa si afferma e che cosa no
 
@@ -250,7 +248,7 @@ l'euro). La correzione di Harvey non cambia nessuna delle 392 decisioni del test
 |---|---|
 | In questo caso le cifre di accuratezza originali provenivano da un'unità normalizzata, e in unità di prezzo la LSTM è peggiore della passeggiata casuale in ogni asset e perdita provati | Che il deep learning non possa aggiungere valore in finanza: la letteratura lo trova in sezioni trasversali di molti asset e in dati del book di negoziazione, che questo studio non tocca |
 | In questo caso l'ordinamento tra asset derivava dall'unità della metrica | Che lo stesso valga per altri asset, altri periodi o un protocollo walk-forward: sono due asset, una partizione fissa 70/30 e una LSTM a uno strato |
-| L'accuratezza direzionale è indistinguibile dal caso e sta sotto la regola "sempre al rialzo"; lo Sharpe della strategia eseguita è indistinguibile da zero | Che gli indici di Sharpe siano corretti per test multipli: non lo sono, il che conta solo per un'affermazione positiva, e ogni affermazione sulle strategie qui è nulla o negativa |
+| L'accuratezza direzionale è indistinguibile dal caso e sta sotto la regola "sempre al rialzo"; lo Sharpe della strategia eseguita è indistinguibile da zero | Che gli indici di Sharpe siano corretti per test multipli: non lo sono, quattro dei sei intervalli dello Sharpe giornaliero escludono lo zero sul lato positivo (long-cash e compra e mantieni, in entrambi gli asset), il che non sostiene alcuna affermazione di abilità: la differenza appaiata contro compra e mantieni contiene lo zero in entrambi gli asset |
 | Nella Parte II, su 56 serie e sotto criteri scritti prima di eseguire, la LSTM di livello non batte la passeggiata casuale in nessuna serie, e il fattore per cui l'unità normalizzata moltiplica l'errore percentuale si può calcolare con i soli prezzi | Che la LSTM di livello sia il meglio che questa architettura può dare: è eseguita con gli iperparametri originali, senza messa a punto; ciò che si afferma è la prestazione storica di queste previsioni in questi periodi |
 | Il protocollo della Parte II è stato congelato tramite hash e ancorato da una marca temporale esterna prima del lancio dell'esecuzione | Che la Parte II sia una preregistrazione in un registro pubblico: è un protocollo datato tramite hash, scritto dopo che l'autore aveva visto i prezzi e prima di qualsiasi previsione. Le marche temporali provano solo che il protocollo congelato precede la prima previsione; l'ordine degli anelli successivi (codice, previsioni, risultati) poggia sul registro dell'autore |
 | C1, C2 e P6 sono verifiche e una misura, non previsioni | Che le serie siano state scelte alla cieca: la regola di ammissione (lunghezza minima, dimensione della finestra, soglie) è stata fissata dopo aver visto il fattore dell'unità calcolato con i soli prezzi |
