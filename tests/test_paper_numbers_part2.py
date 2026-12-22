@@ -801,3 +801,24 @@ def test_english_abstract_writes_the_pair_count_with_a_comma(ns):
     """The English abstract prints the pairs of series as 1,540 (comma as thousands separator)."""
     assert f"{ns['N']['pares']['por_previsor']:,}" == "1,540"
     assert f"{len(ns['A']) * (len(ns['A']) - 1) // 2:,}" == "1,540"
+
+
+def test_c3_crypto_rank_correlation_without_tether():
+    """Additional, post hoc: dropping USDT/USD lowers the level-network C3 rank correlation.
+
+    The crypto-class rank correlation between the level network (LN) and the naive reference (RW)
+    in price MAPE falls from .6833 (nine series) to .5476 (eight series). It stays above .50, so
+    the inconclusive verdict of C3 does not change.
+    """
+    table = pd.read_csv(RES / "T-B-metricas.csv")
+    crypto = table[table["classe"] == "cripto"]
+
+    def rho(frame):
+        wide = frame.pivot(index="serie", columns="previsor", values="mape")
+        return len(wide), float(wide["RW"].rank().corr(wide["LN"].rank()))
+
+    n_all, rho_all = rho(crypto)
+    n_ex, rho_ex = rho(crypto[crypto["serie"] != "USDT/USD"])
+    assert (n_all, round(rho_all, 4)) == (9, 0.6833)
+    assert (n_ex, round(rho_ex, 4)) == (8, 0.5476)
+    assert rho_ex > 0.50

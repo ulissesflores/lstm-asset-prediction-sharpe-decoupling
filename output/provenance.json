@@ -1,5 +1,5 @@
 {
- "chain_hash": "2ff4239f33bdda10fc6b130bd403b1bc8b0fbf0bf9ace93b99b05d3680741e57",
+ "chain_hash": "748ea7159e3746c04480f6d2fc0d9dc56ee71b14ba53994636a52679adbe7e22",
  "n_files": 197,
  "files": [
   {
@@ -296,7 +296,7 @@
   },
   {
    "file": "manifest/SHA256SUMS.txt",
-   "sha256": "d833cf95ac76a7636be6aacb6df20703e63d1a35316a4f25fb7e68d1d50aaa3d"
+   "sha256": "6723f0407a660f5eca1ff0f3b1fc16cc70e858016caf77a0062d46955ce5d06a"
   },
   {
    "file": "manifest/SOURCE-2025.sha256",
@@ -756,7 +756,7 @@
   },
   {
    "file": "tests/test_paper_numbers_part2.py",
-   "sha256": "0b5c6d2cc5911702a613947af283101bc93340d1288d3de2460706758548cce9"
+   "sha256": "db2b01f7b6220bbc9de56e917638fc1f240a54d5d933d298f6b00d5ee73dd89a"
   },
   {
    "file": "tests/test_part2.py",
