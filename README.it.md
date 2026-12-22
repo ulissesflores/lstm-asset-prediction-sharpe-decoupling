@@ -52,7 +52,7 @@ nell'articolo.
 | Edizione | Stato |
 |---|---|
 | Portoghese (Brasile), originale: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Definitiva; il suo PDF entra in questo repository insieme al DOI di questo pacchetto |
-| Inglese, spagnolo, italiano, ebraico | Non ancora scritte; ciascuna avrà il proprio DOI |
+| Inglese, spagnolo, italiano, ebraico | Nessuna edizione in queste lingue fa parte di questo pacchetto |
 
 ## Che cosa apporta questo lavoro
 
@@ -337,7 +337,7 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brasi
   author  = {Flores, Carlos Ulisses},
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
-  version = {1.0.0},
+  version = {0.1.0},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
 ```

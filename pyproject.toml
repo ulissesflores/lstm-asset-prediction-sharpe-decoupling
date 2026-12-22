@@ -1,6 +1,6 @@
 [project]
 name = "lstm-asset-prediction-sharpe-decoupling"
-version = "1.0.0"
+version = "0.1.0"
 description = "Replication package for a forensic re-execution of an LSTM price forecaster: forecast accuracy does not convert into risk-adjusted return"
 readme = "README.md"
 requires-python = ">=3.11"
