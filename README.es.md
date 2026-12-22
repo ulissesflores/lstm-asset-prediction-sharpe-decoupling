@@ -10,8 +10,6 @@
 ![License: Apache-2.0 (code)](https://img.shields.io/badge/code-Apache--2.0-blue)
 ![License: CC BY 4.0 (text, figures, results)](https://img.shields.io/badge/text%20%26%20results-CC%20BY%204.0-lightgrey)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests: passing](https://img.shields.io/badge/tests-passing-brightgreen)
-![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-green)
 [![verify](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/lstm-asset-prediction-sharpe-decoupling/blob/main/colab/replication.ipynb)
@@ -47,7 +45,7 @@
 ## El artículo
 
 El artículo detrás de este repositorio (en portugués, con resumen en inglés) no se distribuye en esta versión. Todo
-número citado en esta página es una aserción en [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) y [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que también
+número de dos o más dígitos citado en esta página (comprobado como conjunto, no fila a fila) figura, con la expresión del artefacto que lo calcula, en [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) y [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que también
 comprueba los números impresos en el artículo frente a los artefactos congelados. Las figuras llevan etiquetas en portugués, como en el
 artículo.
 
@@ -61,7 +59,7 @@ artículo.
 1. **Una reejecución determinista con toda la cadena expuesta.** El pipeline del estudio original (siete indicadores
    técnicos, ventanas de 10 días, una capa LSTM, una simulación de estrategia) se reejecuta sobre datos congelados con
    semilla fija, y cada predicción se conserva, de modo que todo número reportado puede rederivarse de las predicciones
-   congeladas sin TensorFlow por quien tenga los datos de precios; los datos y las predicciones no se distribuyen, así que en este repositorio los números son
+   congeladas sin TensorFlow por quien tenga los datos de precios (salvo los hashes de los datos, el límite de fidelidad y, para MSFT, el MASE canónico, los conteos de filas y las fechas, que vienen del archivo congelado); los datos y las predicciones no se distribuyen, así que en este repositorio los números son
    evidencia congelada (véase "Congelado, no rederivable por terceros").
 2. **Las capas de evaluación que el estudio original omitió, sobre las mismas predicciones.** Métricas en unidades de
    precio, la referencia del paseo aleatorio con MASE, la prueba de Diebold-Mariano con varianza robusta a la
@@ -90,7 +88,7 @@ artículo.
 | Incertidumbre | 10000 remuestreos bootstrap, bloques circulares de 20 días, intervalos del 95% |
 | Costos | 0, 10 y 25 puntos básicos por unidad de rotación |
 | Parte II: series | 56 series diarias: 10 tipos de cambio contra el real brasileño (Banco Central do Brasil, PTAX), 37 contra el euro (Banco Central Europeo) y 9 criptoactivos (el conjunto de Kaggle de la Parte I) |
-| Parte II: esquema | ventana móvil: cada pliegue entrena con las 500 observaciones anteriores y pronostica los 21 días siguientes, con el escalador ajustado solo en la ventana de entrenamiento del pliegue; 12802 pliegues, 268143 días pronosticados |
+| Parte II: esquema | ventana móvil: cada pliegue entrena con las 500 observaciones anteriores y pronostica cada uno de los 21 días siguientes un paso adelante (la red no se reentrena dentro del pliegue), con el escalador ajustado solo en la ventana de entrenamiento del pliegue; 12802 pliegues, 268143 días pronosticados |
 | Parte II: pronosticadores | paseo aleatorio, deriva, ARIMA, suavizado exponencial, Theta, NLinear, la LSTM de la Parte I con sus hiperparámetros originales (LSTM de nivel) y la misma LSTM con objetivo en retorno logarítmico; las LSTM se ejecutan con cinco semillas y se usa la mediana de los pronósticos |
 | Parte II: prueba principal | por serie, diferencia media del error absoluto escalado (el error absoluto sobre la variación absoluta diaria media en la ventana de entrenamiento del pliegue) frente al paseo aleatorio sobre su error estándar de largo plazo (Newey-West), bilateral al 5%, corrección de Holm sobre las 56 series; en ventana móvil es la prueba incondicional de Giacomini y White (2006) |
 

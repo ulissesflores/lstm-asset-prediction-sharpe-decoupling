@@ -15,7 +15,7 @@ the files by relative path and the Portuguese names that the experiment ran with
 `part2/` keeps the bytes that were hashed: file and folder names stay in Portuguese, nothing is
 translated, reformatted or given a licence header, and the link `part2/repo` points to the package
 root so that every relative path in the chain files resolves in place. Linting and docstring
-coverage exclude `part2/` and `scripts/pipeline.py`, which one of the chains hashes. What those
+coverage exclude `part2/`. `scripts/pipeline.py`, hashed by one chain, is linted and covered like the other scripts but is never reformatted. What those
 files do, one by one, is written in `docs/code-reference.md`, and their licence is decided by
 `REUSE.toml` and `NOTICE`.
 

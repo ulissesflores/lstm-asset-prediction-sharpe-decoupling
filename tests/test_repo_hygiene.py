@@ -43,8 +43,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", ".track2", "__pycache__", ".pytest_cache", ".ruff_cache", ".venv"}
 FORBIDDEN_NAMES = re.compile(r"(?i)^(claude|agents|changelog|roadmap)\.md$|^\.DS_Store$")
 LANGS = ("README.md", "README.pt-BR.md", "README.es.md", "README.it.md", "README.he.md")
-# The recordings are made after the final seal, so a fresh candidate may not have them yet.
-LATE_ASSETS = re.compile(r"^assets/demo/.*\.gif$")
 TARGET = re.compile(r'(?:src|srcset|href)="([^"#]+)"|\]\(([^)\s#]+)')
 TEXT_SUFFIXES = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".txt", ".ipynb", ".cff", ".svg"}
 
@@ -114,8 +112,19 @@ def test_readme_targets_resolve(name):
         target = a or b
         if target.startswith(("http://", "https://", "mailto:")):
             continue
-        if LATE_ASSETS.match(target):
-            continue
         if not (ROOT / target).exists():
             missing.append(target)
     assert not missing, missing
+
+
+def test_article_number_check_matches_whole_numbers_only():
+    """``verify_paper_numbers`` finds ``0,5`` as a number, not inside ``10,52``."""
+    import sys
+
+    sys.path.insert(0, str(ROOT))
+    from verify_paper_numbers import _whole_number
+
+    assert not _whole_number("0,5", "o erro foi de 10,52 pontos")
+    assert _whole_number("0,5", "o erro foi de 0,5 ponto")
+    assert _whole_number("1.309", "treino de 1.309 dias.")
+    assert not _whole_number("1.30", "treino de 1.309 dias")

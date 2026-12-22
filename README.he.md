@@ -10,8 +10,6 @@
 ![License: Apache-2.0 (code)](https://img.shields.io/badge/code-Apache--2.0-blue)
 ![License: CC BY 4.0 (text, figures, results)](https://img.shields.io/badge/text%20%26%20results-CC%20BY%204.0-lightgrey)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests: passing](https://img.shields.io/badge/tests-passing-brightgreen)
-![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-green)
 [![verify](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/lstm-asset-prediction-sharpe-decoupling/blob/main/colab/replication.ipynb)
@@ -46,8 +44,8 @@
 
 ## המאמר
 
-המאמר שעומד מאחורי המאגר הזה (בפורטוגזית, עם תקציר באנגלית) אינו מופץ בגרסה זו. כל מספר שמצוטט בעמוד הזה הוא טענת
-בדיקה ב-[`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) ו-[`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), שגם בודק את המספרים המודפסים במאמר מול התוצרים הקפואים.
+המאמר שעומד מאחורי המאגר הזה (בפורטוגזית, עם תקציר באנגלית) אינו מופץ בגרסה זו. כל מספר בן שתי ספרות או יותר שמצוטט בעמוד הזה (נבדק כקבוצה, לא שורה אחר שורה) רשום, עם ביטוי התוצר שמחשב אותו,
+ב-[`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) ו-[`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), שגם בודק את המספרים המודפסים במאמר מול התוצרים הקפואים.
 לאיורים יש תוויות בפורטוגזית, כמו במאמר.
 
 | מהדורה | מצב |
@@ -59,7 +57,7 @@
 
 1. **הרצה חוזרת דטרמיניסטית שבה כל השרשרת גלויה.** צינור העיבוד של המחקר המקורי (שבעה אינדיקטורים טכניים, חלונות של
    10 ימים, שכבת LSTM אחת, סימולציית אסטרטגיה) מורץ מחדש על נתונים קפואים עם זרע קבוע, וכל תחזית נשמרת, כך שאפשר לגזור
-   מחדש כל מספר מדווח מהתחזיות הקפואות בלי TensorFlow, למי שמחזיק בנתוני המחירים; הנתונים והתחזיות אינם מופצים, ולכן במאגר הזה המספרים הם ראיה קפואה (ראו
+   מחדש כל מספר מדווח מהתחזיות הקפואות בלי TensorFlow, למי שמחזיק בנתוני המחירים (למעט גיבובי הנתונים, חסם הנאמנות ולגבי MSFT ה-MASE הקנוני, ספירות השורות והתאריכים, הנלקחים מהקובץ הקפוא); הנתונים והתחזיות אינם מופצים, ולכן במאגר הזה המספרים הם ראיה קפואה (ראו
    "קפוא, לא ניתן לגזירה מחדש בידי צד שלישי").
 2. **שכבות ההערכה שהמחקר המקורי השמיט, על אותן תחזיות.** מדדים ביחידות מחיר, ההילוך האקראי כבסיס השוואה עם MASE,
    מבחן Diebold-Mariano עם שונות עמידה לאוטוקורלציה, מבחן הכיווניות של Pesaran-Timmermann, עלויות עסקה, רווחי סמך של
@@ -85,7 +83,7 @@
 | אי-ודאות | 10000 דגימות bootstrap, בלוקים מעגליים של 20 ימים, רווחי סמך של 95% |
 | עלויות | 0, 10 ו־25 נקודות בסיס ליחידת מחזור |
 | חלק ב': סדרות | 56 סדרות יומיות: 10 שערי חליפין מול הריאל הברזילאי (הבנק המרכזי של ברזיל, PTAX), 37 מול האירו (הבנק המרכזי האירופי) ו־9 נכסי קריפטו (מערך Kaggle של חלק א') |
-| חלק ב': סכמה | חלון נע: כל קיפול מתאמן על 500 התצפיות הקודמות וחוזה את 21 הימים הבאים, כשהסקיילר מותאם רק על חלון האימון של הקיפול; 12802 קיפולים, 268143 ימי תחזית |
+| חלק ב': סכמה | חלון נע: כל קיפול מתאמן על 500 התצפיות הקודמות וחוזה כל אחד מתוך 21 הימים הבאים צעד אחד קדימה (הרשת אינה מאומנת מחדש בתוך הקיפול), כשהסקיילר מותאם רק על חלון האימון של הקיפול; 12802 קיפולים, 268143 ימי תחזית |
 | חלק ב': חזאים | הילוך אקראי, סחיפה, ARIMA, החלקה מעריכית, Theta, NLinear, רשת ה-LSTM של חלק א' עם ההיפר-פרמטרים המקוריים (LSTM ברמת המחיר) ואותה רשת עם יעד של תשואה לוגריתמית; רשתות ה-LSTM מורצות עם חמישה זרעים ונעשה שימוש בחציון התחזיות |
 | חלק ב': המבחן הראשי | לכל סדרה, הפרש הממוצע של השגיאה המוחלטת המוסקלת (השגיאה המוחלטת חלקי השינוי היומי המוחלט הממוצע בחלון האימון של הקיפול) מול ההילוך האקראי חלקי שגיאת התקן ארוכת הטווח שלו (Newey-West), דו-צדדי ברמת 5%, תיקון Holm על 56 הסדרות; בחלון נע זהו המבחן הבלתי מותנה של Giacomini ו-White (2006) |
 

@@ -60,18 +60,47 @@ def test_chain_link_matches_the_files(chain):
     assert checked >= 7
 
 
-def test_each_link_carries_the_previous_one():
-    """Each link records the hash of the link before it."""
-    sha = {
-        n: hashlib.sha256((P2 / n).read_bytes()).hexdigest()
-        for n in ("CADEIA-2-previsoes.sha256", "CADEIA-3-resultados.sha256")
-    }
-    assert (sha["CADEIA-2-previsoes.sha256"], "CADEIA-2-previsoes.sha256") in _lines(
-        "CADEIA-3-resultados.sha256"
-    )
-    assert (sha["CADEIA-3-resultados.sha256"], "CADEIA-3-resultados.sha256") in _lines(
-        "CADEIA-4-emenda5.sha256"
-    )
+LINKS = [
+    ("CADEIA-1b-emenda4.sha256", "CADEIA-1-codigo.sha256"),
+    ("CADEIA-2-previsoes.sha256", "CADEIA-1-codigo.sha256"),
+    ("CADEIA-2-previsoes.sha256", "CADEIA-1b-emenda4.sha256"),
+    ("CADEIA-3-resultados.sha256", "CADEIA-2-previsoes.sha256"),
+    ("CADEIA-4-emenda5.sha256", "CADEIA-3-resultados.sha256"),
+    ("CADEIA-5-numeros-texto.sha256", "CADEIA-4-emenda5.sha256"),
+]
+
+
+@pytest.mark.parametrize(("later", "earlier"), LINKS)
+def test_each_link_carries_the_previous_one(later, earlier):
+    """Each link records the hash of the link before it, for every declared dependency."""
+    digest = hashlib.sha256((P2 / earlier).read_bytes()).hexdigest()
+    assert (digest, earlier) in _lines(later)
+
+
+# The receipt of the code link stamps the first version of that link, which one line later changed.
+STAMPED_COPY = {
+    "CADEIA-1-codigo.sha256.ots": "CADEIA-1-codigo.carimbado-0c5580dd.sha256",
+    "CADEIA-4-emenda5.descartado-sem-a-emenda-44b30077.sha256.ots": (
+        "CADEIA-4-emenda5.descartado-sem-a-emenda-44b30077.sha256"
+    ),
+}
+
+
+@pytest.mark.parametrize(
+    "ots",
+    sorted(p.name for p in P2.glob("CADEIA-*.sha256.ots")),
+)
+def test_receipt_digest_matches_its_subject(ots):
+    """The digest in the header of each receipt equals the SHA-256 of the file it stamps.
+
+    This reads the digest from the receipt header only; it does not verify the Bitcoin anchor,
+    which needs an OpenTimestamps client (see ``REPRODUCIBILITY.md``).
+    """
+    raw = (P2 / ots).read_bytes()
+    # header magic (31 bytes), version byte, file-hash op byte (0x08 = SHA-256), then the digest
+    digest = raw[32 + 1 : 32 + 1 + 32].hex()
+    subject = P2 / STAMPED_COPY.get(ots, ots.removesuffix(".ots"))
+    assert digest == hashlib.sha256(subject.read_bytes()).hexdigest()
 
 
 def test_verdicts_and_headline_counts():

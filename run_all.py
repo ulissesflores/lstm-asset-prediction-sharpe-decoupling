@@ -62,9 +62,11 @@ def run(*args):
 def track2():
     """Retrain into ``.track2/`` (needs TensorFlow); return the first non-zero exit code."""
     scratch = ROOT / ".track2"
-    assets = [
-        a for a in ("BTC", "MSFT") if (ROOT / "data" / f"{a.lower()}_with_features.csv").is_file()
-    ]
+    files = {
+        "BTC": ("btc_usd.csv", "btc_with_features.csv"),
+        "MSFT": ("msft.csv", "msft_with_features.csv"),
+    }
+    assets = [a for a, fs in files.items() if all((ROOT / "data" / f).is_file() for f in fs)]
     if not assets:
         print("Track 2 needs the price files, which are not distributed: see data/README.md")
         return 1
@@ -74,7 +76,8 @@ def track2():
     elif len(assets) == 1:
         print(f"other snapshot absent: retrained {assets[0]} only, multi-seed sweep skipped")
     if code == 0:
-        print(f"Track 2 outputs in {scratch}; compare with output/ (see REPRODUCIBILITY.md)")
+        print(f"Track 2 outputs in {scratch}; comparing with the frozen output/")
+        code = run("scripts/compare_track2.py")
     return code
 
 

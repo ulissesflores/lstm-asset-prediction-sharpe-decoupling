@@ -10,8 +10,6 @@
 ![License: Apache-2.0 (code)](https://img.shields.io/badge/code-Apache--2.0-blue)
 ![License: CC BY 4.0 (text, figures, results)](https://img.shields.io/badge/text%20%26%20results-CC%20BY%204.0-lightgrey)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests: passing](https://img.shields.io/badge/tests-passing-brightgreen)
-![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-green)
 [![verify](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/lstm-asset-prediction-sharpe-decoupling/blob/main/colab/replication.ipynb)
@@ -47,7 +45,7 @@
 ## O artigo
 
 O artigo por trás deste repositório (em português, com resumo em inglês) não é distribuído nesta versão. Todo número
-citado nesta página é uma asserção em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que também confere os
+de dois ou mais dígitos citado nesta página (conferido como conjunto, não linha a linha) está listado, com a expressão do artefato que o calcula, em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que também confere os
 números impressos no artigo contra os artefatos congelados. As figuras têm rótulos em português, como no artigo.
 
 | Edição | Situação |
@@ -60,7 +58,7 @@ números impressos no artigo contra os artefatos congelados. As figuras têm ró
 1. **Uma reexecução determinística com toda a cadeia exposta.** O pipeline do estudo original (sete indicadores
    técnicos, janelas de 10 dias, uma camada LSTM, uma simulação de estratégia) é reexecutado sobre dados congelados com
    semente fixa, e cada previsão é persistida, de modo que todo número reportado pode ser rederivado das previsões congeladas
-   sem TensorFlow por quem tiver os dados de preço; os dados e as previsões não são distribuídos, então neste repositório os números são
+   sem TensorFlow por quem tiver os dados de preço (exceto os hashes dos dados, o limite de fidelidade e, para a MSFT, o MASE canônico, as contagens de linhas e as datas, que vêm do arquivo congelado); os dados e as previsões não são distribuídos, então neste repositório os números são
    evidência congelada (veja "Congelado, não rederivável por terceiros").
 2. **As camadas de avaliação que o estudo original omitiu, sobre as mesmas previsões.** Métricas em unidades de preço, a
    referência do passeio aleatório com MASE, o teste de Diebold-Mariano com variância robusta a autocorrelação, o teste
@@ -90,7 +88,7 @@ números impressos no artigo contra os artefatos congelados. As figuras têm ró
 | Incerteza | 10000 reamostragens bootstrap, blocos circulares de 20 dias, intervalos de 95% |
 | Custos | 0, 10 e 25 pontos-base por unidade de giro |
 | Parte II: séries | 56 séries diárias: 10 taxas de câmbio contra o real (Banco Central do Brasil, PTAX), 37 contra o euro (Banco Central Europeu) e 9 criptoativos (o conjunto do Kaggle da Parte I) |
-| Parte II: esquema | janela móvel: cada dobra treina nas 500 observações anteriores e prevê os 21 dias seguintes, com o escalonador ajustado só na janela de treino da dobra; 12802 dobras, 268143 dias previstos |
+| Parte II: esquema | janela móvel: cada dobra treina nas 500 observações anteriores e prevê cada um dos 21 dias seguintes um passo à frente (a rede não é retreinada dentro da dobra), com o escalonador ajustado só na janela de treino da dobra; 12802 dobras, 268143 dias previstos |
 | Parte II: previsores | passeio aleatório, deriva, ARIMA, suavização exponencial, Theta, NLinear, a LSTM da Parte I com os hiperparâmetros originais (LSTM de nível) e a mesma LSTM com alvo em retorno logarítmico; as LSTMs rodam com cinco sementes e usa-se a mediana das previsões |
 | Parte II: teste principal | por série, diferença média do erro absoluto escalado (o erro absoluto sobre a variação absoluta diária média na janela de treino da dobra) contra o passeio aleatório sobre o seu erro-padrão de longo prazo (Newey-West), bilateral a 5%, correção de Holm sobre as 56 séries; em janela móvel é o teste incondicional de Giacomini e White (2006) |
 

@@ -59,10 +59,13 @@ provenance verified: <chain hash> (<n> files)
 ```
 
 `pytest` (`tests/test_paper_numbers.py`, `tests/test_paper_numbers_part2.py`) locks the enumerated list of
-numbers the paper prints (297 rows; `verify_paper_numbers.py --paper` checks that each is printed in the paper), and every number
-the README quotes in its five languages, to the frozen files. The tests that need the price files
+numbers the paper prints (297 rows; `verify_paper_numbers.py --paper` checks that each is printed in the paper), and every multi-digit number
+the README quotes in its five languages (as a set, not row by row), to the frozen files. The tests that need the price files
 or the prediction vectors (none distributed) are skipped, each with the name of the missing file,
-when they are absent. With them, it also checks the protocol (split, scaler fitted on the training
+when they are absent. In a clean copy 26 of 648 tests are skipped; each skip names the missing file (the
+price files or the predictions archives), and together they cover the recomputation of the BTC and MSFT blocks,
+the protocol checks on the BTC data (split, scaler, windowing, no leakage) and the price-scale figures.
+`python -m pytest -q -rs` lists them; the count changes whenever tests are added. With the files, it also checks the protocol (split, scaler fitted on the training
 slice only, windowing, no leakage) on the BTC data, and the evaluation functions against
 hand-computed cases.
 
@@ -74,7 +77,7 @@ hand-computed cases.
 python -m pip install -r requirements.lock          # the environment of the frozen run
 python run_all.py --full                            # Track 1, then retrain into .track2/
 # or, directly:
-python scripts/run_experiment.py --out-dir .track2 [--assets BTC]
+python scripts/run_experiment.py --out-dir .track2 --assets BTC MSFT   # or --assets BTC alone
 python scripts/multiseed_lstm.py --out-dir .track2  # 20 seeds, both assets
 ```
 
@@ -83,7 +86,7 @@ TensorFlow's deterministic operations; two consecutive executions of `run_experi
 on the machine of that run produced identical `results.json` and `predictions.npz` (the full archive, not distributed; its SHA-256 is in `data/README.md`)
 (`output/determinism.json`). The same seed on other hardware or another TensorFlow build is not
 guaranteed to give the same bytes; compare `.track2/results.json` with `output/results.json` and
-read the differences as training variance, which the 20-seed study quantifies (`multiseed.json`).
+read the differences as training variance only after checking the data hashes and the library versions; `python scripts/compare_track2.py` prints, per asset, whether the retraining is identical, within a stated tolerance or different from the frozen run, and `run_all.py --full` runs it. The 20-seed study (`multiseed.json`) quantifies the training variance.
 
 Retraining needs the price files, which are not distributed (see `data/README.md`). With the BTC
 files only, `--assets BTC` retrains BTC only (the bootstrap generator is shared, BTC is processed
@@ -114,6 +117,9 @@ shasum -a 256 -c CADEIA-5-numeros-texto.sha256 # the aggregates the paper quotes
 ots verify CADEIA-3-resultados.sha256.ots     # needs the OpenTimestamps client and access to a Bitcoin node or explorer
 python numeros_texto.py                       # rewrites saida/texto/numeros-parte-ii.json from the tables (needs pandas)
 ```
+
+The exit status of the `shasum ... | grep` pipe is that of `grep`, not of `shasum`;
+`python -m pytest tests/test_part2.py` is the check that returns a status.
 
 `tests/test_part2.py` checks that every distributed file listed in the links of results and of
 amendment 5 has the recorded hash, that each link carries the hash of the previous one, that the
@@ -176,7 +182,11 @@ tables. None of them changes a published number or a verdict.
   long-cash signal is also frozen in `output/results.json` and points the same way.
 - **Execution is idealized.** Trades happen at the close that formed the signal, with a linear cost
   per unit of turnover and no delay, financing or liquidation at the end; the position is not closed on
-  the last day, which bounds the omitted cost at one unit of turnover.
+  the last day, which bounds the omitted cost at one unit of turnover. Turnover is
+  `|pos_t - pos_(t-1)|` with the first position entered from 0, so one unit is a full position change from
+  flat to long and two units from long to short; short positions are held at -1 unit with no borrow cost;
+  returns are close-to-close on the observation calendar of the test period (551 days, the trading days
+  of MSFT).
 - **Two Sharpe conventions.** The archival figures follow the notebook (cumulative product, differenced,
   first return dropped); the 20-seed study uses the full daily series. On seed 42 the two differ by
   about 0.0004 (BTC) and 0.0018 (MSFT), an order of magnitude below the distance between the archival
@@ -207,6 +217,11 @@ tables. None of them changes a published number or a verdict.
   floating exchange-rate regime (it includes USDT/USD).
 - **Holm.** The Clark-West count labelled Holm in the text tables applies a single Bonferroni
   threshold; the step-down Holm correction gives the same single survivor (USDT/USD, a stablecoin).
+- **Bootstrap, directional test and multiplicity.** The bootstrap block length is 20 days
+  (`configs/run.json`, `bootstrap_block_days`) and there is no sensitivity run of the bootstrap to it; the
+  sensitivity reported for the Diebold-Mariano test is the pair of HAC lags, 12 and 20. The Pesaran-Timmermann
+  directional test assumes stationary series and independent signals. The families of the Holm correction are
+  the 56 series, one family per forecaster.
 - **Validation data.** The test set is passed to the training call as `validation_data` for monitoring
   only: there is no callback and no early stopping, and the 20 epochs are inherited from the original
   study.
@@ -233,3 +248,54 @@ tables. None of them changes a published number or a verdict.
   tables) and checks that the figures that need no price series can be drawn. With the author's
   predictions and price files it recomputes every metric, test and strategy simulation, with the same
   functions and the same seeded generator.
+- **The frozen causality test and the failure flags.** `part2/parte-ii/testes/test_b_sem_futuro.py`
+  checks that forecasts up to day *t* do not change when the data after *t* change; it discards the
+  per-day failure flags that `previsores.py` returns when a forecaster raises an error and falls back
+  to the naive forecast, so it would still pass if a forecaster failed on every fold; whether any
+  forecaster fell back during the frozen run is not asserted by that test, and the frozen test is
+  not edited.
+
+## Part II receipts: what each one stamps
+
+The digest each receipt carries was read from its header; `ots info FILE.ots` prints it. The Bitcoin anchor
+is not verified in this map: use `ots verify`. Abbreviated SHA-256 prefixes are of the stamped bytes.
+
+| Receipt (in `part2/protocolo-parte-ii/` unless noted) | Stamped bytes |
+|---|---|
+| `PROTOCOLO-PARTE-II.congelado-7def78c317d05789.md.ots` | the protocol as first frozen (`7def78c3`), preserved file |
+| `CONGELAMENTO.sha256.ots` | that hash list (`23c91dd1`) |
+| `PROTOCOLO-PARTE-II.emenda-1.md.ots` | the protocol after amendment 1 (`1c033f0c`): the first 210 lines of the current protocol, no file kept |
+| `CONGELAMENTO-2.sha256.ots` | that hash list (`16a94222`) |
+| `PROTOCOLO-PARTE-II.emenda-2.md.ots` | the protocol after amendment 2 (`5023b669`): the first 222 lines, no file kept |
+| `CONGELAMENTO-3.sha256.ots` | that hash list (`0191c7a6`) |
+| `PROTOCOLO-PARTE-II.emenda-3.md.ots` | the protocol after amendment 3 (`24667909`): the first 250 lines, the protocol line of `CADEIA-1-codigo` |
+| `PROTOCOLO-PARTE-II.emenda-4.md.ots` and `PROTOCOLO-PARTE-II.md.ots` | the protocol after amendment 4 (`c25d3db9`), preserved as `…emenda-4-c25d3db98cb3399e.md`. Neither stamps the current protocol (`4fb73080`), which `CADEIA-4` (line 5) covers |
+| `parte-ii/CADEIA-1-codigo.sha256.ots` | `CADEIA-1-codigo.carimbado-0c5580dd.sha256` (`0c5580dd`), which differs from the current file only by the `lancar.sh` line; the current `CADEIA-1` (`11acef40`) is covered indirectly, by line 4 of `CADEIA-1b` |
+| `parte-ii/CADEIA-1b-emenda4.sha256.ots` | `3459ed49` |
+| `parte-ii/CADEIA-2-previsoes.sha256.ots` | `2f269708` |
+| `parte-ii/CADEIA-3-resultados.sha256.ots` | `9afd86bd` |
+| `parte-ii/CADEIA-4-emenda5.sha256.ots` | `57369699` |
+| `parte-ii/CADEIA-4-emenda5.descartado-sem-a-emenda-44b30077.sha256.ots` | `44b30077` |
+| `parte-ii/CADEIA-5-numeros-texto.sha256.ots` | `23110224` |
+
+Records that exist but are not distributed: the independent review of the protocol and the version of the
+protocol that preceded it (their hashes are in `CONGELAMENTO.sha256`, line 5, and in `MANIFESTO.sha256`,
+lines 19-20; see also `part2/README.md`). The Bitcoin block of each anchor is not listed here.
+
+The times in the headings of the amendments (21:15 and 22:25 GMT-3) are the author's approximate clock
+times; the authoritative times are the UTC lines in the chain files (`CADEIA-1b`: 2026-11-16T00:14:17Z;
+`CADEIA-4`: 2026-11-17T01:21:01Z). The heading of amendment 5 is 4 minutes after its manifest time, so it
+cannot be a recording time.
+
+## Verify a release
+
+1. Download the archive of the release and unpack it.
+2. `python -I make_provenance.py --verify` checks every distributed file against `manifest/SHA256SUMS.txt`
+   and closes the chain hash.
+3. The chain hash in `output/hash-chain.md` must equal the one in the release notes.
+4. `gh attestation verify manifest/SHA256SUMS.txt -R ulissesflores/lstm-asset-prediction-sharpe-decoupling`
+   checks the signed build-provenance attestation of the seal (published by `.github/workflows/ci.yml`).
+5. The exclusions from the seal are listed in `EXCLUDED_FILES` in `make_provenance.py`; the historical
+   receipts in `part2/` are checked with the commands in "Part II: a frozen record" and the map above.
+6. If the archive does not preserve the symbolic link `part2/repo`, recreate it with `ln -s .. part2/repo`
+   before running `tests/test_part2.py`.

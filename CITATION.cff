@@ -80,3 +80,8 @@ references:
     year: 2021
     publisher: {name: Kaggle}
     url: "https://www.kaggle.com/datasets/sudalairajkumar/cryptocurrencypricehistory"
+  - type: report
+    authors: [{family-names: Flores, given-names: Carlos Ulisses}]
+    title: "Análise Preditiva de Ativos Financeiros com Modelos LSTM"
+    year: 2025
+    notes: "The study audited by this package: a 10-page report and three notebooks, the author's archival material, not distributed. manifest/SOURCE-2025.sha256 records the SHA-256 of its ten files."

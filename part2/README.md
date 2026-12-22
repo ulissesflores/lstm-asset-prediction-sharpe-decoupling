@@ -19,7 +19,7 @@ points to the package root, so that every relative path written in the chain fil
 | `parte-ii/*.py`, `parte-ii/testes/` | Execution code (`rodar.py`, `previsores.py`, `series.py`), evaluation code (`avaliar.py`), the checks written after the results (`conferencia_independente.py`, `p5_datas_parte_i.py`, `numeros_texto.py`) and the tests of the code |
 | `parte-ii/CADEIA-*.sha256`, `*.ots` | The hash chain: code -> forecasts -> results -> amendment 5 -> numbers quoted in the text, each link carrying the hash of the previous one, each with its timestamp receipt |
 | `parte-ii/saida/resultados/` | Result tables T-A to T-E, per series and per forecaster, and the secondary analyses |
-| `parte-ii/saida/texto/numeros-parte-ii.json` | The aggregates the paper quotes, derived from the tables only |
+| `parte-ii/saida/texto/numeros-parte-ii.json` | The aggregates the paper quotes, derived from the result tables and from the P5 log `saida/logs/p5-datas-parte-i.txt` |
 
 ## What is not here, and why
 
@@ -35,20 +35,48 @@ points to the package root, so that every relative path written in the chain fil
 
 ```bash
 cd part2/parte-ii
-shasum -a 256 -c CADEIA-3-resultados.sha256   # every result table; one line (avaliar.log) is reported missing
+shasum -a 256 -c CADEIA-3-resultados.sha256 2>&1 | grep -v ': OK$'   # every result table; prints only the exception (avaliar.log is not distributed)
 shasum -a 256 -c CADEIA-4-emenda5.sha256      # protocol in force, the P5 check and the independent check
 shasum -a 256 -c CADEIA-5-numeros-texto.sha256 # the aggregates the paper quotes and the script that derives them
 ots verify CADEIA-3-resultados.sha256.ots     # needs the OpenTimestamps client and a Bitcoin node or block explorer
 ```
 
 `CADEIA-1-codigo.sha256` and `CADEIA-1b-emenda4.sha256` list the protocol as it was at that moment; the line of
-the protocol does not match the current file because amendments were appended later. The matching bytes are the
-two preserved copies named above. The receipt `CADEIA-1-codigo.sha256.ots` stamps
+the protocol does not match the current file because amendments were appended later. Only the amendment-4 line
+(`CADEIA-1b`, `c25d3db9…`) matches a preserved copy (`…emenda-4-c25d3db98cb3399e.md`); the text as first frozen
+(`7def78c3…`, `CONGELAMENTO.sha256`) is also preserved. The protocol lines of `CADEIA-1-codigo` (amendment 3,
+`24667909…`) and of `CONGELAMENTO-2` and `-3` (`1c033f0c…`, `5023b669…`) match the first 250, 210 and 222 lines
+of the current protocol, rebuilt and checked by `python scripts/reconstruct_protocol_versions.py`. The receipt `CADEIA-1-codigo.sha256.ots` stamps
 `CADEIA-1-codigo.carimbado-0c5580dd.sha256`, the file before one line (a launcher that was not used) was added.
 
 ## Re-run
 
 With the data obtained and placed as `dados-parte-ii/` expects, `parte-ii/lancar2.sh` runs the forecasts
 (about 128,000 network fits; hours of processor time) and `parte-ii/avaliar.py` rebuilds the tables.
-`python parte-ii/numeros_texto.py` rebuilds the aggregates from the tables in this folder without any data.
+`python parte-ii/numeros_texto.py` rebuilds the aggregates from the tables and the P5 log in this folder without
+any price data. After re-running `avaliar.py`, rerun `p5_datas_parte_i.py` first (it needs `data/btc_usd.csv` and
+the forecast files), then `numeros_texto.py`; otherwise new tables meet the historical P5 log.
 Python 3.11 and the versions in `parte-ii/requirements-parte-ii.txt`.
+
+Getting the data (do this in a disposable copy of the package, never in the historical folder; the routines
+read the package root through the link `part2/repo`, which `cp -R` keeps; paths below are relative to `part2/`):
+
+1. `mkdir -p dados-parte-ii/bcb-ptax dados-parte-ii/bce dados-parte-ii/cripto-kaggle` (the download script does
+   not create these folders).
+2. `python -I dados-parte-ii/baixar_cambio.py dados-parte-ii` (from `part2/`). It downloads only the ECB zip
+   (`eurofxref-hist.zip`); extract the file the series loader reads with
+   `unzip -p bce/eurofxref-hist.zip eurofxref-hist.csv > bce/eurofxref-hist.csv`.
+3. Place the Kaggle file (version 3) as `cripto-kaggle/cryptocurrencypricehistory-v3.zip`.
+4. Read `baixar.log`: a failed download is a line marked `FALHA`, and the script still exits with status 0, so
+   any `FALHA` line means the data are incomplete.
+5. Compare the new `MANIFESTO.sha256` with the published one. The ECB file will differ, because the series
+   keeps growing, and the BCB cut is fixed at 2026-11-13; any other difference is a problem.
+6. Run `python series.py` in `parte-ii/`; it aborts if the length, the dates or the folds disagree with T-A.
+
+Notes on the launcher and on reruns:
+
+- `lancar2.sh` as hashed never returns by itself on macOS (its final `wait` also waits for `caffeinate -w $$`)
+  and retries a failing worker without a limit. Stop it with `touch saida/logs/PARAR`, then `pkill caffeinate`.
+- Reruns must start from an empty `saida/`: the checkpoint header does not bind the raw data, the configuration
+  or the library versions, and `avaliar.py` reads every `<forecaster>_s*.jsonl` it finds. Before `avaliar.py`,
+  run `manifesto_previsoes.py` and treat any "fora do manifesto" warning as an error.

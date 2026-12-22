@@ -10,8 +10,6 @@
 ![License: Apache-2.0 (code)](https://img.shields.io/badge/code-Apache--2.0-blue)
 ![License: CC BY 4.0 (text, figures, results)](https://img.shields.io/badge/text%20%26%20results-CC%20BY%204.0-lightgrey)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests: passing](https://img.shields.io/badge/tests-passing-brightgreen)
-![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-green)
 [![verify](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/lstm-asset-prediction-sharpe-decoupling/blob/main/colab/replication.ipynb)
@@ -47,7 +45,7 @@
 ## The paper
 
 The paper behind this repository (Portuguese, with an English abstract) is not distributed in this version.
-Every number quoted on this page is an assertion in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) and [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py),
+Every number of two or more digits quoted on this page (checked as a set, not row by row) is listed, with the artifact expression that computes it, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) and [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py),
 which also checks the numbers printed in the paper against the frozen artifacts. The figures carry Portuguese labels, as in the paper.
 
 | Edition | Status |
@@ -60,7 +58,7 @@ which also checks the numbers printed in the paper against the frozen artifacts.
 1. **A deterministic re-execution with the whole chain exposed.** The pipeline of the original study (seven technical
    indicators, 10-day windows, one LSTM layer, a strategy simulation) is re-run on frozen data with a fixed seed, and
    every prediction is persisted, so every reported number can be re-derived from the frozen predictions without
-   TensorFlow by whoever holds the price data; the data and the predictions are not distributed, so in this repository the numbers are
+   TensorFlow by whoever holds the price data (except the data hashes, the fidelity bound and, for MSFT, the canonical MASE, the row counts and the dates, which are carried from the frozen file); the data and the predictions are not distributed, so in this repository the numbers are
    frozen evidence (see "Frozen, not re-derivable by third parties").
 2. **The evaluation layers the original study omitted, on the same predictions.** Metrics in price units, the
    random-walk baseline with MASE, the Diebold-Mariano test with autocorrelation-robust variance, the
@@ -89,7 +87,7 @@ which also checks the numbers printed in the paper against the frozen artifacts.
 | Uncertainty | 10000 bootstrap resamples, circular blocks of 20 days, 95% intervals |
 | Costs | 0, 10 and 25 basis points per unit of turnover |
 | Part II: series | 56 daily series: 10 exchange rates against the Brazilian real (Banco Central do Brasil, PTAX), 37 against the euro (European Central Bank) and 9 crypto-assets (the Kaggle set of Part I) |
-| Part II: scheme | rolling window: each fold trains on the previous 500 observations and forecasts the next 21 days, with the scaler fitted on the fold's training window only; 12802 folds, 268143 forecast days |
+| Part II: scheme | rolling window: each fold trains on the previous 500 observations and forecasts each of the next 21 days one step ahead (the network is not refitted inside the fold), with the scaler fitted on the fold's training window only; 12802 folds, 268143 forecast days |
 | Part II: forecasters | random walk, drift, ARIMA, exponential smoothing, Theta, NLinear, the LSTM of Part I with its original hyperparameters (level LSTM) and the same LSTM with a log-return target; the LSTMs run with five seeds and the median forecast is used |
 | Part II: main test | per series, mean difference of the scaled absolute error (the absolute error over the mean absolute daily change in the fold's training window) against the random walk over its long-run standard error (Newey-West), two-sided at 5%, Holm correction over the 56 series; in a rolling window this is the unconditional test of Giacomini and White (2006) |
 

@@ -11,7 +11,7 @@
 databases on 2026-12-22 (`pip-audit --no-deps --disable-pip`) reports 50 known vulnerabilities in
 five packages (pillow, urllib3, certifi, werkzeug, setuptools). The CI requirements
 (`.github/requirements/`) are separate files: the lint set audits clean; the Track 1 set reports one
-vulnerability in pillow 13.0.0 (CVE-2026-137940) for which the advisory lists no fixed version yet.
+vulnerability in pillow 13.0.0 (CVE-2026-137940) for which the advisory names 13.1.0 as the patched version; on 2026-12-22 PyPI still offers 13.0.0 as the latest release, so the pin cannot move yet.
 
 ## Decision
 

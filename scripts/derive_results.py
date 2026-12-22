@@ -258,6 +258,7 @@ def main(keep: Path | None) -> int:
         problems = check_data_contract(cfg, frozen)
 
         derived = derive_results(cfg, frozen, npz)
+        n_carried = sum(derived["assets"][a] is frozen["assets"][a] for a in derived["assets"])
         results_cmp = Comparison()
         results_cmp.walk(derived, frozen)
         (work / "results.json").write_text(
@@ -301,7 +302,14 @@ def main(keep: Path | None) -> int:
     print(f"[figures] {len(expected)} files rendered")
     for p in problems:
         print(f"[FAIL] {p}")
-    print("derivation " + ("verified" if not problems else "FAILED"))
+    if n_carried:
+        print(
+            f"[carried] {n_carried} of {len(frozen['assets'])} asset blocks were copied from the "
+            "frozen results.json, so the [match] line for results.json compares them with "
+            "themselves; only the summary table and the 20-seed summary are recomputed here"
+        )
+    note = f" ({n_carried} asset block(s) carried, not recomputed)" if n_carried else ""
+    print("derivation " + ("verified" if not problems else "FAILED") + note)
     return 1 if problems else 0
 
 

@@ -39,6 +39,7 @@ Repository: https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoup
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +64,26 @@ def load_rows() -> list[tuple[str, str, str]]:
         for table in ("PAPER_NUMBERS", "PART1_NUMBERS", "PART2_NUMBERS"):
             rows += list(getattr(module, table, []))
     return rows
+
+
+def _whole_number(form: str, text: str) -> bool:
+    """Return True when ``form`` occurs in ``text`` as a whole number, not inside a longer one.
+
+    Parameters
+    ----------
+    form : str
+        One printed form of a number, such as ``0,5`` or ``1.309``.
+    text : str
+        The article text.
+
+    Returns
+    -------
+    bool
+        False when every occurrence is glued to a neighbouring digit, comma or dot-digit, so
+        that ``0,5`` is not found inside ``10,52``.
+    """
+    pattern = r"(?<![\w,.])" + re.escape(form) + r"(?!\d)(?![,.]\d)"
+    return re.search(pattern, text) is not None
 
 
 def printed_forms(token: str) -> set[str]:
@@ -120,7 +141,7 @@ def main(argv: list[str]) -> int:
         missing = [
             (label, token)
             for label, token, _ in rows
-            if not any(form in text for form in printed_forms(token))
+            if not any(_whole_number(form, text) for form in printed_forms(token))
         ]
         for label, token in missing:
             print(f"NOT IN THE ARTICLE: {label} ({token!r})")

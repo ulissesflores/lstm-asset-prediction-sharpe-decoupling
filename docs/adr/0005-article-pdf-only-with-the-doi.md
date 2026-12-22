@@ -27,3 +27,6 @@ exist.
 
 The PDF and DOCX enter in the version that carries the DOI, together with the edition in each
 language that exists by then; the tests that read the article, if any, skip when it is absent.
+At that release, remove `docs/**/*.pdf`, `docs/**/*.docx` and `docs/paper/` from `.gitignore`, replace
+`test_no_article_pdf_or_docx_before_the_doi` by a test that the PDF exists and its SHA-256 is in the seal, and
+update the status line in the five READMEs.

@@ -31,6 +31,24 @@ This file is about the two series of Part I. The price data of Part II (56 excha
 crypto-asset series) are not distributed either; how to obtain them and their expected hashes are
 in [`part2/README.md`](../part2/README.md) and `part2/dados-parte-ii/`.
 
+**What a third party can obtain.**
+
+| Input | Can a third party obtain it? | From where, or how |
+|---|---|---|
+| `coin_Bitcoin.csv`, version 3 | yes | Kaggle (see below); the original source is CoinMarketCap, under its terms |
+| Calendar of the 1890 trading days | only through `data/msft.csv` | not distributed; no separate list is published |
+| MSFT price files | not identical | the provider revises adjusted prices, so a new download differs from the frozen files |
+| `output/predictions.npz`, `output/predictions_btc.npz` | no | held by the author; the SHA-256 of the first is below in this file |
+| Part II price data | yes | `part2/dados-parte-ii/baixar_cambio.py` and the Kaggle file, version 3; the ECB series keeps growing, so its hash will differ (`part2/README.md`) |
+
+**What each command needs.**
+
+| Command | Needs | Can a third party obtain it? |
+|---|---|---|
+| `scripts/crop_btc.py` | `coin_Bitcoin.csv`, version 3, and a file with the 1890 trading dates (`data/msft.csv`) | the first, yes; the calendar, not distributed |
+| `scripts/derive_results.py`, full recomputation | the four price files and `output/predictions.npz` | the predictions archive is held by the author; its SHA-256 is below |
+| `scripts/run_experiment.py` | the price files, with the recorded hashes | BTC yes; MSFT not identical |
+
 ## BTC: how to obtain it
 
 Source: the Kaggle dataset "Cryptocurrency Historical Prices" (Rajkumar, 2021), slug
@@ -83,6 +101,12 @@ the two MSFT files are not in this repository. What is recorded instead:
   that the default of `auto_adjust` had changed to `True`, and `configs/run.json` records the
   snapshot as `yfinance auto_adjust=True`: the prices are adjusted for dividends and splits;
 - the column order of the snapshot: `Date, Open, High, Low, Close, Volume`.
+
+Not recorded and not recoverable from the package: the yfinance version, the flattening of the returned
+columns, the rounding and serialization, and the trim to 2014-01-02..2021-07-06 (the notebook
+`step1_data_preparation.ipynb` is not distributed). Two procedures are open to a reader: (a) an exact check,
+holding a file whose SHA-256 equals the table above; (b) a new replication, downloading again, accepting
+different prices and rerunning `scripts/run_experiment.py`; the frozen numbers are then not expected to match.
 
 Adjusted prices are recomputed by the provider whenever a dividend or split occurs, and the provider
 may revise history, so a fresh download will not reproduce these files bit for bit. The MSFT result
