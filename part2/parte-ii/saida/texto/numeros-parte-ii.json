@@ -1,0 +1,621 @@
+{
+ "T-C": [
+  {
+   "afirmacao": "C1",
+   "detalhe": "{\"afirmacao\": \"C1\", \"n_series\": 53, \"spearman\": 0.968472826963393, \"ic95_estacionario\": [0.9360546686018384, 0.971055071762619], \"veredito\": \"confirma\"}",
+   "veredito": "confirma"
+  },
+  {
+   "afirmacao": "C2",
+   "detalhe": "{\"afirmacao\": \"C2\", \"pares_classificados\": 12320, \"empates\": 0, \"fora_da_condicao\": 0, \"veredito\": \"confirma\"}",
+   "veredito": "confirma"
+  },
+  {
+   "afirmacao": "C3",
+   "detalhe": "{\"afirmacao\": \"C3\", \"spearman_por_classe\": {\"cambio-BCB\": 0.7696969696969697, \"cambio-BCE\": 0.9909909909909909, \"cripto\": 0.6833333333333333}, \"ic95_estacionario\": {\"cambio-BCB\": [0.5878787878787878, 0.9393939393939393], \"cambio-BCE\": [0.975343764817449, 0.9938359412043622], \"cripto\": [0.45, 0.8666666666666667]}, \"veredito\": \"inconclusivo\"}",
+   "veredito": "inconclusivo"
+  },
+  {
+   "afirmacao": "P4",
+   "detalhe": "{\"afirmacao\": \"P4\", \"n_series\": 56, \"series_com_S_positivo\": 0, \"series_rejeitadas_a_favor\": [], \"veredito\": \"confirma\"}",
+   "veredito": "confirma"
+  },
+  {
+   "afirmacao": "P5",
+   "detalhe": "{\"afirmacao\": \"P5\", \"n_dias\": 799, \"B\": 0.002849770074074475, \"S\": -1.195340655664621, \"limite_B\": 0.0366, \"limite_S\": -4.4425, \"B_confere\": true, \"S_confere\": true, \"veredito\": \"confirma\"}",
+   "veredito": "confirma"
+  },
+  {
+   "afirmacao": "P6",
+   "detalhe": "{\"afirmacao\": \"P6\", \"dias_indefinidos_pct_mediana\": 3.7192714024548907, \"dias_indefinidos_pct_max\": 19.11764705882353, \"veredito\": \"relatada, nao testada\"}",
+   "veredito": "relatada, nao testada"
+  }
+ ],
+ "_nota": "agregados descritivos derivados das tabelas; o que decide esta em T-C",
+ "btc": {
+  "LN": {
+   "B": 0.001358496381,
+   "S": -1.260320719,
+   "mape_n_pct": 9.412337259000001,
+   "mape_pct": 5.379793611
+  },
+  "LR": {
+   "B": -0.0002386758491,
+   "S": -0.1315485093,
+   "mape_n_pct": 4.6643219469999995,
+   "mape_pct": 2.776152746
+  },
+  "RW": {
+   "B": -0.001019749051,
+   "S": 0.0,
+   "mape_n_pct": 4.360415041,
+   "mape_pct": 2.5652426950000002
+  },
+  "n_dias": 2471
+ },
+ "classe_media": {
+  "cambio-BCB|AR": {
+   "dbar": 0.004295504557,
+   "n": 6478,
+   "p": 0.002184988836,
+   "t": 3.063863084
+  },
+  "cambio-BCB|DR": {
+   "dbar": 0.0003082033304,
+   "n": 6478,
+   "p": 0.6390640086,
+   "t": 0.4690078729
+  },
+  "cambio-BCB|ETS": {
+   "dbar": 0.0009503287583,
+   "n": 6478,
+   "p": 0.1285168802,
+   "t": 1.519976507
+  },
+  "cambio-BCB|LN": {
+   "dbar": 0.7695939072,
+   "n": 6478,
+   "p": 2.90840094e-142,
+   "t": 25.39439368
+  },
+  "cambio-BCB|LR": {
+   "dbar": 0.03924103051,
+   "n": 6478,
+   "p": 1.042521062e-24,
+   "t": 10.26224705
+  },
+  "cambio-BCB|NL": {
+   "dbar": 0.01598454362,
+   "n": 6478,
+   "p": 1.186029007e-11,
+   "t": 6.781903243
+  },
+  "cambio-BCB|TH": {
+   "dbar": 0.0003349272582,
+   "n": 6478,
+   "p": 0.566850965,
+   "t": 0.5726953816
+  },
+  "cambio-BCE|AR": {
+   "dbar": 0.09763372263,
+   "n": 6616,
+   "p": 0.09236410523,
+   "t": 1.683056754
+  },
+  "cambio-BCE|DR": {
+   "dbar": 0.002622333489,
+   "n": 6616,
+   "p": 2.7554262319999997e-23,
+   "t": 9.941180336
+  },
+  "cambio-BCE|ETS": {
+   "dbar": 0.003991873197,
+   "n": 6616,
+   "p": 3.22105909e-12,
+   "t": 6.967725502
+  },
+  "cambio-BCE|LN": {
+   "dbar": 0.7715389942,
+   "n": 6616,
+   "p": 1.418946511e-294,
+   "t": 36.68191068
+  },
+  "cambio-BCE|LR": {
+   "dbar": 0.05759707924,
+   "n": 6616,
+   "p": 8.22113072e-25,
+   "t": 10.28515311
+  },
+  "cambio-BCE|NL": {
+   "dbar": 0.02382578396,
+   "n": 6616,
+   "p": 6.235250339e-74,
+   "t": 18.18963633
+  },
+  "cambio-BCE|TH": {
+   "dbar": 0.002394477925,
+   "n": 6616,
+   "p": 9.577098484e-12,
+   "t": 6.812719173
+  },
+  "cripto|AR": {
+   "dbar": 0.2145160425,
+   "n": 2471,
+   "p": 0.02227771132,
+   "t": 2.285599297
+  },
+  "cripto|DR": {
+   "dbar": 0.002470289171,
+   "n": 2471,
+   "p": 0.03487221168,
+   "t": 2.109839166
+  },
+  "cripto|ETS": {
+   "dbar": 0.08812606179,
+   "n": 2471,
+   "p": 0.2341267691,
+   "t": 1.189795524
+  },
+  "cripto|LN": {
+   "dbar": 3.732358565,
+   "n": 2471,
+   "p": 1.954364725e-11,
+   "t": 6.709392396
+  },
+  "cripto|LR": {
+   "dbar": 1.251222152,
+   "n": 2471,
+   "p": 2.323574941e-05,
+   "t": 4.231287456
+  },
+  "cripto|NL": {
+   "dbar": 0.4049561167,
+   "n": 2471,
+   "p": 0.0009245139873,
+   "t": 3.312544555
+  },
+  "cripto|TH": {
+   "dbar": 0.05738584447,
+   "n": 2471,
+   "p": 0.4379290431,
+   "t": 0.7756950842
+  }
+ },
+ "expansiva": {
+  "AR": {
+   "holm_a_favor": 0,
+   "holm_contra": 4,
+   "n": 56,
+   "series_a_favor": []
+  },
+  "DR": {
+   "holm_a_favor": 1,
+   "holm_contra": 5,
+   "n": 56,
+   "series_a_favor": [
+    "cambio-BCE:EUR/TRY"
+   ]
+  },
+  "NL": {
+   "holm_a_favor": 0,
+   "holm_contra": 18,
+   "n": 56,
+   "series_a_favor": []
+  }
+ },
+ "laudo": {
+  "cw_a_favor": 13,
+  "cw_a_favor_por_classe": {
+   "cambio-BCB": 8,
+   "cambio-BCE": 4,
+   "cripto": 1
+  },
+  "cw_holm56": [
+   "cripto:USDT/USD"
+  ],
+  "faixa_sementes_pct_mediana": {
+   "LN": 0.6804049112,
+   "LR": 0.26840011264999997
+  },
+  "hln_muda_decisao": 0,
+  "n_testes": 392,
+  "rho_sens_RW_mediana_por_classe": {
+   "cambio-BCB": 25.58933957,
+   "cambio-BCE": 42.51777102,
+   "cripto": 2.374492779
+  },
+  "w_usdt": 26.35602244
+ },
+ "p5": {
+  "551": {
+   "B": 0.001711,
+   "S": -1.032021
+  },
+  "799": {
+   "B": 0.00285,
+   "S": -1.195341
+  }
+ },
+ "pares": {
+  "discordantes_por_previsor": {
+   "AR": 914,
+   "DR": 946,
+   "ETS": 915,
+   "LN": 859,
+   "LR": 934,
+   "NL": 929,
+   "RW": 944,
+   "TH": 916
+  },
+  "discordantes_total": 7357,
+  "por_previsor": 1540,
+  "total": 12320
+ },
+ "previsores": {
+  "AR": {
+   "S_max": 0.04959293506,
+   "S_mediana": -0.0061732142165,
+   "S_mediana_por_classe": {
+    "cambio-BCB": -0.004228002347,
+    "cambio-BCE": -0.005985901117,
+    "cripto": -0.03680133812
+   },
+   "S_min": -2.946213652,
+   "S_positivo": 2,
+   "bruto_a_favor": 0,
+   "bruto_contra": 36,
+   "clark_west_rejeita": 13,
+   "falhas_dias": 0,
+   "gw_cond_p_menor_05": 36,
+   "holm_a_favor": 0,
+   "holm_contra": 13,
+   "mape_n_pct_mediana_por_classe": {
+    "cambio-BCB": 8.0825136145,
+    "cambio-BCE": 8.103598257,
+    "cripto": 7.16101914
+   },
+   "mape_pct_mediana_por_classe": {
+    "cambio-BCB": 0.69975927835,
+    "cambio-BCE": 0.39273599150000005,
+    "cripto": 3.9249884460000004
+   },
+   "mcs_no_conjunto": 27,
+   "rho_mediana_por_classe": {
+    "cambio-BCB": 11.667056855,
+    "cambio-BCE": 21.22010591,
+    "cripto": 1.691833198
+   },
+   "series_S_positivo": [
+    "cambio-BCE:EUR/TRL",
+    "cripto:USDT/USD"
+   ],
+   "t_max": 6.835193147,
+   "t_min": 0.3633918883
+  },
+  "DR": {
+   "S_max": 0.005619143945,
+   "S_mediana": -0.001259578516,
+   "S_mediana_por_classe": {
+    "cambio-BCB": -0.0008501514721000001,
+    "cambio-BCE": -0.001438290933,
+    "cripto": -0.002557365452
+   },
+   "S_min": -0.05205606758,
+   "S_positivo": 4,
+   "bruto_a_favor": 1,
+   "bruto_contra": 21,
+   "falhas_dias": 0,
+   "gw_cond_p_menor_05": 24,
+   "holm_a_favor": 0,
+   "holm_contra": 4,
+   "mape_n_pct_mediana_por_classe": {
+    "cambio-BCB": 8.0405583325,
+    "cambio-BCE": 8.053786438000001,
+    "cripto": 6.894765991
+   },
+   "mape_pct_mediana_por_classe": {
+    "cambio-BCB": 0.69584860705,
+    "cambio-BCE": 0.389446118,
+    "cripto": 3.835811267
+   },
+   "mcs_no_conjunto": 39,
+   "rho_mediana_por_classe": {
+    "cambio-BCB": 11.67408745,
+    "cambio-BCE": 21.64673797,
+    "cripto": 1.703906314
+   },
+   "series_S_positivo": [
+    "cambio-BCE:EUR/ILS",
+    "cambio-BCE:EUR/JPY",
+    "cambio-BCE:EUR/TRY",
+    "cripto:ETH/USD"
+   ],
+   "t_max": 8.204421425,
+   "t_min": -2.217787557
+  },
+  "ETS": {
+   "S_max": 0.06421600006,
+   "S_mediana": -0.00138069108,
+   "S_mediana_por_classe": {
+    "cambio-BCB": -0.00068008313405,
+    "cambio-BCE": -0.001390865714,
+    "cripto": -0.01602589954
+   },
+   "S_min": -0.1158748195,
+   "S_positivo": 6,
+   "bruto_a_favor": 0,
+   "bruto_contra": 10,
+   "falhas_dias": 0,
+   "gw_cond_p_menor_05": 11,
+   "holm_a_favor": 0,
+   "holm_contra": 1,
+   "mape_n_pct_mediana_por_classe": {
+    "cambio-BCB": 8.043645986,
+    "cambio-BCE": 8.060342595,
+    "cripto": 6.547067546
+   },
+   "mape_pct_mediana_por_classe": {
+    "cambio-BCB": 0.69636527655,
+    "cambio-BCE": 0.3895806984,
+    "cripto": 3.8553956780000003
+   },
+   "mcs_no_conjunto": 45,
+   "rho_mediana_por_classe": {
+    "cambio-BCB": 11.692137745,
+    "cambio-BCE": 21.71654988,
+    "cripto": 1.698007227
+   },
+   "series_S_positivo": [
+    "cambio-BCB:CAD/BRL",
+    "cambio-BCE:EUR/AUD",
+    "cambio-BCE:EUR/KRW",
+    "cambio-BCE:EUR/ZAR",
+    "cripto:USDT/USD",
+    "cripto:XMR/USD"
+   ],
+   "t_max": 6.844470125,
+   "t_min": -1.276831019
+  },
+  "LN": {
+   "S_max": -0.1955393259,
+   "S_mediana": -0.7195306700499999,
+   "S_mediana_por_classe": {
+    "cambio-BCB": -0.7181748412,
+    "cambio-BCE": -0.7014904075,
+    "cripto": -1.260320719
+   },
+   "S_min": -2.503095424,
+   "S_positivo": 0,
+   "bruto_a_favor": 0,
+   "bruto_contra": 56,
+   "faixa_sementes_mediana": 0.006804049112,
+   "falhas_dias": 0,
+   "gw_cond_p_menor_05": 56,
+   "holm_a_favor": 0,
+   "holm_contra": 56,
+   "mape_n_pct_mediana_por_classe": {
+    "cambio-BCB": 13.412913435000002,
+    "cambio-BCE": 13.57614999,
+    "cripto": 16.45131702
+   },
+   "mape_pct_mediana_por_classe": {
+    "cambio-BCB": 1.1966864495,
+    "cambio-BCE": 0.6511082678000001,
+    "cripto": 9.24606483
+   },
+   "mcs_no_conjunto": 3,
+   "rho_mediana_por_classe": {
+    "cambio-BCB": 11.121155275,
+    "cambio-BCE": 21.18882259,
+    "cripto": 1.796119869
+   },
+   "series_S_positivo": [],
+   "t_max": 23.30974714,
+   "t_min": 2.425741334
+  },
+  "LR": {
+   "S_max": -0.0201074613,
+   "S_mediana": -0.040599184395,
+   "S_mediana_por_classe": {
+    "cambio-BCB": -0.03734534988,
+    "cambio-BCE": -0.036092459,
+    "cripto": -0.2226642566
+   },
+   "S_min": -1.190889939,
+   "S_positivo": 0,
+   "bruto_a_favor": 0,
+   "bruto_contra": 56,
+   "faixa_sementes_mediana": 0.0026840011265,
+   "falhas_dias": 0,
+   "gw_cond_p_menor_05": 56,
+   "holm_a_favor": 0,
+   "holm_contra": 50,
+   "mape_n_pct_mediana_por_classe": {
+    "cambio-BCB": 8.488486805500001,
+    "cambio-BCE": 8.713171169,
+    "cripto": 8.326650365
+   },
+   "mape_pct_mediana_por_classe": {
+    "cambio-BCB": 0.7224110067499999,
+    "cambio-BCE": 0.4046445085,
+    "cripto": 4.655846449
+   },
+   "mcs_no_conjunto": 8,
+   "rho_mediana_por_classe": {
+    "cambio-BCB": 11.77532541,
+    "cambio-BCE": 21.9167916,
+    "cripto": 1.680138801
+   },
+   "series_S_positivo": [],
+   "t_max": 9.845182447,
+   "t_min": 1.969426142
+  },
+  "NL": {
+   "S_max": 0.02039186392,
+   "S_mediana": -0.016796648095,
+   "S_mediana_por_classe": {
+    "cambio-BCB": -0.01501435246,
+    "cambio-BCE": -0.01738656184,
+    "cripto": -0.07890640988
+   },
+   "S_min": -0.2623993821,
+   "S_positivo": 1,
+   "bruto_a_favor": 0,
+   "bruto_contra": 54,
+   "falhas_dias": 0,
+   "gw_cond_p_menor_05": 54,
+   "holm_a_favor": 0,
+   "holm_contra": 49,
+   "mape_n_pct_mediana_por_classe": {
+    "cambio-BCB": 8.1785310965,
+    "cambio-BCE": 8.440241368999999,
+    "cripto": 7.175253615000001
+   },
+   "mape_pct_mediana_por_classe": {
+    "cambio-BCB": 0.70647216285,
+    "cambio-BCE": 0.3946303124,
+    "cripto": 4.44940513
+   },
+   "mcs_no_conjunto": 6,
+   "rho_mediana_por_classe": {
+    "cambio-BCB": 11.688996509999999,
+    "cambio-BCE": 21.45755188,
+    "cripto": 1.698684344
+   },
+   "series_S_positivo": [
+    "cripto:USDT/USD"
+   ],
+   "t_max": 8.472680071,
+   "t_min": 1.009567508
+  },
+  "RW": {
+   "S_max": 0.0,
+   "S_mediana": 0.0,
+   "S_mediana_por_classe": {
+    "cambio-BCB": 0.0,
+    "cambio-BCE": 0.0,
+    "cripto": 0.0
+   },
+   "S_min": 0.0,
+   "S_positivo": 0,
+   "falhas_dias": 0,
+   "mape_n_pct_mediana_por_classe": {
+    "cambio-BCB": 8.0293467775,
+    "cambio-BCE": 8.045391303,
+    "cripto": 6.883399437
+   },
+   "mape_pct_mediana_por_classe": {
+    "cambio-BCB": 0.69545023765,
+    "cambio-BCE": 0.3894496313,
+    "cripto": 3.830080005
+   },
+   "mcs_no_conjunto": 56,
+   "rho_mediana_por_classe": {
+    "cambio-BCB": 11.696721155,
+    "cambio-BCE": 21.72140273,
+    "cripto": 1.699806045
+   }
+  },
+  "TH": {
+   "S_max": 0.07035952126,
+   "S_mediana": -0.00079587455645,
+   "S_mediana_por_classe": {
+    "cambio-BCB": -0.0007174499786999999,
+    "cambio-BCE": -0.0008191485835,
+    "cripto": -0.0005594868764
+   },
+   "S_min": -0.1175899703,
+   "S_positivo": 15,
+   "bruto_a_favor": 0,
+   "bruto_contra": 14,
+   "falhas_dias": 0,
+   "gw_cond_p_menor_05": 9,
+   "holm_a_favor": 0,
+   "holm_contra": 2,
+   "mape_n_pct_mediana_por_classe": {
+    "cambio-BCB": 8.0329041075,
+    "cambio-BCE": 8.057711956999999,
+    "cripto": 6.517225213
+   },
+   "mape_pct_mediana_por_classe": {
+    "cambio-BCB": 0.69621032815,
+    "cambio-BCE": 0.3900945818,
+    "cripto": 3.8306604
+   },
+   "mcs_no_conjunto": 45,
+   "rho_mediana_por_classe": {
+    "cambio-BCB": 11.68051734,
+    "cambio-BCE": 21.65954641,
+    "cripto": 1.700927348
+   },
+   "series_S_positivo": [
+    "cambio-BCB:AUD/BRL",
+    "cambio-BCB:CAD/BRL",
+    "cambio-BCB:NOK/BRL",
+    "cambio-BCE:EUR/AUD",
+    "cambio-BCE:EUR/JPY",
+    "cambio-BCE:EUR/KRW",
+    "cambio-BCE:EUR/ROL",
+    "cambio-BCE:EUR/SIT",
+    "cambio-BCE:EUR/SKK",
+    "cambio-BCE:EUR/TRY",
+    "cambio-BCE:EUR/ZAR",
+    "cripto:BTC/USD",
+    "cripto:DOGE/USD",
+    "cripto:USDT/USD",
+    "cripto:XMR/USD"
+   ],
+   "t_max": 9.252062971,
+   "t_min": -1.612441871
+  }
+ },
+ "series": {
+  "dias_previstos": 268143,
+  "dobras": 12802,
+  "fim_max": "2026-11-13",
+  "inicio_min": "2001-01-10",
+  "por_classe": {
+   "cambio-BCB": 10,
+   "cambio-BCE": 37,
+   "cripto": 9
+  },
+  "por_classe_estrato": {
+   "cambio-BCB|livre": 10,
+   "cambio-BCE|atrelada": 3,
+   "cambio-BCE|livre": 34,
+   "cripto|livre": 9
+  },
+  "total": 56
+ },
+ "unidade": {
+  "indef_pct_max": 19.11764706,
+  "indef_pct_mediana": 3.7192714025,
+  "indef_pct_mediana_por_classe": {
+   "cambio-BCB": 4.083050324,
+   "cambio-BCE": 4.0356711,
+   "cripto": 2.073170732
+  },
+  "indef_pct_min": 0.0,
+  "indef_serie_max": "cambio-BCE:EUR/SKK",
+  "series_com_indef": 51,
+  "w_corte_unico_mediana_por_classe": {
+   "cambio-BCB": 1.3403008515,
+   "cambio-BCE": 3.884872206,
+   "cripto": 1.009704938
+  },
+  "w_movel_mediana_livres_por_classe": {
+   "cambio-BCB": 5.9062582305,
+   "cambio-BCE": 12.365881434999999,
+   "cripto": 1.494725254
+  },
+  "w_movel_mediana_max": 469.081761,
+  "w_movel_mediana_min": 1.096548352,
+  "w_movel_mediana_por_classe": {
+   "cambio-BCB": 5.9062582305,
+   "cambio-BCE": 12.89487081,
+   "cripto": 1.494725254
+  },
+  "w_movel_serie_max": "cambio-BCE:EUR/DKK",
+  "w_movel_serie_min": "cripto:XEM/USD"
+ }
+}

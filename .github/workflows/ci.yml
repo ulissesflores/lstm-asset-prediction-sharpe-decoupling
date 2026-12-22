@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Verify the replication package on every push and pull request.
+#
+# Four jobs. The verify job installs the hash-pinned requirements of the frozen run on Python 3.11,
+# checks the committed seal and runs run_all.py (Track 1): derived results compared with the
+# frozen ones, every published number locked by pytest, seal again. The price files and the
+# prediction archives are provider data and are not in the repository, so the BTC and MSFT blocks
+# are carried from the frozen results and the tests that need those files are skipped, each naming
+# the file; Track 2 (retraining, TensorFlow) is not run here. The lint job runs ruff (check and
+# format) and interrogate on the code written for the package (part2/ is a frozen record and is
+# excluded by pyproject.toml). The reuse job checks licence and copyright coverage against
+# REUSE.toml. The attest job runs only on a push to main after the other three pass, and
+# publishes a signed SLSA build-provenance attestation (Sigstore) for the seal files; check it with
+# `gh attestation verify manifest/SHA256SUMS.txt -R ulissesflores/lstm-asset-prediction-sharpe-decoupling`.
+# Every action is pinned to a full commit SHA (version in the comment) and the token is read-only
+# except where a job needs more.
+#
+# Inputs
+# ------
+# - .github/requirements/ci.txt and lint.txt (pip --require-hashes)
+# - run_all.py, make_provenance.py, verify_paper_numbers.py, scripts/, tests/
+# - manifest/SHA256SUMS.txt, output/provenance.json
+# - REUSE.toml and LICENSES/
+#
+# Outputs
+# -------
+# - pass or fail status of each job in the GitHub Actions log
+# - on push to main: a build-provenance attestation for the seal files
+# - no files are written to the repository
+#
+# Usage
+# -----
+# Run by GitHub Actions on push and pull request.
+#
+# Author
+# ------
+# Carlos Ulisses Flores (Codex Hash Research Laboratory),
+# ORCID https://orcid.org/0000-0002-6034-7765.
+# Repository: https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling
+
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --require-hashes --no-deps -r .github/requirements/ci.txt
+      # 1. integrity first: the committed seal matches the files
+      - run: python -I make_provenance.py --verify
+      # 2. Track 1: derived results, tests that lock the published numbers, seal again
+      - run: python -I run_all.py
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        with:
+          version: "0.17.8"
+          args: check
+      - uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        with:
+          version: "0.17.8"
+          args: format --check
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --require-hashes --no-deps -r .github/requirements/lint.txt
+      - run: python -m interrogate run_all.py make_provenance.py verify_paper_numbers.py scripts/ tests/ assets/brand/
+  reuse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0
+  attest:
+    # SLSA attestation of the seal, signed by Sigstore with this workflow's identity; only on main
+    # and only after verify, lint and reuse pass
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify, lint, reuse]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            manifest/SHA256SUMS.txt
+            output/provenance.json

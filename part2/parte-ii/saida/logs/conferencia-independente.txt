@@ -1,0 +1,3 @@
+series=56; maior diferenca entre o S recalculado e o de T-B-metricas (LN e LR): 3.66e-10
+maior diferenca relativa entre a previsao do ingenuo e o valor do dia anterior: 0.00e+00
+series com S > 0 no recalculo: LN=0 LR=0

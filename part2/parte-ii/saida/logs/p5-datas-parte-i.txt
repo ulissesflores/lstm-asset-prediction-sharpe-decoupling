@@ -1,0 +1,4 @@
+datas de teste da Parte I em repo/data/btc_usd.csv no intervalo 2019-04-30 a 2021-07-06: 551
+intervalo corrido (leitura do avaliar.py): n=799  B=0.002850 (limite |B| < 0.0366: confere)  S=-1.195341 (limite S > -4.4425: confere)
+so as datas de teste da Parte I (texto do protocolo): n=551  B=0.001711 (limite |B| < 0.0366: confere)  S=-1.032021 (limite S > -4.4425: confere)
+datas da Parte I ausentes da serie da Parte II: 0 []

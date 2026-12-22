@@ -1,0 +1,82 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk"
+abstract: >-
+  Replication package for a forensic re-execution of an LSTM price forecaster that predicted the daily price of Bitcoin (BTC-USD) and Microsoft (MSFT) between 2014 and 2021 from seven technical indicators. The original error metrics were computed on min-max-normalized values, a unit with no economic interpretation, and the apparent cross-asset ordering (cryptocurrency more predictable than a blue-chip stock) disappears when the same metric is measured in price. Against the random walk that repeats yesterday's price the model loses by a factor of 3 to 7 in price-scale MAPE, with Diebold-Mariano tests under autocorrelation-robust variance rejecting equal accuracy. Directional accuracy is indistinguishable from chance, and the executed long-short strategy has a daily Sharpe ratio indistinguishable from zero and negative cumulative returns net of 25 basis points of costs. Part II extends the test, under a protocol hashed and externally timestamped before any forecast existed, to 56 exchange-rate and crypto-asset series with a rolling window and eight forecasters: the network loses to the random walk in all 56 series, no other forecaster beats the random walk in the main test after Holm correction, and with the random walk alone the normalized unit orders 944 of 1540 pairs of series opposite to price. The frozen record of Part II (protocol with its dated amendments, code, hash chain with timestamp receipts, result tables) is in part2/; its price files and per-day forecasts are not distributed, and it is not a pre-registration in a public registry. For Part I, the repository holds the frozen results, the code that re-derives every reported number from the frozen model predictions without TensorFlow (the predictions and the price files are provider data and are not distributed), tests that lock each published number to the frozen results, the code to retrain the model, and a SHA-256 chain over the distribution. It does not claim that deep learning cannot forecast prices: one untuned single-layer network, on two assets with one fixed 70/30 split and then on 56 series, does not condemn a method, only an evaluation protocol. The BTC and MSFT price files are provider data (CoinMarketCap and Yahoo Finance) and are not redistributed; their SHA-256 are recorded and data/README.md says how to obtain the BTC source file.
+authors:
+  - family-names: Flores
+    given-names: Carlos Ulisses
+    orcid: "https://orcid.org/0000-0002-6034-7765"
+    website: "https://ulissesflores.com"
+    affiliation: "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
+type: software
+version: 0.1.0
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+repository-code: "https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling"
+url: "https://ulissesflores.com"
+keywords:
+  - "time series forecasting"
+  - "LSTM"
+  - "random walk"
+  - "model evaluation"
+  - "risk-adjusted return"
+  - "reproducibility"
+references:
+  - type: article
+    authors: [{family-names: Hyndman, given-names: Rob J.}, {family-names: Koehler, given-names: Anne B.}]
+    title: "Another look at measures of forecast accuracy"
+    journal: "International Journal of Forecasting"
+    year: 2006
+    volume: 22
+    issue: 4
+    start: 679
+    end: 688
+    doi: "10.1016/j.ijforecast.2006.03.001"
+  - type: article
+    authors: [{family-names: Diebold, given-names: Francis X.}, {family-names: Mariano, given-names: Roberto S.}]
+    title: "Comparing predictive accuracy"
+    journal: "Journal of Business & Economic Statistics"
+    year: 1995
+    volume: 13
+    issue: 3
+    start: 253
+    end: 263
+    doi: "10.1080/07350015.1995.10524599"
+  - type: article
+    authors: [{family-names: Pesaran, given-names: M. Hashem}, {family-names: Timmermann, given-names: Allan}]
+    title: "A simple nonparametric test of predictive performance"
+    journal: "Journal of Business & Economic Statistics"
+    year: 1992
+    volume: 10
+    issue: 4
+    start: 461
+    end: 465
+    doi: "10.1080/07350015.1992.10509922"
+  - type: article
+    authors: [{family-names: Hewamalage, given-names: Hansika}, {family-names: Ackermann, given-names: Klaus}, {family-names: Bergmeir, given-names: Christoph}]
+    title: "Forecast evaluation for data scientists: common pitfalls and best practices"
+    journal: "Data Mining and Knowledge Discovery"
+    year: 2023
+    volume: 37
+    issue: 2
+    start: 788
+    end: 832
+    doi: "10.1007/s10618-022-00894-5"
+  - type: article
+    authors: [{family-names: Makridakis, given-names: Spyros}, {family-names: Spiliotis, given-names: Evangelos}, {family-names: Hollyman, given-names: Ross}, {family-names: Petropoulos, given-names: Fotios}, {family-names: Swanson, given-names: Norman}, {family-names: Gaba, given-names: Anil}]
+    title: "The M6 forecasting competition: bridging the gap between forecasting and investment decisions"
+    journal: "International Journal of Forecasting"
+    year: 2025
+    volume: 41
+    issue: 4
+    start: 1315
+    end: 1354
+    doi: "10.1016/j.ijforecast.2024.11.002"
+  - type: data
+    authors: [{family-names: Rajkumar, given-names: Sudalai}]
+    title: "Cryptocurrency Historical Prices"
+    year: 2021
+    publisher: {name: Kaggle}
+    url: "https://www.kaggle.com/datasets/sudalairajkumar/cryptocurrencypricehistory"

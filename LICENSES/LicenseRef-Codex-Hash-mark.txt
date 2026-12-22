@@ -1,0 +1,5 @@
+Codex Hash Research Laboratory mark. Copyright 2026 Codex Hash Ltda. All rights reserved.
+
+The laboratory's mark (the lockup image files under assets/brand/) is not covered by the Apache-2.0
+or CC-BY-4.0 licences of this repository. It may be reproduced only to identify this repository and
+its authorship, unchanged.

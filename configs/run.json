@@ -1,0 +1,80 @@
+{
+  "experiment": "lstm-asset-prediction faithful re-execution + evaluation extensions",
+  "provenance": {
+    "source": "author supplementary repository (Flores 2025), archived outside this repository; the notebooks are not distributed",
+    "notebooks": [
+      "step1_data_preparation.ipynb",
+      "step2_feature_engineering.ipynb",
+      "step3_modeling_lstm.ipynb"
+    ],
+    "kaggle_dataset": "sudalairajkumar/cryptocurrencypricehistory v3 (coin_Bitcoin.csv): CC0 label on Kaggle; origin CoinMarketCap, whose terms forbid redistribution; not distributed here",
+    "msft_source": "yfinance auto_adjust=True (snapshot frozen in data/msft.csv)"
+  },
+  "data": {
+    "btc_raw": "data/btc_usd.csv",
+    "msft_raw": "data/msft.csv",
+    "btc_features": "data/btc_with_features.csv",
+    "msft_features": "data/msft_with_features.csv",
+    "expected_sha256": {
+      "data/btc_usd.csv": "ffbf60e756b36594427b5b4ebd8e3005b3e40ce433ca4ad43a58564a9dd5e65a",
+      "data/msft.csv": "dd6a4ee67c64911e558b5a559acb939057a9c895013769f88381d07f3b17528b",
+      "data/btc_with_features.csv": "a79fd7f718c0cde6afb3f01db19eff6fc444d0fb1138d3a206321e0fcac95e59",
+      "data/msft_with_features.csv": "c18b5f56e96bc777bdc1a9bc7bb4f15c0cf124ec0e7044e7c899e5e9600183ad"
+    }
+  },
+  "protocol_faithful": {
+    "features": [
+      "SMA_7",
+      "SMA_21",
+      "EMA_7",
+      "EMA_21",
+      "RSI_14",
+      "MACD",
+      "MACD_Signal"
+    ],
+    "target": "Close",
+    "window": 10,
+    "train_frac": 0.7,
+    "scaler": "MinMaxScaler fit on train only (8 columns)",
+    "model": "LSTM(64) + Dense(1)",
+    "optimizer": "adam",
+    "loss": "mse",
+    "epochs": 20,
+    "batch_size": 16,
+    "keras_shuffle": true
+  },
+  "extensions": {
+    "seed": 42,
+    "multiseed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "bootstrap_resamples": 10000,
+    "bootstrap_ci": 0.95,
+    "transaction_costs_bps": [
+      0,
+      10,
+      25
+    ],
+    "annualization_days": 252,
+    "bootstrap_block_days": 20
+  }
+}

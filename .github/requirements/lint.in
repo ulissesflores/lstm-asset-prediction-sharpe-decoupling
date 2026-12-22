@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+# Input of lint.txt (uv pip compile --generate-hashes); docstring coverage for the lint job.
+interrogate==1.7.0

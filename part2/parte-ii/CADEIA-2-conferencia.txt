@@ -1,0 +1,21 @@
+Conferencia das previsoes da Parte II, 2026-11-16T22:53:36Z
+arquivos no manifesto: 1120
+dobras por unidade somadas nas series: {'movel': 12802, 'expansiva': 12802}
+
+variante previsor | unidades | dobras | dobras com falha | dias com falha | series com alguma falha
+expansiva AR | 56 | 12802 | 0 | 0 | 0
+expansiva DR | 56 | 12802 | 0 | 0 | 0
+expansiva NL | 56 | 12802 | 0 | 0 | 0
+expansiva RW | 56 | 12802 | 0 | 0 | 0
+movel AR | 56 | 12802 | 0 | 0 | 0
+movel DR | 56 | 12802 | 0 | 0 | 0
+movel ETS | 56 | 12802 | 0 | 0 | 0
+movel LN | 280 | 64010 | 0 | 0 | 0
+movel LR | 280 | 64010 | 0 | 0 | 0
+movel NL | 56 | 12802 | 0 | 0 | 0
+movel RW | 56 | 12802 | 0 | 0 | 0
+movel TH | 56 | 12802 | 0 | 0 | 0
+
+avisos: 0
+
+erros: 0

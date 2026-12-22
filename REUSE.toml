@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Machine-readable copy of the licence policy in NOTICE (https://reuse.software). It covers the
+# files that cannot carry an SPDX header: data, figures, receipts, and every frozen file under
+# part2/ and scripts/pipeline.py, which are the bytes that were hashed and timestamped and are
+# never edited to add a header (docs/code-reference.md documents each of them). When several annotations match a file, the
+# last one wins; with precedence "closest", a header inside the file takes precedence.
+version = 1
+
+# Text, tables, figures and data: CC-BY-4.0 (default for every file).
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Code and configuration: Apache-2.0.
+[[annotations]]
+path = [
+  "**/*.py",
+  "**/*.sh",
+  "**/*.ipynb",
+  "**/*.tape",
+  "**/*.yml",
+  "**/*.toml",
+  "**/*.conf",
+  ".gitignore",
+  "requirements.txt",
+  "requirements.lock",
+  ".github/requirements/*.txt",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Frozen files: this file decides, whatever their text happens to contain.
+[[annotations]]
+path = ["part2/**/*.py", "part2/**/*.sh", "scripts/pipeline.py"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Laboratory mark: all rights reserved, outside both licences.
+[[annotations]]
+path = "assets/brand/lab-lockup-*.png"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Codex Hash Ltda."
+SPDX-License-Identifier = "LicenseRef-Codex-Hash-mark"

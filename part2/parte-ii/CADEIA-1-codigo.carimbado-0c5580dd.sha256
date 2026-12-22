@@ -1,0 +1,20 @@
+# Cadeia de hash da Parte II, elo 'codigo' (antes de qualquer previsao em serie real)
+# 2026-11-15T20:45:17Z
+# elo anterior: protocolo (com Emendas 1 a 3) e dados
+24667909163581dc5c6efca1d2f1a7dc5192da38e03b89731739d7817b540bac  ../protocolo-parte-ii/PROTOCOLO-PARTE-II.md
+683cd9d93b75a7a3b50fdc6ee3276555e5ed3c64b3f75b6c6126aa27304b8065  ../dados-parte-ii/MANIFESTO.sha256
+a56f4290e8dbd7d78f3cbf538141696ecec0e6a6f9208ffcecc2064d244dc0aa  ../dados-parte-ii/T-A-m500-k21-lmin1500.csv
+# codigo de execucao e de avaliacao, testes e versoes
+ba7b3de18c8aff4bd79815e4bd40c0f6da287940bedc4f75ecae99266ea8a7f8  series.py
+5091ce16f652b83c9f6d8d183fd054a3098077e107c91b6d54320e0ecb75d481  previsores.py
+929bcb458c82a32291dc2e62011830ed90050d3bc49a068f2972481a157ed145  rodar.py
+392f6978380946f39d76184c1a3dd61f3df0a7a87cc585763aa6284d2615384b  avaliar.py
+1a78dd8719e357e0383d1827638e26669114d5845661e3b8a858c57ff04e8b49  requirements-parte-ii.txt
+05aeb21b55a88754bc9612984e9ca6ca51a95dcebaf99264d7c43ced4560fc11  testes/conftest.py
+82186b9206c370b3131c880503ec39f07c8673e8f33c0bfa4ea04e37df78cfc9  testes/test_a_identidades.py
+ef17315d7529734de9f4575333eed6ef81a44b327481112da97c5776b90028df  testes/test_b_sem_futuro.py
+113bce1ccb443cd73ec327bf9c05133284b28d8e03bfbca03d838e36047ec19f  testes/test_c_retomada.py
+7f6da84097b617351b48b57526be6e69b7396c7bbfeb8425ad2aa1ba4893c4a5  testes/test_d_estatisticas.py
+4cb487ac192c360d405f642f0b9d0bf2bada8d1337d96c315ead56548867816c  testes/test_e_grade.py
+5cc03f34d885cff48d8ead54b34c091c7e3f18012c602100f12acc76d67adfd9  testes/test_f_falha.py
+720c8adc1959c46254462f93f5f2c073323980141f476025c562b2beef20a520  ../repo/scripts/pipeline.py

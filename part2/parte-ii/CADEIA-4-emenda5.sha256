@@ -1,0 +1,10 @@
+# Cadeia de hash da Parte II, elo 'emenda 5' (leitura de P5 nas 551 datas; escrito DEPOIS dos resultados)
+# 2026-11-17T01:21:01Z
+# elo anterior: resultados
+9afd86bd7121c9d0e08f2d579decd32f7c9147e77dd81857bf5f21568621ccde  CADEIA-3-resultados.sha256
+4fb73080e20317b27eb661afaaf54521b44272f76ce38103beaaa2c0bce42586  ../protocolo-parte-ii/PROTOCOLO-PARTE-II.md
+c25d3db98cb3399e99d0252dda63323d14cb56d57a45004fd46b1e0b77db55c3  ../protocolo-parte-ii/PROTOCOLO-PARTE-II.emenda-4-c25d3db98cb3399e.md
+4489a171cdd8af16c8d5c138c42b825c49ed6f5fb1a00360701acf348250292e  p5_datas_parte_i.py
+e606ccc1886f6c1a105f4dfb489c88ad2c6c64b95b457798f7b9f847d432b51b  saida/logs/p5-datas-parte-i.txt
+2dc485e96b014cd35a68d14aa7dda64fb82b3e929a8801a9bca2e297929fe9f3  conferencia_independente.py
+70d78e396580c6d802c809bc00a8f7660a10f6dcaf30434cdd96964584b0af45  saida/logs/conferencia-independente.txt

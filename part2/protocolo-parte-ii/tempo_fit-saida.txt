@@ -1,0 +1,8 @@
+medido em 2026-11-15, tensorflow 2.19.1, keras 3.15.0, python 3.11, dados aleatorios
+n_treino=490: cpu=1.64s parede=1.07s
+n_treino=490: cpu=1.56s parede=1.01s
+n_treino=490: cpu=1.62s parede=1.08s
+n_treino=240: cpu=0.99s parede=0.65s
+n_treino=240: cpu=0.98s parede=0.65s
+n_treino=990: cpu=2.54s parede=1.59s
+n_treino=2080: cpu=3.94s parede=2.44s

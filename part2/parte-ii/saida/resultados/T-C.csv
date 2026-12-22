@@ -1,0 +1,7 @@
+afirmacao,veredito,detalhe
+C1,confirma,"{""afirmacao"": ""C1"", ""n_series"": 53, ""spearman"": 0.968472826963393, ""ic95_estacionario"": [0.9360546686018384, 0.971055071762619], ""veredito"": ""confirma""}"
+C2,confirma,"{""afirmacao"": ""C2"", ""pares_classificados"": 12320, ""empates"": 0, ""fora_da_condicao"": 0, ""veredito"": ""confirma""}"
+C3,inconclusivo,"{""afirmacao"": ""C3"", ""spearman_por_classe"": {""cambio-BCB"": 0.7696969696969697, ""cambio-BCE"": 0.9909909909909909, ""cripto"": 0.6833333333333333}, ""ic95_estacionario"": {""cambio-BCB"": [0.5878787878787878, 0.9393939393939393], ""cambio-BCE"": [0.975343764817449, 0.9938359412043622], ""cripto"": [0.45, 0.8666666666666667]}, ""veredito"": ""inconclusivo""}"
+P4,confirma,"{""afirmacao"": ""P4"", ""n_series"": 56, ""series_com_S_positivo"": 0, ""series_rejeitadas_a_favor"": [], ""veredito"": ""confirma""}"
+P5,confirma,"{""afirmacao"": ""P5"", ""n_dias"": 799, ""B"": 0.002849770074074475, ""S"": -1.195340655664621, ""limite_B"": 0.0366, ""limite_S"": -4.4425, ""B_confere"": true, ""S_confere"": true, ""veredito"": ""confirma""}"
+P6,"relatada, nao testada","{""afirmacao"": ""P6"", ""dias_indefinidos_pct_mediana"": 3.7192714024548907, ""dias_indefinidos_pct_max"": 19.11764705882353, ""veredito"": ""relatada, nao testada""}"

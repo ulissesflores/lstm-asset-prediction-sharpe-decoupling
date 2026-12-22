@@ -1,0 +1,12 @@
+{
+  "run1": {
+    "output/results.json": "66865459d67d32389192efc2aeef021846583e0822a3ae7ea197a54f92b89043",
+    "output/predictions.npz": "912681bc934b6ef3f335bbfa2a57341e8ee0f73284fc6ef460fa04e191125748"
+  },
+  "run2": {
+    "output/results.json": "66865459d67d32389192efc2aeef021846583e0822a3ae7ea197a54f92b89043",
+    "output/predictions.npz": "912681bc934b6ef3f335bbfa2a57341e8ee0f73284fc6ef460fa04e191125748"
+  },
+  "results_json_identical": true,
+  "note": "two consecutive full executions of run_experiment.py --seed 42 on 2026-07-04; npz member arrays verified bit-identical earlier (np.array_equal on all 10 keys)"
+}

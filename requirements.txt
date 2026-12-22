@@ -1,0 +1,8 @@
+# Track 1 (light, no TensorFlow): integrity, derived results, tests. Python >= 3.11.
+numpy>=2.1
+pandas>=2.2
+scipy>=1.13
+matplotlib>=3.8
+scikit-learn>=1.5
+# Track 2 (retraining) additionally needs tensorflow and keras: see requirements.lock and
+# REPRODUCIBILITY.md.

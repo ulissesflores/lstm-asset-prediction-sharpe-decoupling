@@ -1,0 +1,30 @@
+[project]
+name = "lstm-asset-prediction-sharpe-decoupling"
+version = "0.1.0"
+description = "Replication package for a forensic re-execution of an LSTM price forecaster: forecast accuracy does not convert into risk-adjusted return"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0 AND CC-BY-4.0"
+authors = [{ name = "Carlos Ulisses Flores" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# part2/ is the frozen record of Part II: its files are byte-for-byte the ones in the hash chain,
+# so they are never reformatted or relinted (changing them would break the sealed hashes)
+extend-exclude = ["part2"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "D"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.interrogate]
+fail-under = 100
+verbose = 1
+exclude = ["part2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,33 @@
+# Python caches and environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Track 2 scratch (retraining output): outside the seal
+.track2/
+
+# The article PDF and DOCX enter only with the DOI (the Zenodo deposit is permanent)
+docs/**/*.pdf
+docs/**/*.docx
+
+# Provider price data that is not redistributed (see data/README.md): MSFT (Yahoo Finance)
+# and BTC (CoinMarketCap terms forbid redistribution; the CC0 label on Kaggle does not cure it)
+data/msft.csv
+data/msft_with_features.csv
+data/btc_usd.csv
+data/btc_with_features.csv
+
+# Predictions archives: they hold the test-period close of the two assets (see data/README.md)
+output/predictions.npz
+output/predictions_btc.npz
+
+# Agent instructions and workspace metadata never go public
+CLAUDE.md
+AGENTS.md
+.profile
+
+# OS
+.DS_Store

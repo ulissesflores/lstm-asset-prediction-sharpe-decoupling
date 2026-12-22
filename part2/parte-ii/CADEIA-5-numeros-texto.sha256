@@ -1,0 +1,6 @@
+# Cadeia de hash da Parte II, elo 'números do texto' (agregados que o artigo cita, derivados só das tabelas; escrito DEPOIS dos resultados)
+# 2026-11-18T02:34:44Z
+# elo anterior: emenda 5
+57369699ec3988e5ed89da7b283b79aed6d71c687f3b0c117c2f0283cb3131c5  CADEIA-4-emenda5.sha256
+286cb482e1dd3da300d2c02a2ac1cff52353b60dfade30082f87278effcd804c  numeros_texto.py
+358e902a6f5090bdd36b4edae7903be25f352fe047918cf3abb0a4cc4bafe75f  saida/texto/numeros-parte-ii.json

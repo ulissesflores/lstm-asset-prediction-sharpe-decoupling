@@ -1,0 +1,25 @@
+# Cadeia de hash da Parte II, elo 'resultados' (saida de avaliar.py; hash tirado antes de qualquer leitura)
+# 2026-11-16T22:56:26Z
+# elo anterior: previsoes
+2f2697080d556df6a91d9b0338ff52f20779439b2353055953d442b400966b9c  CADEIA-2-previsoes.sha256
+# registro da avaliacao e resultados
+539295627bee58980ac831d49e3af07c13fd7662b9c7356f4e77f94e47f60938  saida/logs/avaliar.log
+15ab5da23eebfd35a21d597fc2241dc94713555fbda8d6a8fb194c19e971ff7f  saida/resultados/exploratorio-teste-medio-por-classe.csv
+ea16f2fb348221f7f1ca8e49fa4146351869a7af996664b9c3f3bc6adeda9937  saida/resultados/exploratorio-teste-medio-por-classe.json
+d1d0279816cee9566b654745e2b0f8c724fe31adf703daaa59c103d96bc496c1  saida/resultados/intervalos-bootstrap.json
+6171e607f6f7ad5c6eb47fa6fb2d53fc8e7cf19f90ac88990d9cfe21eddc77d3  saida/resultados/secundario-MCS.csv
+f56a092ce8901ba76f41b815b43a31a1020536fad3a805c57aad2a0db99148bc  saida/resultados/secundario-MCS.json
+ddda1e30fdd6d960c3dccb3258a2887e3c54f5b51aa7959396a74b8f08497511  saida/resultados/sensibilidade-expansiva.csv
+c1ac8dee77f4be4bee85b562f61a8c2d92f8ab25d176c09af3e041260e8103cd  saida/resultados/sensibilidade-expansiva.json
+efa592939b5b5692d1960390a6daf6dbe12db38a8d0635eb2f2cb42802834338  saida/resultados/T-A.csv
+90e0a039c904255b4f5756dfec5d43c5d780fd439a95cf8a063a9c11fff5f294  saida/resultados/T-A.json
+45bdde74553fc02d657d40745c5df8c3a42670b6f647cb5cb2b74c925ef2dd3c  saida/resultados/T-B-metricas.csv
+1a803199a51e04a1b7ff3cd0f6434589316b79fe64f4fa937421693522f7d6e5  saida/resultados/T-B-metricas.json
+051c25e02aa4807dc765e37010432ce8299ef396cccd466796c714128bd591a2  saida/resultados/T-B-testes.csv
+7863c189a43d4673ab166369ea88b89644831291f723f1fe4c354d06509fece7  saida/resultados/T-B-testes.json
+b37263f619d6598eb5cbf12a94c2700ce41f9d75d45d44647da5e6d41adeebb7  saida/resultados/T-C.csv
+23f847f512dd300dc70188d3b3a505c323ea147fe916062962043eec3c2df0a7  saida/resultados/T-C.json
+c137267078c406238669b5df50373b0ab13fa8005144656626f336b11cb32cef  saida/resultados/T-D.csv
+2da610411376ba3992bdbb3855f9cd14d6b42155ed74118cd96e59dfbc9cda14  saida/resultados/T-D.json
+772f92b62fd4cbca835a0bdf4f6fcc3c58d52897ba5aef8a11457feaafab3920  saida/resultados/T-E.csv
+e432e0dc2c1cbf016647a37a97c3fbf4f90307b0c2c3e19e3488c3496bea1f8f  saida/resultados/T-E.json
