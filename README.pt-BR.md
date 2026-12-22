@@ -166,7 +166,7 @@ O Sharpe da long-cash no BTC é maior que o do buy-and-hold, mas a diferença pa
 ativos (BTC +0.036, intervalo [-0.045, +0.109]; MSFT -0.009, intervalo [-0.126, +0.083]), e a estratégia fica posicionada
 em apenas uma fração dos dias (36.9% no BTC, 2.7% na MSFT).
 
-![Figura 2: retorno acumulado das estratégias](output/figures/fig5_cumulative_strategies.png)
+![Retorno acumulado das estratégias](output/figures/fig5_cumulative_strategies.png)
 
 **Dois mecanismos.** A previsão é quase uma cópia do fechamento anterior (correlação com o fechamento de ontem 0.9794
 contra 0.9778 com o de hoje, no BTC) e, fora da faixa que o escalonador viu no treino, colapsa em nível: no pico do BTC
@@ -268,7 +268,7 @@ leitor, e horas de processador (ver [`part2/README.md`](part2/README.md)).
 
 ## Integridade
 
-Um hash de cadeia SHA-256 sela todo arquivo distribuído (código, testes, dados, resultados congelados e figuras). O hash
+Um hash de cadeia SHA-256 sela todo arquivo distribuído, exceto o artigo, as gravações do terminal, caches e os arquivos de preço de terceiros não distribuídos (`EXCLUDED_FILES` em `make_provenance.py`). O hash
 de cadeia desta versão está em [`output/hash-chain.md`](output/hash-chain.md).
 
 ```bash

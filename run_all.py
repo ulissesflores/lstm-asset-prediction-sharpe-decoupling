@@ -86,7 +86,7 @@ def main():
     if run("scripts/derive_results.py"):
         print("derivation FAILED")
         return 1
-    if run("-m", "pytest", "-q", "-p", "no:cacheprovider"):
+    if run("-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider"):
         print("tests FAILED")
         return 1
     if "--full" in sys.argv and track2():

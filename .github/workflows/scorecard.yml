@@ -22,7 +22,7 @@
 #
 # Status
 # ------
-# Not part of the sealed evidence.
+# Inside the seal like every distributed file; a change here changes the chain hash.
 #
 # Author
 # ------
@@ -54,7 +54,7 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: true
+          publish_results: ${{ github.ref == 'refs/heads/main' }}
       - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: results.sarif

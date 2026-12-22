@@ -68,6 +68,8 @@ hand-computed cases.
 ## Track 2: full retraining (heavy, needs TensorFlow, not run in CI)
 
 ```bash
+# WARNING: this environment pins packages with known vulnerabilities (docs/adr/0007); use a
+# disposable virtual environment and never a shared or networked one.
 python -m pip install -r requirements.lock          # the environment of the frozen run
 python run_all.py --full                            # Track 1, then retrain into .track2/
 # or, directly:

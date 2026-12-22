@@ -28,5 +28,5 @@ Branch-Protection above the tier that needs a second reviewer.
 
 ## Consequences
 
-The score is what the practices earn; nothing is staged to inflate it (no second account, no fake
-approvals).
+The score reports what the practices earn: there is one maintainer, one account and no
+approval workflow, and none is simulated.

@@ -5,8 +5,9 @@
 
 ## Context
 
-A Zenodo deposit is permanent, and the article should cite the package's identifier, which exists
-only after the first release.
+A Zenodo deposit is permanent, and the article should cite the package's identifier, which this project
+obtains from the release (Zenodo can also reserve a DOI for a manual deposit; the project
+deposits through the GitHub release, which does not).
 
 ## Decision
 

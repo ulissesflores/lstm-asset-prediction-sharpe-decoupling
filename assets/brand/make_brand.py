@@ -57,7 +57,7 @@ Usage
 
 Hebrew needs matplotlib 3.11 or newer built with libraqm (bidirectional text). Text is drawn as
 outlines (``svg.fonttype = path``) and ``svg.hashsalt`` is fixed, so the SVGs depend on no
-installed font and two runs give the same bytes. The art is not part of the seal: it is drawn
+installed font and two runs give the same bytes. The art is inside the seal: it is drawn
 once and kept in git.
 
 Status

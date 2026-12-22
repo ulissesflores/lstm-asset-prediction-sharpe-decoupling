@@ -5,7 +5,8 @@
 
 ## Context
 
-`requirements.lock` is the verbatim freeze of the environment that produced the frozen results
+`requirements.lock` is the reconstructed inventory of the environment that produced the frozen results
+(the environment was deleted before a freeze was saved; the header of the file says how the list was rebuilt)
 (Track 2: TensorFlow, Keras and their dependencies). Auditing it against the public advisory
 databases on 2026-12-22 (`pip-audit --no-deps --disable-pip`) reports 50 known vulnerabilities in
 five packages (pillow, urllib3, certifi, werkzeug, setuptools). The CI requirements

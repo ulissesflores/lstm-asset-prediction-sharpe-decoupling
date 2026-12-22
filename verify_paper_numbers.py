@@ -9,7 +9,8 @@ frozen artifacts, in ``tests/test_paper_numbers.py`` (``PAPER_NUMBERS``) and in
 ``tests/test_paper_numbers_part2.py`` (``PART1_NUMBERS`` and ``PART2_NUMBERS``). This script runs
 those two test modules (the artifact side) and, when the article's Markdown is given, checks that
 every listed number is printed in it (the text side). A number that is in a test and not in the
-article, or the reverse, shows up here.
+article shows up here; the reverse (a number of the article that no test pins) is not checked by
+this script.
 
 Inputs
 ------

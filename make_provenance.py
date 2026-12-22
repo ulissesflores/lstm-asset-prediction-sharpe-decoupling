@@ -17,7 +17,8 @@ predictions archives ``output/predictions.npz`` and ``output/predictions_btc.npz
 test-period close).
 The paper is outside the seal
 because it cites the repository; the repository comes first.
-The frozen results, the frozen predictions and the figures are inside the seal. Track 1 never
+The frozen results, the tables, the figures and the artwork are inside the seal; the predictions
+archives (provider prices) and the demonstration recordings are outside it. Track 1 never
 writes to ``output/``: it re-derives everything in a temporary directory.
 
 The frozen record of Part II (``part2/``) is inside the seal too, file by file: protocol, code,
@@ -197,13 +198,23 @@ def main():
         print(f"seal written: {current['chain_hash']} ({current['n_files']} files)")
         return 0
     recorded = json.loads((OUT / "provenance.json").read_text(encoding="utf-8"))
+    problems = []
     if (ROOT / SUMS).read_text(encoding="utf-8") != content:
-        print("SHA256SUMS.txt DIFFERS from the current content of the files")
-    if recorded["chain_hash"] != current["chain_hash"]:
-        before = {i["file"]: i["sha256"] for i in recorded["files"]}
+        problems.append("SHA256SUMS.txt DIFFERS from the current content of the files")
+    if recorded != json.loads(json.dumps(current)):
+        before = {i["file"]: i["sha256"] for i in recorded.get("files", [])}
         now = {i["file"]: i["sha256"] for i in current["files"]}
         diff = sorted(k for k in before.keys() | now.keys() if before.get(k) != now.get(k))
-        print("seal DIFFERS in: " + ", ".join(diff[:50]) + (" ..." if len(diff) > 50 else ""))
+        problems.append(
+            "seal DIFFERS in: " + ", ".join(diff[:50]) + (" ..." if len(diff) > 50 else "")
+            if diff
+            else "output/provenance.json differs from the current seal (chain hash or count)"
+        )
+    summary = (OUT / "hash-chain.md").read_text(encoding="utf-8")
+    if f"chain_hash: `{current['chain_hash']}` ({current['n_files']} files)" not in summary:
+        problems.append("output/hash-chain.md does not show the current chain hash")
+    if problems:
+        print("\n".join(problems))
         return 1
     print(f"provenance verified: {current['chain_hash']} ({current['n_files']} files)")
     return 0

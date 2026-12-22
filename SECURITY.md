@@ -26,7 +26,7 @@ it exposes or breaks, and how you found it.
 
 A report is acknowledged within 14 days. A confirmed problem is fixed in a new version within 90
 days, and the fix is described in that version's release notes; coordinated disclosure follows
-after the fix is published. Versions already deposited on Zenodo cannot be deleted: the correction
+after the fix is published. Zenodo does not remove a published version on request except in narrow cases; the correction
 says what changed.
 
 ## Known advisories in pinned dependencies

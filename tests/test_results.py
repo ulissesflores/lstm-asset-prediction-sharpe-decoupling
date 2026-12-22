@@ -101,7 +101,7 @@ def test_dm_hac_still_favours_naive(results, asset):
 def test_long_cash_vs_bh_difference_not_significant(results):
     """The described strategy's Sharpe does not differ significantly from Buy-and-Hold.
 
-    Paired block bootstrap, the honest reading of the described strategy.
+    Paired block bootstrap of the difference against Buy-and-Hold.
     """
     for asset in ("BTC", "MSFT"):
         diff = results["assets"][asset]["strategies"]["long_cash_vs_bh_sharpe_diff"]

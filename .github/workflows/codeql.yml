@@ -22,7 +22,7 @@
 #
 # Status
 # ------
-# Not part of the sealed evidence.
+# Inside the seal like every distributed file; a change here changes the chain hash.
 #
 # Author
 # ------

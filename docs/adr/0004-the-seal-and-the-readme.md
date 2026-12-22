@@ -6,7 +6,7 @@
 ## Context
 
 The seal covers every distributed file except itself, caches, the scratch directory of Track 2,
-the paper and the files that `.gitignore` keeps out. The README is a distributed file, so it
+the paper and an explicit list of provider price files (`EXCLUDED_FILES` in `make_provenance.py`). The README is a distributed file, so it
 cannot contain the chain hash of a seal that includes it. The demonstration recordings of the
 README show the seal verifying and therefore display the chain hash.
 

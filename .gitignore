@@ -24,7 +24,7 @@ data/btc_with_features.csv
 output/predictions.npz
 output/predictions_btc.npz
 
-# Agent instructions and workspace metadata never go public
+# Local development configuration and workspace metadata are not distributed
 CLAUDE.md
 AGENTS.md
 .profile
@@ -44,3 +44,12 @@ part2/dados-parte-ii/eurofxref-hist.csv
 part2/dados-parte-ii/versao-*/
 part2/protocolo-parte-ii/LAUDO-*
 part2/protocolo-parte-ii/*.v1-*
+part2/parte-ii/saida/previsoes-expansiva/
+part2/parte-ii/saida/logs/*
+!part2/parte-ii/saida/logs/conferencia-independente.txt
+!part2/parte-ii/saida/logs/p5-datas-parte-i.txt
+part2/dados-parte-ii/cripto-kaggle/
+part2/dados-parte-ii/*.log
+
+# The article folder (PDF, DOCX and working files) never enters the repository
+docs/paper/

@@ -8,7 +8,7 @@ Their licence is therefore decided by `REUSE.toml` (code files: Apache-2.0) and 
 Every other Python and shell file in the package carries an SPDX header and an author block.
 File and folder names under `part2/` are in Portuguese because they are the names that were hashed.
 
-Paths are relative to the package root. The Part II scripts reach the Part I code, `configs/run.json` and `data/btc_usd.csv` through `part2/repo`, a link to the package root (see `part2/README.md`). That link is not part of the files hashed here, so create it before running them.
+Paths are relative to the package root. The Part II scripts reach the Part I code, `configs/run.json` and `data/btc_usd.csv` through `part2/repo`, a link to the package root (see `part2/README.md`). The link `part2/repo` is versioned in this repository; on a system without symbolic links, copy the package root to that name before running them.
 
 **Chain files** (hash lists; each has an OpenTimestamps receipt `*.ots`, except `MANIFESTO.sha256`, whose own hash is listed in `CADEIA-1-codigo.sha256`):
 

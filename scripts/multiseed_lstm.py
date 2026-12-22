@@ -6,8 +6,8 @@ Re-trains the faithful LSTM protocol under N seeds per asset and records the
 distribution of every headline metric (normalized/price MAPE, MASE, hit
 rate, Sharpe of both strategy variants and Buy-and-Hold). Motivated by two
 facts: the original notebook fixed no seed, and the single-seed replication
-already flipped the original's counter-intuitive BTC<MSFT normalized-MAPE
-ordering — so per-seed variance is itself a finding.
+gave, for seed 42, a normalized-MAPE ordering (BTC < MSFT) that reverses in price
+units; the original's own seed is unknown, so the per-seed spread is reported as a finding.
 
 Training the 20 seeds is Track 2 of ``REPRODUCIBILITY.md`` (TensorFlow, both assets, needs the
 MSFT snapshot that is not distributed). Track 1 re-derives ``multiseed.json`` from the frozen
@@ -135,8 +135,8 @@ def main(out_dir: Path) -> None:
 def summarize(df: pd.DataFrame, seeds: list[int], out_path: Path) -> None:
     """Write multiseed.json from the per-seed table.
 
-    Includes the paired ordering analysis in BOTH scales (validator finding: the
-    price-scale ordering must be instrumented per seed, not asserted from means).
+    Includes the paired ordering analysis in BOTH scales (the price-scale
+    ordering is computed per seed, not asserted from the means).
 
     Parameters
     ----------
