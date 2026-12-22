@@ -6,7 +6,7 @@ Takes the frozen predictions (the 551 test-day predictions of each model): the f
 ``output/predictions.npz`` or its BTC part ``output/predictions_btc.npz``. Both carry the
 test-period close of provider data, so neither is distributed: a clean copy of the repository has
 neither, and then the whole of ``results.json`` is carried from the frozen file. When they are
-present (the repository owner has them), it recomputes, with the same functions and the same
+present (the author has them), it recomputes, with the same functions and the same
 seeded bootstrap generator the training run used:
 
 * every metric, test and strategy simulation of ``output/results.json``;

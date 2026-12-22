@@ -29,7 +29,7 @@ points to the package root, so that every relative path written in the chain fil
   observed price. Their hashes are in `parte-ii/CADEIA-2-previsoes.sha256`.
 - **`saida/logs/avaliar.log`**, listed in `CADEIA-3-resultados.sha256`: five lines, one of them a path of the
   author's machine.
-- The independent review of the protocol, listed by hash in `protocolo-parte-ii/CONGELAMENTO.sha256`.
+- The independent review of the protocol, listed by hash in `protocolo-parte-ii/CONGELAMENTO.sha256`; the protocol text names it and the version that preceded it (two files that are not distributed).
 
 ## Verify
 
@@ -38,7 +38,7 @@ cd part2/parte-ii
 shasum -a 256 -c CADEIA-3-resultados.sha256   # every result table; one line (avaliar.log) is reported missing
 shasum -a 256 -c CADEIA-4-emenda5.sha256      # protocol in force, the P5 check and the independent check
 shasum -a 256 -c CADEIA-5-numeros-texto.sha256 # the aggregates the paper quotes and the script that derives them
-ots verify CADEIA-3-resultados.sha256.ots     # needs the OpenTimestamps client
+ots verify CADEIA-3-resultados.sha256.ots     # needs the OpenTimestamps client and a Bitcoin node or block explorer
 ```
 
 `CADEIA-1-codigo.sha256` and `CADEIA-1b-emenda4.sha256` list the protocol as it was at that moment; the line of

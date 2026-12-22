@@ -12,7 +12,7 @@ Scorecard rewards practices that need more than one person or more than 90 days 
 Do everything that is under the repository's control in its files: actions pinned by full commit
 SHA, `pip install --require-hashes`, read-only token by default, CodeQL by workflow,
 Dependabot, `SECURITY.md` with a private reporting link and a timeline, signed commits, no
-`pull_request_target`, no binaries. On the hosting side, a branch ruleset without bypass is applied as
+`pull_request_target`, no executables. On the hosting side, a branch ruleset without bypass is applied as
 soon as the `main` branch exists (a ruleset in place earlier would refuse the branch's creation).
 Accept, without workarounds, the items that are structural: Code-Review and Contributors (one
 maintainer), Maintained (new repository), Fuzzing (not detected for property tests in Python) and

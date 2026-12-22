@@ -293,7 +293,9 @@ TEXTS = {
             "Coppie in ordine opposto a quello del prezzo",
         ),
         "d_val": ("{k} serie su {n}", "{k} coppie su {n}"),
-        "d_foot": "Coppie: unità normalizzata, solo passeggiata casuale; protocollo con marca",
+        "d_foot": (
+            "Coppie: unità normalizzata, solo passeggiata casuale; protocollo con marca temporale"
+        ),
         "r_label": "MAPE IN UNITÀ DI PREZZO",
         "r_title": "La LSTM contro la passeggiata casuale, che ripete il prezzo di ieri",
         "r_net": "LSTM",

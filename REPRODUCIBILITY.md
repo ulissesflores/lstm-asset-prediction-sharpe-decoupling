@@ -15,7 +15,7 @@ party can redo of it without data is in "Part II: a frozen record" below.
    `results.json`, `tables/summary_metrics.csv` and `multiseed.json` from them, with the same
    functions and the same seeded bootstrap generator, in a temporary directory, and compares
    value by value with the frozen files (relative tolerance 1e-9). With the private files present
-   (the repository owner has them), the BTC and MSFT blocks are re-derived value by value. They are
+   (the author has them), the BTC and MSFT blocks are re-derived value by value. They are
    provider data and are not distributed, so in a clean copy both blocks of `results.json` are
    carried from the frozen file (the run prints `[carried] BTC block` and `[carried] MSFT block`) and
    Track 1 checks only the frozen files against each other (the 20-seed summary and the tables). The
@@ -158,6 +158,5 @@ hardware, so a re-run is compared with the frozen tables as a replication, not b
   (`part2/protocolo-parte-ii/`); it was not deposited in a public registry, and it was written after
   the author had seen the prices.
 - Part II is not re-run by `run_all.py` or by CI: only its record is checked.
-- No replication notebook for a hosted runtime.
 - The figures keep the Portuguese labels of the paper; they were not regenerated for this
   repository, and Track 1 re-renders them only to a temporary directory (figures 2, 3, 5 and 6 only with the private predictions).

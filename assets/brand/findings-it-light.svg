@@ -4914,7 +4914,7 @@ z
     </g>
    </g>
    <g id="text_37">
-    <!-- Coppie: unità normalizzata, solo passeggiata casuale; protocollo con marca -->
+    <!-- Coppie: unità normalizzata, solo passeggiata casuale; protocollo con marca temporale -->
     <g style="fill: #57606a" transform="translate(678 618) scale(0.12 -0.12)">
      <use xlink:href="#DejaVuSans-26"/>
      <use xlink:href="#DejaVuSans-52" transform="translate(69.828125 0)"/>
@@ -4990,6 +4990,16 @@ z
      <use xlink:href="#DejaVuSans-55" transform="translate(3627.328125 0)"/>
      <use xlink:href="#DejaVuSans-46" transform="translate(3666.234375 0)"/>
      <use xlink:href="#DejaVuSans-44" transform="translate(3721.21875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(3782.5 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(3814.28125 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(3853.484375 0)"/>
+     <use xlink:href="#DejaVuSans-50" transform="translate(3915.015625 0)"/>
+     <use xlink:href="#DejaVuSans-53" transform="translate(4012.421875 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(4075.90625 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(4137.09375 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(4178.203125 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(4239.484375 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(4267.265625 0)"/>
     </g>
    </g>
   </g>

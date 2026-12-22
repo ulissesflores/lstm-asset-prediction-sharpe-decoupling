@@ -123,10 +123,12 @@ def main(argv: list[str]) -> int:
         ]
         for label, token in missing:
             print(f"NOT IN THE ARTICLE: {label} ({token!r})")
-    print(
-        f"paper numbers: {len(rows)} rows, artifact side exit {status}, "
+    text_side = (
         f"{len(missing)} missing from the article"
+        if "--paper" in argv
+        else "article not checked (no --paper)"
     )
+    print(f"paper numbers: {len(rows)} rows, artifact side exit {status}, {text_side}")
     return 1 if status or missing else 0
 
 

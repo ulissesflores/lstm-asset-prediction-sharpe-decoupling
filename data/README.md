@@ -6,7 +6,7 @@ restricted to the trading days of MSFT, a calendar intersection). Open, high, lo
 **None of the four price files is in this repository.** Both series are provider data whose terms do
 not allow redistribution to third parties (BTC: CoinMarketCap; MSFT: Yahoo Finance), and the same
 criterion was applied to both. The files stay in `.gitignore` and outside the provenance seal; the
-repository owner keeps them locally. This directory holds only this file.
+author keeps them locally. This directory holds only this file.
 
 | File | In this repository | SHA-256 |
 |---|---|---|
@@ -92,7 +92,7 @@ stop being skipped and `scripts/run_experiment.py` can retrain MSFT.
 
 ## What the distributed outputs still hold about the prices
 
-Decision of the repository owner, 2026-11-15: the MSFT series is withdrawn from the distribution,
+Decision of 2026-11-15: the MSFT series is withdrawn from the distribution,
 and the same day the BTC series, by the same criterion.
 
 The two predictions archives are **not distributed**:

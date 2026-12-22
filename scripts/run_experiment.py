@@ -14,7 +14,7 @@ persistence diagnostics.
 
 This is Track 2 of ``REPRODUCIBILITY.md`` (retrains the model, needs TensorFlow). Track 1
 (``scripts/derive_results.py``) re-derives the metrics from the frozen predictions without it
-when the repository owner's private predictions are present (neither asset's predictions is
+when the author's private predictions are present (neither asset's predictions is
 distributed; see ``data/README.md``).
 
 Usage: python scripts/run_experiment.py [--seed 42] [--assets BTC MSFT] [--out-dir output]

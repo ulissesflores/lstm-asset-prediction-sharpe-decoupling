@@ -10,7 +10,7 @@
 ![License: Apache-2.0 (code)](https://img.shields.io/badge/code-Apache--2.0-blue)
 ![License: CC BY 4.0 (text, figures, results)](https://img.shields.io/badge/text%20%26%20results-CC%20BY%204.0-lightgrey)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests: 611 passing](https://img.shields.io/badge/tests-611_passing-brightgreen)
+![tests: passing](https://img.shields.io/badge/tests-passing-brightgreen)
 ![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-green)
 [![verify](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling/actions/workflows/ci.yml)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green.svg)](REUSE.toml)
@@ -31,8 +31,6 @@
 </picture>
 <p align="center"><sub>הרצה אמיתית, הוקלטה עם <a href="https://github.com/charmbracelet/vhs">vhs</a> מהסקריפטים ב-<a href="assets/demo/">assets/demo/</a> לאחר החותם הסופי.</sub></p>
 
-<div dir="rtl">
-
 > [!IMPORTANT]
 > במחקר מקרה של אותו מחבר, רשת LSTM חזתה את המחיר היומי של ביטקוין (BTC) ושל מיקרוסופט (MSFT) ודיווחה על MAPE של
 > 10.26% ו־16.25%, לצד יחסי שארפ של +0.0064 ו־-0.0322. כשהמודל הורץ מחדש באופן דטרמיניסטי ונמדד ביחידות מחיר מול ההילוך
@@ -43,6 +41,8 @@
 > חלק ב' חוזר על המבחן תחת פרוטוקול שנקבע לפני ההרצה, על 56 סדרות של שערי חליפין ושל נכסי קריפטו, עם חלון נע ושמונה
 > חזאים. הרשת מפסידה להילוך האקראי בכל 56 הסדרות, אף חזאי אחר אינו מנצח את ההילוך האקראי במבחן הראשי, ועם ההילוך האקראי
 > לבדו היחידה המנורמלת מסדרת 944 מתוך 1540 זוגות של סדרות בסדר הפוך לזה של המחיר.
+
+<div dir="rtl">
 
 ## המאמר
 

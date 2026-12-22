@@ -15,6 +15,13 @@ them. The README cites the article by title and says it is not distributed in th
 article exists in Portuguese with an English abstract; no README links an edition that does not
 exist.
 
+## Alternatives considered
+
+- Publish the PDF now and replace it with the DOI version later: rejected, because the deposit
+  that carries the first copy is permanent and cannot be replaced.
+- Put a draft PDF in the repository and a note that it is provisional: rejected, because a copy
+  without the identifier is the one that circulates.
+
 ## Consequences
 
 The PDF and DOCX enter in the version that carries the DOI, together with the edition in each

@@ -31,3 +31,16 @@ AGENTS.md
 
 # OS
 .DS_Store
+
+# Part II: what a re-run writes or downloads is not distributed (see part2/README.md): per-day
+# forecasts, the execution log, the evaluation log, the downloaded price files and review notes
+part2/parte-ii/saida/previsoes/
+part2/parte-ii/saida/execucao.jsonl
+part2/parte-ii/saida/logs/avaliar.log
+part2/dados-parte-ii/bcb-ptax/
+part2/dados-parte-ii/bce/
+part2/dados-parte-ii/*.json
+part2/dados-parte-ii/eurofxref-hist.csv
+part2/dados-parte-ii/versao-*/
+part2/protocolo-parte-ii/LAUDO-*
+part2/protocolo-parte-ii/*.v1-*
