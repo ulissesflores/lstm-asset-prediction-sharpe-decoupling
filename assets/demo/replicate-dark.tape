@@ -41,6 +41,7 @@ Set Theme "Builtin Dark"
 Set TypingSpeed 30ms
 Env PS1 "$ "
 Env PYTHONDONTWRITEBYTECODE "1"
+Env TMPDIR "/tmp"
 Hide
 Type "clear" Enter
 Show
@@ -51,6 +52,6 @@ Sleep 3s
 Type "# 2. Track 1: verify, re-derive from the frozen predictions, run the tests, verify again" Enter
 Sleep 400ms
 Type "uv run -q --no-project --python 3.11 --with-requirements requirements.txt --with pytest python -I run_all.py" Enter
-# wait for the last line, then hold the final screen
-Wait+Screen@180s /provenance verified/
-Sleep 6s
+# wait for the pytest summary (the seal line follows at once), then hold the final screen
+Wait+Screen@180s /skipped in/
+Sleep 8s
