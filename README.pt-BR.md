@@ -39,15 +39,15 @@
 > medidos em valores normalizados por min-max, não em preços.
 >
 > A Parte II repete o teste sob um protocolo fixado antes da execução, em 56 séries de câmbio e de criptoativos, com
-> janela móvel e oito previsores. A rede perde para o passeio aleatório nas 56 séries, nenhum outro previsor ganha do
-> passeio aleatório no teste principal, e só com o passeio aleatório a unidade normalizada ordena 944 de 1540 pares de
+> janela móvel e oito previsores. A rede perde para o passeio aleatório nas 56 séries, nenhum outro previsor ganha de forma significativa do
+> passeio aleatório no teste principal (o Theta tem erro menor em 15 das 56 séries, nenhuma significativa), e só com o passeio aleatório a unidade normalizada ordena 944 de 1540 pares de
 > séries de modo oposto ao preço.
 
 ## O artigo
 
 O artigo por trás deste repositório (em português, com resumo em inglês) é distribuído em [`docs/paper/`](docs/paper/) (PDF e DOCX), com o DOI do seu próprio registro: https://doi.org/10.5281/zenodo.25532922. Todo número
-de dois ou mais dígitos citado nesta página (conferido como conjunto, não linha a linha) está listado, com a expressão do artefato que o calcula, em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que também confere os
-números impressos no artigo contra os artefatos congelados. As figuras têm rótulos em português, como no artigo.
+de dois ou mais dígitos citado nesta página (exceto algumas constantes declaradas, como a página 36 e o ano 2006, e certas categorias textuais que a extração ignora; conferido como conjunto, não linha a linha) está listado, com a expressão do artefato que o calcula, em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que os confere
+contra os artefatos congelados; `verify_paper_numbers.py --paper` confere ainda que cada número listado está impresso no artigo (o inverso, um número do artigo que nenhum teste lista, não é conferido). As figuras têm rótulos em português, como no artigo.
 
 | Edição | Situação |
 |---|---|
@@ -59,7 +59,7 @@ números impressos no artigo contra os artefatos congelados. As figuras têm ró
 1. **Uma reexecução determinística com toda a cadeia exposta.** O pipeline do estudo original (sete indicadores
    técnicos, janelas de 10 dias, uma camada LSTM, uma simulação de estratégia) é reexecutado sobre dados congelados com
    semente fixa, e cada previsão é persistida, de modo que todo número reportado pode ser rederivado das previsões congeladas
-   sem TensorFlow por quem tiver os dados de preço (exceto os hashes dos dados, o limite de fidelidade e, para a MSFT, o MASE canônico, as contagens de linhas e as datas, que vêm do arquivo congelado); os dados e as previsões não são distribuídos, então neste repositório os números são
+   sem TensorFlow por quem tiver os dados de preço e o arquivo de previsões (exceto os hashes dos dados, o limite de fidelidade e, para a MSFT, o MASE canônico, as contagens de linhas e as datas, que vêm do arquivo congelado; o resumo de várias sementes vem da tabela por semente `output/tables/multiseed_metrics.csv`, que é distribuída); os dados e as previsões não são distribuídos, então neste repositório os números são
    evidência congelada (veja "Congelado, não rederivável por terceiros").
 2. **As camadas de avaliação que o estudo original omitiu, sobre as mesmas previsões.** Métricas em unidades de preço, a
    referência do passeio aleatório com MASE, o teste de Diebold-Mariano com variância robusta a autocorrelação, o teste
@@ -71,7 +71,7 @@ números impressos no artigo contra os artefatos congelados. As figuras têm ró
    O artigo apresenta isso como uma instância de um princípio já formalizado na literatura de avaliação de previsões, não
    como um princípio novo; a contribuição é confirmatória e uma autoauditoria.
 4. **Um segundo teste sob regras fixadas antes de rodar (Parte II).** Um protocolo que diz o que confirmaria e o que
-   refutaria cada afirmação recebeu hash e carimbo externo de data antes de existir qualquer previsão, e depois foi
+   refutaria cada afirmação recebeu hash e carimbo externo de data (o registro da execução, `part2/parte-ii/saida/execucao.jsonl.gz`, anota o início da execução depois do carimbo pelo próprio relógio; o registro declara esses horários por conta própria e não prova sozinho que a execução veio depois do carimbo), e depois foi
    executado em 56 séries. O registro congelado (protocolo com as emendas datadas, código, cadeia de hash, tabelas de
    resultado) está em [`part2/`](part2/README.md).
 
@@ -88,7 +88,7 @@ números impressos no artigo contra os artefatos congelados. As figuras têm ró
 | Incerteza | 10000 reamostragens bootstrap, blocos circulares de 20 dias, intervalos de 95% |
 | Custos | 0, 10 e 25 pontos-base por unidade de giro |
 | Parte II: séries | 56 séries diárias: 10 taxas de câmbio contra o real (Banco Central do Brasil, PTAX), 37 contra o euro (Banco Central Europeu) e 9 criptoativos (o conjunto do Kaggle da Parte I) |
-| Parte II: esquema | janela móvel: cada dobra treina nas 500 observações anteriores e prevê cada um dos 21 dias seguintes um passo à frente (a rede não é retreinada dentro da dobra), com o escalonador ajustado só na janela de treino da dobra; 12802 dobras, 268143 dias previstos |
+| Parte II: esquema | janela móvel: cada dobra treina nas 500 observações anteriores e prevê cada um dos 21 dias seguintes um passo à frente (a última dobra de quase todas as séries é mais curta) (a rede não é retreinada dentro da dobra), com o escalonador ajustado só na janela de treino da dobra; 12802 dobras, 268143 dias previstos |
 | Parte II: previsores | passeio aleatório, deriva, ARIMA, suavização exponencial, Theta, NLinear, a LSTM da Parte I com os hiperparâmetros originais (LSTM de nível) e a mesma LSTM com alvo em retorno logarítmico; as LSTMs rodam com cinco sementes e usa-se a mediana das previsões |
 | Parte II: teste principal | por série, diferença média do erro absoluto escalado (o erro absoluto sobre a variação absoluta diária média na janela de treino da dobra) contra o passeio aleatório sobre o seu erro-padrão de longo prazo (Newey-West), bilateral a 5%, correção de Holm sobre as 56 séries; em janela móvel é o teste incondicional de Giacomini e White (2006) |
 
@@ -178,9 +178,9 @@ de 2021-04-13 (US$ 63503) o modelo previu US$ 35814, um erro de -43.6%.
 
 ### Parte II: 56 séries sob regras fixadas antes de rodar
 
-O protocolo fixou seis afirmações, e o que confirmaria cada uma, antes de existir qualquer previsão. C marca uma
-conferência, que depende pouco ou nada dos modelos e já podia ser vista nos preços; P marca uma previsão, que depende
-de saída de modelo que ninguém tinha visto; P6 é a exceção, uma medida só com preços que já tinha sido vista. A seguir, *w* é o fator pelo qual a unidade normalizada multiplica o erro
+O protocolo fixou seis afirmações, e o que confirmaria cada uma, num documento congelado antes da execução (pelo registro do autor). C marca uma
+conferência, que depende pouco ou nada da habilidade dos modelos (só *w* vem apenas dos preços; C1 e C3 comparam grandezas com os erros das previsões, e a contagem empírica da C2 classifica as comparações por esses erros, embora a C2 em si seja uma identidade algébrica); P marca uma previsão, que depende
+de saída de modelo que, segundo o registro do autor, ninguém tinha visto; P6 é a exceção, uma medida só com preços que já tinha sido vista. A seguir, *w* é o fator pelo qual a unidade normalizada multiplica o erro
 percentual de um dia (o preço dividido pela sua distância ao mínimo da janela de treino; depende só dos preços), ρ é a
 razão entre o MAPE normalizado e o MAPE em preço de uma série, *S* = 1 - MAE do previsor / MAE do passeio aleatório
 (zero ou menos significa que o previsor não ganha), e *B* é o viés relativo médio de nível.
@@ -217,7 +217,7 @@ da Parte I; as duas leituras satisfazem o critério e a diferença está registr
 Sem modelo algum, a unidade normalizada faz dos criptoativos a classe de menor erro, quando em preço o erro deles é de
 cinco a dez vezes o do câmbio. Nos oito previsores, 7357 das 12320 comparações entre duas séries são ordenadas pela
 unidade normalizada de modo oposto ao preço: 944 dos 1540 pares com o passeio aleatório e 859 com a LSTM de nível. A regra que exclui os dias com valor normalizado de até 0.01 retira uma mediana de 3.7% dos dias (no máximo 19.1%), e 51 das 56 séries têm ao menos
-um dia assim.
+um dia assim. Contando todos os dias em que o preço difere do mínimo da janela, as mesmas comparações dão 785 dos 1540 pares com o passeio aleatório, 749 com a LSTM de nível e 6265 das 12320: 51.0% dos pares com o passeio aleatório, 48.6% com a LSTM de nível e 50.9% de todas as comparações, contra 61%, 56% e 60% pela regra do protocolo: a inversão continua uma maioria magra no agregado e cai abaixo da metade para a LSTM de nível (a página 36 do artigo imprime outros valores para essa conferência; veja `ERRATA.md`).
 
 **Os sete previsores contra o passeio aleatório** (teste principal depois da correção de Holm sobre as 56 séries;
 "contra" quando a perda média do previsor é a maior).
@@ -246,9 +246,9 @@ nenhuma das 392 decisões do teste sem correção.
 | Nesta reexecução o ordenamento entre ativos se inverte com a unidade da métrica | Que o mesmo valha para outros ativos, outros períodos ou um protocolo walk-forward: são dois ativos, uma partição fixa 70/30 e uma LSTM de camada única |
 | A acurácia direcional é indistinguível do acaso e fica abaixo da regra "sempre alta"; o Sharpe da estratégia executada é indistinguível de zero | Que os índices de Sharpe sejam corrigidos por múltiplos testes: não são; quatro dos seis intervalos do Sharpe diário excluem o zero no lado positivo (long-cash e comprar e manter, nos dois ativos), o que não sustenta afirmação de habilidade: a diferença pareada contra comprar e manter contém zero nos dois ativos |
 | Na Parte II, em 56 séries e sob critérios escritos antes de rodar, a LSTM de nível não ganha do passeio aleatório em nenhuma série, e o fator pelo qual a unidade normalizada multiplica o erro percentual pode ser calculado só com preços | Que a LSTM de nível seja o melhor que essa arquitetura consegue: ela roda com os hiperparâmetros originais, sem ajuste; o que se afirma é o desempenho histórico destas previsões nestes períodos |
-| O protocolo da Parte II foi congelado por hash e ancorado por carimbo externo de data antes de a execução ser lançada | Que a Parte II seja um pré-registro em registro público: é um protocolo datado por hash, escrito depois de o autor ver os preços e antes de qualquer previsão. Os carimbos provam só que o protocolo congelado precede a primeira previsão; a ordem dos elos seguintes (código, previsões, resultados) vem do registro do autor |
+| O protocolo da Parte II foi congelado por hash e ancorado por carimbo externo de data; o registro da execução (`part2/parte-ii/saida/execucao.jsonl.gz`) anota o lançamento da execução depois dele, pelo próprio relógio | Que a Parte II seja um pré-registro em registro público: é um protocolo datado por hash, escrito depois de o autor ver os preços e antes de qualquer previsão, segundo o registro do autor. Os carimbos mostram que o protocolo existia até o bloco de ancoragem; não datam o lançamento da execução nem excluem previsões anteriores, e a ordem dos elos seguintes (código, previsões, resultados) vem do registro do autor |
 | C1, C2 e P6 são conferências e uma medida, não previsões | Que as séries tenham sido escolhidas às cegas: a regra de admissão (comprimento mínimo, tamanho da janela, limiares) foi fixada depois de ver o fator da unidade calculado só com preços |
-| Todo número citado nesta página é reproduzido pelos artefatos congelados; com os dados e as previsões privados, `scripts/derive_results.py` os rederiva; numa cópia limpa eles são carregados dos resultados congelados | Que isto seja recomendação de investimento, ou que os custos aqui (lineares, 10 a 25 bps) sejam os de qualquer mercado real |
+| Todo número citado nesta página é carregado pelos artefatos congelados; com os dados e as previsões privados, `scripts/derive_results.py` rederiva os resultados da Parte I; `part2/parte-ii/numeros_texto.py` reescreve os números da Parte II a partir das tabelas de resultados distribuídas; as cifras do estudo original são constantes do código, e os limites históricos são calculados por `scripts/historical_bound.py` a partir das previsões arquivadas e guardados em `data/historical_bound.json`; numa cópia limpa todos são carregados dos resultados congelados | Que isto seja recomendação de investimento, ou que os custos aqui (lineares, 10 a 25 bps) sejam os de qualquer mercado real |
 
 **Congelado, não rederivável por terceiros.** As duas séries: os arquivos de preço do BTC e da MSFT são dados do provedor e
 não estão neste repositório (BTC: os termos da CoinMarketCap proíbem a redistribuição, e o rótulo CC0 da listagem do Kaggle não
@@ -259,7 +259,7 @@ terceiro não recalcula os números de nenhum dos dois ativos. O que uma cópia 
 distribuídos e a consistência interna dos resultados congelados; `derive_results.py` imprime `[carried] BTC block` e
 `[carried] MSFT block`, e os testes que dependem dos arquivos ausentes são pulados, cada um citando o arquivo. Quem obtiver os
 dados (hashes em `data/README.md`) e o arquivo completo (hash em `data/README.md`; colocado em `output/predictions.npz`)
-recupera a recomputação completa. Quatro figuras são distribuídas só em PNG, e alguns preços isolados permanecem e estão
+recupera a rederivação dos resultados da Parte I (os hashes, o desvio de fidelidade, os metadados da amostra do MSFT e o MASE canônico são copiados, não recalculados). Quatro figuras são distribuídas só em PNG, e alguns preços isolados permanecem e estão
 declarados em [`NOTICE`](NOTICE) e `data/README.md`. Os números do
 estudo original (10.26%, 16.25%, +0.0064, -0.0322) são citados dele: ele foi executado sem semente fixa.
 
@@ -271,7 +271,7 @@ leitor, e horas de processador (ver [`part2/README.md`](part2/README.md)).
 
 ## Integridade
 
-Um hash de cadeia SHA-256 sela todo arquivo distribuído, exceto o artigo, as gravações do terminal, caches e os arquivos de preço de terceiros não distribuídos (`EXCLUDED_FILES` em `make_provenance.py`). O hash
+Um hash de cadeia SHA-256 sela todo arquivo distribuído, exceto o artigo, as gravações do terminal, caches, os arquivos de preço de terceiros não distribuídos e os dois arquivos que registram o próprio selo (`EXCLUDED_FILES` em `make_provenance.py`), e nenhum link simbólico é seguido (`part2/repo` aponta de volta para a raiz do pacote). O hash
 de cadeia desta versão está em [`output/hash-chain.md`](output/hash-chain.md).
 
 ```bash
@@ -298,7 +298,7 @@ REPRODUCIBILITY.md      duas trilhas, dois selos, o que não pode ser reexecutad
 run_all.py              ponto de entrada único (Trilha 1; --full acrescenta a Trilha 2)
 make_provenance.py      cadeia SHA-256: --build grava o selo, --verify o confere
 configs/run.json        protocolo, sementes, hashes dos dados
-data/                   só data/README.md (arquivos de preço não distribuídos; como obtê-los)
+data/                   data/README.md e historical_bound.json (arquivos de preço não distribuídos; como obtê-los)
 scripts/                pipeline, treino, estudo multi-semente, figuras, derivação da Trilha 1
 tests/                  protocolo, funções de avaliação, resultados congelados, números do artigo, cadeia e números da Parte II
 output/                 resultados congelados, tabelas, figuras, o selo
@@ -333,7 +333,7 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brasi
   author  = {Flores, Carlos Ulisses},
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }

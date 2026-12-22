@@ -4,7 +4,8 @@
 
 Track 1 (default, light, no TensorFlow, about a minute):
 
-1. ``make_provenance.py --verify``: every distributed file has the recorded SHA-256.
+1. ``make_provenance.py --verify``: every sealed file (the distributed files except the article, the
+   demonstration recordings, caches and the files that record the seal) has the recorded SHA-256.
 2. ``scripts/derive_results.py``: re-derives results, tables, multi-seed summary and figures
    from the frozen predictions and compares them with the frozen files (the BTC and MSFT blocks
    are carried from the frozen file unless the predictions and price files, not distributed, are

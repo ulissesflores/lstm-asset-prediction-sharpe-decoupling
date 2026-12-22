@@ -39,15 +39,15 @@
 > were measured on min-max-normalized values, not on prices.
 >
 > Part II repeats the test under a protocol fixed before execution, on 56 exchange-rate and crypto-asset series, with a
-> rolling window and eight forecasters. The network loses to the random walk in all 56 series, no other forecaster beats
-> the random walk in the main test, and with the random walk alone the normalized unit orders 944 of 1540 pairs of
+> rolling window and eight forecasters. The network loses to the random walk in all 56 series, no other forecaster significantly beats
+> the random walk in the main test (Theta has a smaller error in 15 of the 56 series, none of them significant), and with the random walk alone the normalized unit orders 944 of 1540 pairs of
 > series opposite to price.
 
 ## The paper
 
 The paper behind this repository (Portuguese, with an English abstract) is distributed in [`docs/paper/`](docs/paper/) (PDF and DOCX), with the DOI of its own record: https://doi.org/10.5281/zenodo.25532922.
-Every number of two or more digits quoted on this page (checked as a set, not row by row) is listed, with the artifact expression that computes it, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) and [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py),
-which also checks the numbers printed in the paper against the frozen artifacts. The figures carry Portuguese labels, as in the paper.
+Every number of two or more digits quoted on this page, except a few declared constants (for example page 36 and the year 2006) and some textual categories that the extraction skips (checked as a set, not row by row), is listed, with the artifact expression that computes it, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) and [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py),
+which check them against the frozen artifacts; `verify_paper_numbers.py --paper` also checks that each listed number is printed in the paper (the reverse, a number of the paper that no test lists, is not checked). The figures carry Portuguese labels, as in the paper.
 
 | Edition | Status |
 |---|---|
@@ -59,7 +59,7 @@ which also checks the numbers printed in the paper against the frozen artifacts.
 1. **A deterministic re-execution with the whole chain exposed.** The pipeline of the original study (seven technical
    indicators, 10-day windows, one LSTM layer, a strategy simulation) is re-run on frozen data with a fixed seed, and
    every prediction is persisted, so every reported number can be re-derived from the frozen predictions without
-   TensorFlow by whoever holds the price data (except the data hashes, the fidelity bound and, for MSFT, the canonical MASE, the row counts and the dates, which are carried from the frozen file); the data and the predictions are not distributed, so in this repository the numbers are
+   TensorFlow by whoever holds the price data and the predictions archive (except the data hashes, the fidelity bound and, for MSFT, the canonical MASE, the row counts and the dates, which are carried from the frozen file; the multi-seed summary comes from the per-seed table `output/tables/multiseed_metrics.csv`, which is distributed); the data and the predictions are not distributed, so in this repository the numbers are
    frozen evidence (see "Frozen, not re-derivable by third parties").
 2. **The evaluation layers the original study omitted, on the same predictions.** Metrics in price units, the
    random-walk baseline with MASE, the Diebold-Mariano test with autocorrelation-robust variance, the
@@ -70,7 +70,7 @@ which also checks the numbers printed in the paper against the frozen artifacts.
    predictable than a blue-chip stock", and the exact price MAPEs of that historical ordering cannot be recovered without its prediction vectors, which are not available; under the documented same-test-days and same-scaler-minimum assumption, the archived normalized MAPEs imply that Bitcoin also had the lower price MAPE. The paper presents this as one instance of a principle already formalized in the forecast-evaluation
    literature, not as a new principle; the contribution is confirmatory and a self-audit.
 4. **A second test under rules fixed before running (Part II).** A protocol that states what would confirm and what
-   would refute each claim was hashed and externally timestamped before any forecast existed, and then run on 56
+   would refute each claim was hashed and externally timestamped (the execution log, `part2/parte-ii/saida/execucao.jsonl.gz`, records the start of the execution after the stamp by its own clock; the log declares those times itself and does not prove on its own that the execution came after the stamp), and then run on 56
    series. Its frozen record (protocol with its dated amendments, code, hash chain, result tables) is in
    [`part2/`](part2/README.md).
 
@@ -87,7 +87,7 @@ which also checks the numbers printed in the paper against the frozen artifacts.
 | Uncertainty | 10000 bootstrap resamples, circular blocks of 20 days, 95% intervals |
 | Costs | 0, 10 and 25 basis points per unit of turnover |
 | Part II: series | 56 daily series: 10 exchange rates against the Brazilian real (Banco Central do Brasil, PTAX), 37 against the euro (European Central Bank) and 9 crypto-assets (the Kaggle set of Part I) |
-| Part II: scheme | rolling window: each fold trains on the previous 500 observations and forecasts each of the next 21 days one step ahead (the network is not refitted inside the fold), with the scaler fitted on the fold's training window only; 12802 folds, 268143 forecast days |
+| Part II: scheme | rolling window: each fold trains on the previous 500 observations and forecasts each of the next 21 days one step ahead (the last fold of almost every series is shorter) (the network is not refitted inside the fold), with the scaler fitted on the fold's training window only; 12802 folds, 268143 forecast days |
 | Part II: forecasters | random walk, drift, ARIMA, exponential smoothing, Theta, NLinear, the LSTM of Part I with its original hyperparameters (level LSTM) and the same LSTM with a log-return target; the LSTMs run with five seeds and the median forecast is used |
 | Part II: main test | per series, mean difference of the scaled absolute error (the absolute error over the mean absolute daily change in the fold's training window) against the random walk over its long-run standard error (Newey-West), two-sided at 5%, Holm correction over the 56 series; in a rolling window this is the unconditional test of Giacomini and White (2006) |
 
@@ -178,9 +178,9 @@ BTC peak of 2021-04-13 (US$ 63503) the model predicted US$ 35814, an error of -4
 
 ### Part II: 56 series under rules fixed before running
 
-The protocol fixed six claims, and what would confirm each, before any forecast existed. C marks a check, which depends
-little or not at all on the models and could already be seen from prices; P marks a prediction, which depends on model
-output nobody had seen; P6 is the exception, a measurement from prices alone that had already been seen. In what follows *w* is the factor by which the normalized unit multiplies a day's percentage
+The protocol fixed six claims, and what would confirm each, in a document frozen before the execution (by the author's record). C marks a check, which depends
+little or not at all on the models' skill (only *w* comes from prices alone; C1 and C3 compare quantities with the errors of the forecasts, and the empirical count of C2 classifies the comparisons by those errors, although C2 itself is an algebraic identity); P marks a prediction, which depends on model
+output that, on the author's record, nobody had seen; P6 is the exception, a measurement from prices alone that had already been seen. In what follows *w* is the factor by which the normalized unit multiplies a day's percentage
 error (the price divided by its distance to the minimum of the training window; it depends on prices only), ρ is the
 ratio between a series' normalized and price MAPE, *S* = 1 - MAE of the forecaster / MAE of the random walk (zero or
 less means the forecaster does not win), and *B* is the mean relative level bias.
@@ -218,7 +218,7 @@ With no model at all, the normalized unit makes crypto-assets the class of lowes
 five to ten times that of the exchange rates. Across the eight forecasters, 7357 of the 12320 comparisons between two
 series are ordered by the normalized unit opposite to price: 944 of the 1540 pairs with the random walk and 859 with
 the level LSTM. The rule that excludes days with a normalized value of at most 0.01 removes a median of 3.7% of the days (at most 19.1%), and 51 of the 56
-series have at least one such day.
+series have at least one such day. Counting every day on which the price differs from the window minimum, the same comparisons give 785 of the 1540 pairs with the random walk, 749 with the level LSTM and 6265 of the 12320: 51.0% of the pairs with the random walk, 48.6% with the level LSTM and 50.9% of all comparisons, against 61%, 56% and 60% under the protocol's rule: the reversal stays a bare majority in aggregate and falls below half for the level LSTM (page 36 of the article prints other values for this check; see `ERRATA.md`).
 
 **The seven forecasters against the random walk** (main test after Holm correction over the 56 series; "against" when
 the forecaster's mean loss is the larger one).
@@ -248,9 +248,9 @@ changes none of the 392 decisions of the uncorrected test.
 | In this re-execution the cross-asset ordering reverses with the unit of the metric | That the same holds for other assets, other periods or a walk-forward protocol: this is two assets, one fixed 70/30 split and one single-layer LSTM |
 | Directional accuracy is indistinguishable from chance and below the "always up" rule; the executed strategy's Sharpe ratio is indistinguishable from zero | That the Sharpe ratios are corrected for multiple testing: they are not; four of the six daily-Sharpe intervals exclude zero on the positive side (long-cash and buy-and-hold, both assets), which supports no claim of skill: the paired difference against buy-and-hold contains zero in both assets |
 | In Part II, on 56 series and under criteria written before running, the level LSTM does not beat the random walk in any series, and the factor by which the normalized unit multiplies the percentage error can be computed from prices alone | That the level LSTM is the best this architecture can do: it runs with the original hyperparameters, untuned; what is stated is the historical performance of these forecasts in these periods |
-| The protocol of Part II was frozen by hash and anchored by an external timestamp before the execution was launched | That Part II is a pre-registration in a public registry: it is a protocol dated by hash, written after the author had seen the prices and before any forecast. The timestamps prove only that the frozen protocol precedes the first forecast; the order of the later links (code, forecasts, results) rests on the author's record |
+| The protocol of Part II was frozen by hash and anchored by an external timestamp; the execution log (`part2/parte-ii/saida/execucao.jsonl.gz`) records the launch of the execution after it, by its own clock | That Part II is a pre-registration in a public registry: it is a protocol dated by hash, written after the author had seen the prices and, on the author's record, before any forecast. The timestamps show that the protocol existed by the anchor block; they do not date the launch of the execution or rule out earlier forecasts, and the order of the later links (code, forecasts, results) rests on the author's record |
 | C1, C2 and P6 are checks and a measurement, not predictions | That the series were chosen blind: the admission rule (minimum length, window size, thresholds) was fixed after seeing the unit factor computed from prices alone |
-| Every number quoted on this page is reproduced by the frozen artifacts; with the private data and predictions, `scripts/derive_results.py` re-derives them; in a clean copy they are carried from the frozen results | That this is a trading recommendation, or that costs here (linear, 10 to 25 bps) are those of any real venue |
+| Every number quoted on this page is carried by the frozen artifacts; with the private data and predictions, `scripts/derive_results.py` re-derives the Part I results; `part2/parte-ii/numeros_texto.py` rewrites the Part II numbers from the distributed result tables; the original study's figures are constants of the code, and the historical bounds are computed by `scripts/historical_bound.py` from the archived predictions and stored in `data/historical_bound.json`; in a clean copy all of them are carried from the frozen results | That this is a trading recommendation, or that costs here (linear, 10 to 25 bps) are those of any real venue |
 
 **Frozen, not re-derivable by third parties.** Both series: the BTC and MSFT price files are provider data and are not in
 this repository (BTC: CoinMarketCap terms forbid redistribution, and the CC0 label of the Kaggle listing does not cure
@@ -260,8 +260,8 @@ are not distributed either, because they hold the test-period close. The cost is
 third party recomputes the numbers of neither asset. What a clean copy supports is the integrity of the distributed files
 and the internal consistency of the frozen results; `derive_results.py` prints `[carried] BTC block` and `[carried] MSFT
 block`, and the tests that need the missing files are skipped, each naming the file. Whoever obtains the data (hashes in
-`data/README.md`) and the full archive (hash in `data/README.md`; placed at `output/predictions.npz`) gets the full
-recomputation back. Four figures are distributed as PNG only, and a few isolated prices remain and are declared in
+`data/README.md`) and the full archive (hash in `data/README.md`; placed at `output/predictions.npz`) gets the
+derivation of the Part I results back (the hashes, the fidelity deviation, the MSFT sample metadata and the canonical MASE are copied, not recomputed). Four figures are distributed as PNG only, and a few isolated prices remain and are declared in
 [`NOTICE`](NOTICE) and `data/README.md`. The numbers of the
 original study (10.26%, 16.25%, +0.0064, -0.0322) are quoted from it: it ran without a fixed seed.
 
@@ -273,8 +273,8 @@ of processor time (see [`part2/README.md`](part2/README.md)).
 
 ## Integrity
 
-A SHA-256 chain hash seals every distributed file except the paper, the demonstration recordings, caches
-and the provider price files that are not distributed (`EXCLUDED_FILES` in `make_provenance.py`). The chain hash of
+A SHA-256 chain hash seals every distributed file except the paper, the demonstration recordings, caches,
+the provider price files that are not distributed and the two files that record the seal itself (`EXCLUDED_FILES` in `make_provenance.py`), and no symbolic link is followed (`part2/repo` points back to the package root). The chain hash of
 this version is in [`output/hash-chain.md`](output/hash-chain.md).
 
 ```bash
@@ -301,7 +301,7 @@ REPRODUCIBILITY.md      two tracks, two seals, what cannot be re-run
 run_all.py              single entry point (Track 1; --full adds Track 2)
 make_provenance.py      SHA-256 chain: --build writes the seal, --verify checks it
 configs/run.json        protocol, seeds, data hashes
-data/                   only data/README.md (price files not distributed; how to obtain them)
+data/                   data/README.md and historical_bound.json (price files not distributed; how to obtain them)
 scripts/                pipeline, training, multi-seed study, figures, Track 1 derivation
 tests/                  protocol, evaluation functions, frozen results, paper numbers, Part II chain and numbers
 output/                 frozen results, tables, figures, the seal
@@ -336,7 +336,7 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brazi
   author  = {Flores, Carlos Ulisses},
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }

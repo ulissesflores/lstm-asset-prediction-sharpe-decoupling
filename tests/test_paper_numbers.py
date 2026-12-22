@@ -224,7 +224,26 @@ def _part2_names() -> dict:
     path = ROOT / "part2" / "parte-ii" / "saida" / "texto" / "numeros-parte-ii.json"
     p2 = json.loads(path.read_text(encoding="utf-8"))
     verdicts = {row["afirmacao"]: json.loads(row["detalhe"]) for row in p2["T-C"]}
-    return {"P2": p2, "PV": p2["previsores"], "TC": verdicts}
+    return {"P2": p2, "PV": p2["previsores"], "TC": verdicts, "INV": _every_day_inversions()}
+
+
+def _every_day_inversions() -> dict:
+    """Return the pairs of series ordered opposite by price and normalized MAPE, every day counted.
+
+    Both MAPEs use the days on which the price differs from the window minimum (columns
+    ``mape_n_sens`` and ``rho_sens`` of ``T-B-metricas.csv``; the price MAPE is their ratio).
+    Keys are the forecaster codes plus ``"all"`` for the sum over the eight.
+    """
+    table = pd.read_csv(ROOT / "part2" / "parte-ii" / "saida" / "resultados" / "T-B-metricas.csv")
+    counts = {}
+    for name, group in table.groupby("previsor"):
+        norm = group.mape_n_sens.to_numpy()
+        price = norm / group.rho_sens.to_numpy()
+        dp = price[:, None] - price[None, :]
+        dn = norm[:, None] - norm[None, :]
+        counts[name] = int(((dp * dn < 0).sum()) // 2)
+    counts["all"] = sum(counts.values())
+    return counts
 
 
 @pytest.fixture(scope="module")
@@ -643,6 +662,14 @@ README_NUMBERS = [
     ("1540", "P2['pares']['por_previsor']", 1, 0),
     ("944", "P2['pares']['discordantes_por_previsor']['RW']", 1, 0),
     ("859", "P2['pares']['discordantes_por_previsor']['LN']", 1, 0),
+    ("785", "INV['RW']", 1, 0),
+    ("749", "INV['LN']", 1, 0),
+    ("6265", "INV['all']", 1, 0),
+    ("61", "100 * P2['pares']['discordantes_por_previsor']['RW'] / 1540", 1, 0),
+    ("60", "100 * P2['pares']['discordantes_total'] / 12320", 1, 0),
+    ("51.0", "100 * INV['RW'] / 1540", 1, 1),
+    ("48.6", "100 * INV['LN'] / 1540", 1, 1),
+    ("50.9", "100 * INV['all'] / 12320", 1, 1),
     ("-2.50", "PV['LN']['S_min']", 1, 2),
     ("-0.20", "PV['LN']['S_max']", 1, 2),
     ("392", "P2['laudo']['n_testes']", 1, 0),
@@ -710,6 +737,7 @@ README_NUMBERS = [
 # Tokens that are not results: protocol constants (asserted below), thresholds, version and
 # licence numbers, and the years and volumes of the anchor references.
 README_ALLOWED = {
+    "36",  # page of the article that the README points to
     "0.01",  # protocol threshold on the normalized value (the rule that excludes days)
     "1.10",  # protocol threshold of the free stratum (maximum-to-minimum ratio)
     "95",

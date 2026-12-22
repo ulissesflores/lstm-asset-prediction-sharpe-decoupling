@@ -1,6 +1,6 @@
 # ADR 0007: The frozen environment lock is a record, and it carries known vulnerabilities
 
-- Status: accepted
+- Status: accepted; superseded in part by ADR 0010 (version 1.0.1): the five vulnerable pins of the lock were raised
 - Date: 2026-12-22
 
 ## Context

@@ -7,7 +7,7 @@ party can redo of it without data is in "Part II: a frozen record" below.
 
 ## Two seals
 
-1. **Reproducible derivation (Track 1).** Every number the repository publishes is a function of
+1. **Reproducible derivation (Track 1).** Every number of the Part I results is a function of
    the frozen model predictions (`output/predictions.npz`, and its BTC part
    `output/predictions_btc.npz`; both carry the test-period close of the assets, so neither is
    distributed, see below), the price files (not distributed either) and the frozen per-seed table
@@ -15,7 +15,7 @@ party can redo of it without data is in "Part II: a frozen record" below.
    `results.json`, `tables/summary_metrics.csv` and `multiseed.json` from them, with the same
    functions and the same seeded bootstrap generator, in a temporary directory, and compares
    value by value with the frozen files (relative tolerance 1e-9). With the private files present
-   (the author has them), the BTC and MSFT blocks are re-derived value by value. They are
+   (the author has them), the BTC and MSFT blocks are re-derived value by value, except the data hashes, the fidelity deviation, the MSFT sample metadata and the canonical MASE of MSFT, which are copied from the frozen results (see `scripts/derive_results.py`). They are
    provider data and are not distributed, so in a clean copy both blocks of `results.json` are
    carried from the frozen file (the run prints `[carried] BTC block` and `[carried] MSFT block`) and
    Track 1 checks only the frozen files against each other (the 20-seed summary and the tables). The
@@ -34,12 +34,13 @@ party can redo of it without data is in "Part II: a frozen record" below.
    whose result can differ in the last digits on other hardware (see below).
 
 The **integrity seal** is a third, separate thing: `python make_provenance.py --verify` checks that
-every distributed file has the SHA-256 recorded in `manifest/SHA256SUMS.txt` and that the chain
+every sealed file (all distributed files except the article, the demonstration recordings, caches, the files that record the seal and the `part2/repo` link: see the README, section Integrity) has the SHA-256 recorded in `manifest/SHA256SUMS.txt` and that the chain
 hash in `output/provenance.json` closes. In a clean copy this seal and the tests establish integrity and the internal consistency of the
 frozen results: a third party who does not download the data recomputes the numbers of neither
 asset. With the private files, Track 1 proves that the published numbers follow from the
 frozen predictions; it does not prove that the frozen predictions come from the training described
-in the paper. Only Track 2 can do that.
+in the paper. Only Track 2 can do that, and `scripts/compare_track2.py` compares the retrained `results.json`
+with the frozen one within a tolerance; it does not compare the prediction vectors.
 
 ## Track 1: light (no TensorFlow, about a minute)
 
@@ -59,10 +60,10 @@ provenance verified: <chain hash> (<n> files)
 ```
 
 `pytest` (`tests/test_paper_numbers.py`, `tests/test_paper_numbers_part2.py`) locks the enumerated list of
-numbers the paper prints (297 rows; `verify_paper_numbers.py --paper` checks that each is printed in the paper), and every multi-digit number
-the README quotes in its five languages (as a set, not row by row), to the frozen files. The tests that need the price files
+numbers the paper prints (307 rows; `verify_paper_numbers.py --paper` checks that each is printed in the paper), and every multi-digit number
+the README quotes in its five languages, except the declared constants and the textual categories the extraction skips (as a set, not row by row), to the frozen files. The tests that need the price files
 or the prediction vectors (none distributed) are skipped, each with the name of the missing file,
-when they are absent. In a clean copy 26 of 648 tests are skipped; each skip names the missing file (the
+when they are absent. In a clean copy 27 of 702 tests are skipped in the pinned environment of `requirements.lock` (675 pass, two of them only with TensorFlow installed); each skip names the missing file (the
 price files or the predictions archives), and together they cover the recomputation of the BTC and MSFT blocks,
 the protocol checks on the BTC data (split, scaler, windowing, no leakage) and the price-scale figures.
 `python -m pytest -q -rs` lists them; the count changes whenever tests are added. With the files, it also checks the protocol (split, scaler fitted on the training
@@ -72,9 +73,9 @@ hand-computed cases.
 ## Track 2: full retraining (heavy, needs TensorFlow, not run in CI)
 
 ```bash
-# WARNING: this environment pins packages with known vulnerabilities (docs/adr/0007); use a
-# disposable virtual environment and never a shared or networked one.
-python -m pip install -r requirements.lock          # the environment of the frozen run
+# NOTE: five pins are newer than the frozen run used (docs/adr/0010) and the retraining was not redone with
+# them; the lock's header lists the earlier versions. Use a disposable virtual environment.
+python -m pip install -r requirements.lock          # the environment of the frozen run, five pins raised
 python run_all.py --full                            # Track 1, then retrain into .track2/
 # or, directly:
 python scripts/run_experiment.py --out-dir .track2 --assets BTC MSFT   # or --assets BTC alone
@@ -96,8 +97,8 @@ The frozen environment is in `requirements.lock`; its header says how it was rec
 
 ## Part II: a frozen record
 
-Part II ran once, under a protocol that was hashed and externally timestamped before any forecast
-existed. `part2/` holds the files of that experiment byte for byte (which is why their names are
+Part II ran once, under a protocol that was hashed and externally timestamped; by the author's
+log of the execution (`part2/parte-ii/saida/execucao.jsonl.gz`; its times are declared by the log itself) the execution started after the stamp. `part2/` holds the files of that experiment byte for byte (which is why their names are
 in Portuguese and nothing there is translated or reformatted): the protocol and its five dated
 amendments, the code, the hash chain with its OpenTimestamps receipts, and the result tables. The
 price files and the per-day forecast files are not distributed; their hashes are in the chain.
@@ -132,12 +133,13 @@ counts, class medians, protocol verdicts, rejection counts, pair counts) to the 
 `python make_provenance.py --verify`.
 
 What the timestamps establish, and what they do not. A receipt proves that a file existed by the
-time of the Bitcoin block that anchors it, which can take hours. By block time, the external proof
-covers one ordering: the frozen protocol was anchored before the execution was launched. The code
-link was anchored after that launch, and the links of forecasts and of results fall in the same
-block, after the evaluation ran; for those orderings only the author's record stands. Part II is
+time of the Bitcoin block that anchors it, which can take hours. The external proof covers one fact: the frozen
+protocol existed by the anchor block. That the execution was launched after it, and that no forecast
+existed earlier, rests on the author's record (not distributed). The code link was anchored after the
+launch, and the links of forecasts and of results fall in the same block, after the evaluation ran; for
+those orderings too only the author's record stands. Part II is
 not a pre-registration in a public registry: it is a protocol dated by hash, written after the
-author had seen the prices and before any forecast.
+author had seen the prices and, on the author's record, before any forecast.
 
 What a third party cannot redo without obtaining the data is in the table below. With the data
 placed as `part2/dados-parte-ii/` expects (see [`part2/README.md`](part2/README.md)),
@@ -156,15 +158,15 @@ hardware, so a re-run is compared with the frozen tables as a replication, not b
 | A fresh download of MSFT | adjusted prices are recomputed by the provider after each dividend or split, and history may be revised | the literal download call and the hashes of the frozen files (`data/README.md`) |
 | Canonical MASE, row counts, split size and date range | their inputs are the price files | the values in the frozen `results.json`; Track 1 carries them and says so in `scripts/derive_results.py` |
 | The study this audits (Flores, 2025) | it was run without a fixed seed, in notebooks that are not distributed | its reported numbers, pinned as constants (`ARCHIVAL` in `scripts/run_experiment.py`) and tested |
-| The Part II forecasts and their evaluation, without obtaining the data | the price files of the 56 series (Banco Central do Brasil, European Central Bank, and the Kaggle set whose source is CoinMarketCap) are obtained by the reader and not redistributed; the 1,120 per-day forecast files and the execution log hold or allow reconstructing the observed price | the scripts that obtain the exchange-rate data and the expected hashes (`part2/dados-parte-ii/`), the hash of every forecast file (`part2/parte-ii/CADEIA-2-previsoes.sha256`), the result tables and the aggregates |
+| The Part II forecasts and their evaluation, without obtaining the data | the price files of the 56 series (Banco Central do Brasil, European Central Bank, and the Kaggle set whose source is CoinMarketCap) are obtained by the reader and not redistributed; the 1,120 per-day forecast files hold or allow reconstructing the observed price (the execution log is not distributed either; it holds no price: times, process numbers, counts, CPU times and the hash of each forecast file) | the scripts that obtain the exchange-rate data and the expected hashes (`part2/dados-parte-ii/`), the hash of every forecast file (`part2/parte-ii/CADEIA-2-previsoes.sha256`), the result tables and the aggregates |
 | The moment the Part II protocol was frozen | it happened once | the protocol as first frozen, each later version, their hashes and their OpenTimestamps receipts (`part2/protocolo-parte-ii/`) |
 | Bit-exact retraining on other hardware | floating-point and kernel differences across machines and builds | the determinism record of the frozen run and the 20-seed spread |
 
 ## Not done
 
 - No pre-registration exists for Part I: the audit was designed after the original results were
-  known. Part II has a protocol frozen by hash and externally timestamped before any forecast
-  (`part2/protocolo-parte-ii/`); it was not deposited in a public registry, and it was written after
+  known. Part II has a protocol frozen by hash and externally timestamped (the execution started after the stamp, by the author's record;
+  `part2/protocolo-parte-ii/`); it was not deposited in a public registry, and it was written after
   the author had seen the prices.
 - Part II is not re-run by `run_all.py` or by CI: only its record is checked.
 - The figures keep the Portuguese labels of the paper; they were not regenerated for this
@@ -202,8 +204,8 @@ tables. None of them changes a published number or a verdict.
   so none of them is evidence of skill; the only comparison that measures the model is the paired difference against
   buy-and-hold, and its interval contains zero in both assets.
 - **Counts are descriptions.** "16 of 20" and "9 of 20" describe seeds. The paired tests are on the mean
-  difference of the per-seed MAPE; in price units its 95% interval is wide (about plus or minus 1.4
-  percentage points), so "no ordering" means "no detectable difference in this sample".
+  difference of the per-seed MAPE; in price units its 95% interval is wide ([-0.41, +1.39] around +0.49 percentage points, that is,
+  0.9 points on either side), so "no ordering" means "no detectable difference in this sample".
 - **The `hit_rate` of the 20-seed study** is the hit rate of the long-cash signal, not the symmetric
   directional accuracy quoted in the paper. MSFT seed 20 never takes a position, so its long-cash
   Sharpe ratio and its Pesaran-Timmermann p-value are undefined: those two means use 19 seeds.
@@ -215,7 +217,7 @@ tables. None of them changes a published number or a verdict.
   representation. No decision depends on these digits.
 - **Part II definitions.** `mape` is the percentage error over all forecast days; `mape_def` uses only
   the days on which the normalized value exceeds 0.01. The class table uses `mape`, the pair counts
-  use `mape_def` (with every day the counts are 945, 858 and 7363 instead of 944, 859 and 7357). The
+  use `mape_def` (with every day on which the price differs from the window minimum, in both MAPEs, the counts are 785, 749 and 6265 instead of 944, 859 and 7357; page 36 of the article prints 945, 858 and 7363, which mix two samples, see `ERRATA.md`). The
   "undefined" days are those excluded by that threshold, not only the days of a zero denominator.
   The check C2 is an algebraic identity verified in the code; the empirical result is the frequency of
   reversals.
@@ -252,8 +254,20 @@ tables. None of them changes a published number or a verdict.
   files, which are not distributed: there `scripts/derive_results.py` carries the frozen
   `results.json` blocks, checks the frozen files against each other (the 20-seed summary and the
   tables) and checks that the figures that need no price series can be drawn. With the author's
-  predictions and price files it recomputes every metric, test and strategy simulation, with the same
-  functions and the same seeded generator.
+  predictions and price files it recomputes the metrics, tests and strategy simulations of `results.json` (except the items
+  copied from the frozen file, listed above), with the same functions and the same seeded generator.
+- **Did the two networks train in the historical run?** Yes, by two records. (1) In the frozen table
+  `T-B-metricas.csv`, for both networks and all 56 series, `falhas_dias` and `falhas_dobras` are 0, `identico_rw` is
+  False and the five seeds have a non-zero spread; a network that had fallen back to the random-walk forecast would be
+  identical to it and would have no spread. `tests/test_part2_networks_trained.py` locks this. (2) The execution log
+  (distributed compressed as `saida/execucao.jsonl.gz`; the SHA-256 of the uncompressed file, `5399f84f…`, is in line 7 of `CADEIA-2-previsoes.sha256` and
+  `tests/test_part2_execution_log.py` checks it) records, for each session of the run, the aggregate CPU time and the number of folds newly completed in it (from 1.7 to 16.6 seconds of CPU per completed fold, on aggregate; it does not time individual folds). `tests/test_part2_execution_log.py` also recounts the folds from the log. The summary of the check is
+  `part2/parte-ii/CADEIA-2-conferencia.txt`: for each network (280 units: 56 series, 5 seeds) it lists
+  64,010 folds in all and zero failed folds, zero failed days and zero series with a failure.
+  The older test `part2/parte-ii/testes/test_b_sem_futuro.py` does not show this: it discards the failure flags of
+  `previsores.prever`, which substitutes the random walk when training raises or TensorFlow is missing, so its network
+  cases pass without a network. That file is hashed in the timestamped chain `CADEIA-1-codigo` and is not edited; the
+  new test checks the flags, and its real-training case is skipped, not passed, without TensorFlow.
 - **Differences and intervals behind the seed counts.** In price units the paired mean difference
   (BTC minus MSFT) over the 20 retrainings is +0.49 percentage points, 95% interval [-0.41, +1.39]
   (paired t, p = 0.26; Wilcoxon p = 0.43); in the normalized unit it is -1.46 points, interval
@@ -319,9 +333,10 @@ is not verified in this map: use `ots verify`. Abbreviated SHA-256 prefixes are 
 | `parte-ii/CADEIA-4-emenda5.descartado-sem-a-emenda-44b30077.sha256.ots` | `44b30077` |
 | `parte-ii/CADEIA-5-numeros-texto.sha256.ots` | `23110224` |
 
-Records that exist but are not distributed: the independent review of the protocol and the version of the
-protocol that preceded it (their hashes are in `CONGELAMENTO.sha256`, line 5, and in `MANIFESTO.sha256`,
-lines 19-20; see also `part2/README.md`). The Bitcoin block of each anchor is not listed here.
+Records that exist but are not distributed: the independent review of the protocol (its hash is in
+`CONGELAMENTO.sha256`, line 5) and the first version of the candidate-series tables, before that review (the
+hashes in `MANIFESTO.sha256`, lines 19-20; they identify those two table files, not an earlier text of the
+protocol, whose hash is not recorded here; see also `part2/README.md`). The Bitcoin block of each anchor is not listed here.
 
 The times in the headings of the amendments (21:15 and 22:25 GMT-3) are the author's approximate clock
 times; the authoritative times are the UTC lines in the chain files (`CADEIA-1b`: 2026-11-16T00:14:17Z;
@@ -331,7 +346,7 @@ cannot be a recording time.
 ## Verify a release
 
 1. Download the archive of the release and unpack it.
-2. `python -I make_provenance.py --verify` checks every distributed file against `manifest/SHA256SUMS.txt`
+2. `python -I make_provenance.py --verify` checks every sealed file against `manifest/SHA256SUMS.txt` (the article and the demonstration recordings are not covered by the seal)
    and closes the chain hash.
 3. The chain hash in `output/hash-chain.md` must equal the one in the release notes.
 4. `gh attestation verify manifest/SHA256SUMS.txt -R ulissesflores/lstm-asset-prediction-sharpe-decoupling`
