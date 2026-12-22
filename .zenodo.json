@@ -21,5 +21,14 @@
     "risk-adjusted return",
     "reproducibility"
   ],
-  "language": "eng"
+  "language": "eng",
+  "imprint_publisher": "Codex Hash Research Laboratory",
+  "related_identifiers": [
+    {
+      "relation": "isDocumentedBy",
+      "identifier": "10.5281/zenodo.25532922",
+      "scheme": "doi",
+      "resource_type": "publication-report"
+    }
+  ]
 }

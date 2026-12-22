@@ -30,3 +30,9 @@ language that exists by then; the tests that read the article, if any, skip when
 At that release, remove `docs/**/*.pdf`, `docs/**/*.docx` and `docs/paper/` from `.gitignore`, replace
 `test_no_article_pdf_or_docx_before_the_doi` by a test that the PDF exists and its SHA-256 is in the seal, and
 update the status line in the five READMEs.
+
+## Outcome
+
+The DOIs now exist. The PDF and DOCX of the Portuguese edition are in `docs/paper/` and carry the DOI of the article's own record
+(10.5281/zenodo.25532922); the package cites its concept DOI (10.5281/zenodo.25532860). `docs/paper/` is no longer ignored, and the
+hygiene test now checks that article files live only under `docs/paper/`.

@@ -44,13 +44,13 @@
 
 ## O artigo
 
-O artigo por trás deste repositório (em português, com resumo em inglês) não é distribuído nesta versão. Todo número
+O artigo por trás deste repositório (em português, com resumo em inglês) é distribuído em [`docs/paper/`](docs/paper/) (PDF e DOCX), com o DOI do seu próprio registro: https://doi.org/10.5281/zenodo.25532922. Todo número
 de dois ou mais dígitos citado nesta página (conferido como conjunto, não linha a linha) está listado, com a expressão do artefato que o calcula, em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que também confere os
 números impressos no artigo contra os artefatos congelados. As figuras têm rótulos em português, como no artigo.
 
 | Edição | Situação |
 |---|---|
-| Português (Brasil), original: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Final; o PDF entra neste repositório junto com o DOI deste pacote |
+| Português (Brasil), original: *Acurácia sem vantagem econômica: anatomia de um previsor LSTM auditado contra o passeio aleatório* | Final; PDF e DOCX em `docs/paper/`, DOI https://doi.org/10.5281/zenodo.25532922 |
 | Inglês, espanhol, italiano, hebraico | Nenhuma edição nesses idiomas faz parte deste pacote |
 
 ## O que este trabalho contribui
@@ -333,11 +333,12 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brasi
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
   version = {1.0.0},
+  doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
 ```
 
-Nenhum identificador persistente foi emitido para esta versão; cite a URL e a versão. Veja também
+Cite o DOI de conceito, que sempre resolve para a versão mais recente: https://doi.org/10.5281/zenodo.25532860. Veja também
 [`CITATION.cff`](CITATION.cff).
 
 ## Licença
