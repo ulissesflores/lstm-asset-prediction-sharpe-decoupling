@@ -40,7 +40,7 @@
 >
 > La Parte II ripete il test sotto un protocollo fissato prima dell'esecuzione, su 56 serie di tassi di cambio e di
 > criptoattività, con finestra mobile e otto previsori. La rete perde contro la passeggiata casuale in tutte le 56 serie,
-> nessun altro previsore batte la passeggiata casuale nel test principale, e con la sola passeggiata casuale l'unità
+> nessun altro previsore batte in modo significativo la passeggiata casuale nel test principale (Theta ha un errore minore in 15 delle 56 serie, nessuna significativa), e con la sola passeggiata casuale l'unità
 > normalizzata ordina 944 delle 1540 coppie di serie in modo opposto al prezzo.
 
 ## L'articolo
@@ -60,7 +60,7 @@ nell'articolo.
 1. **Una riesecuzione deterministica con l'intera catena esposta.** La pipeline dello studio originale (sette
    indicatori tecnici, finestre di 10 giorni, uno strato LSTM, una simulazione di strategia) viene rieseguita su dati
    congelati con seme fisso, e ogni previsione è conservata, così che ogni numero riportato può essere rideterminato
-   dalle previsioni congelate senza TensorFlow da chi ha i dati di prezzo (salvo gli hash dei dati, il limite di fedeltà e, per MSFT, il MASE canonico, i conteggi di righe e le date, che vengono dal file congelato); i dati e le previsioni non sono distribuiti, quindi in questo repository i numeri sono evidenza congelata (vedi
+   dalle previsioni congelate senza TensorFlow da chi ha i dati di prezzo e l'archivio delle previsioni (salvo gli hash dei dati, il limite di fedeltà e, per MSFT, il MASE canonico, i conteggi di righe e le date, che vengono dal file congelato; il riepilogo di più semi viene dalla tabella per seme `output/tables/multiseed_metrics.csv`, che è distribuita); i dati e le previsioni non sono distribuiti, quindi in questo repository i numeri sono evidenza congelata (vedi
    "Congelato, non rideterminabile da terzi").
 2. **Gli strati di valutazione che lo studio originale aveva omesso, sulle stesse previsioni.** Metriche in unità di
    prezzo, il riferimento della passeggiata casuale con MASE, il test di Diebold-Mariano con varianza robusta
@@ -275,7 +275,7 @@ richiede i dati, ottenuti dal lettore, e ore di processore (vedi [`part2/README.
 
 ## Integrità
 
-Un hash di catena SHA-256 sigilla ogni file distribuito, tranne l'articolo, le registrazioni del terminale, le cache e i file dei prezzi di terze parti non distribuiti (`EXCLUDED_FILES` in `make_provenance.py`). L'hash di
+Un hash di catena SHA-256 sigilla ogni file distribuito, tranne l'articolo, le registrazioni del terminale, le cache i file dei prezzi di terze parti non distribuiti e i due file che registrano il sigillo stesso (`EXCLUDED_FILES` in `make_provenance.py`), e nessun collegamento simbolico viene seguito (`part2/repo` punta alla radice del pacchetto). L'hash di
 catena di questa versione è in [`output/hash-chain.md`](output/hash-chain.md).
 
 ```bash
@@ -338,7 +338,7 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brasi
   author  = {Flores, Carlos Ulisses},
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }

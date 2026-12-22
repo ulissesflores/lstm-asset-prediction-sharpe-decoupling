@@ -34,9 +34,10 @@ says what changed.
 - Pillow 13.0.0 (pulled in by matplotlib to write figures): GHSA-rr9w-vmjp-9cg9, integer division
   in `ImageMath` can raise a hardware exception. No script in this package calls `ImageMath` or
   opens images from outside the repository. The pin moves when a fixed release appears.
-- `requirements.lock` (Track 2 only): known vulnerabilities in five packages (pillow, urllib3, certifi,
-  werkzeug, setuptools); the audit, its date and its count are in `docs/adr/0007-frozen-environment-lock-and-known-vulnerabilities.md`.
-  The lock records the frozen run and is not edited; install it only in a disposable environment.
+- `requirements.lock` (Track 2 only): from version 1.0.1 its vulnerable pins (pillow, urllib3, certifi, werkzeug,
+  setuptools) are raised; the one open advisory is the Pillow one above. The decision, and the fact that the
+  retraining was not redone with the new versions, are in `docs/adr/0010-the-lock-moves-to-patched-versions.md`
+  (it replaces in part `docs/adr/0007-frozen-environment-lock-and-known-vulnerabilities.md`).
 
 ## Supported versions
 

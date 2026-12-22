@@ -1,10 +1,10 @@
 {
- "chain_hash": "8dafebc17e32e216aeb02b8d8d7bfbe7fc50ab4dde71427f5b872e86c5fe57a6",
- "n_files": 214,
+ "chain_hash": "0cce868d366e8ec54d9b91e1eff23aed3257d6054ffc66f8ae9ebc448350d6a6",
+ "n_files": 215,
  "files": [
   {
    "file": ".bestpractices.json",
-   "sha256": "7fc7f8be43906f8b348f33152b858fef07099b20b44efbbc799dd679e7516d29"
+   "sha256": "cd0aa575dc525136e5818a9cd93be4309ca7e1b14dd8a5503adcd73c5405cdcf"
   },
   {
    "file": ".gitattributes",
@@ -64,11 +64,11 @@
   },
   {
    "file": ".zenodo.json",
-   "sha256": "6ea289e56186809330fd8f174bccf53abf9a56a777d4f241cd9bf32c3985a35b"
+   "sha256": "e350625ffae0fc760163e5539386f0210e5bb241feaeb13309c2c7e0864ad881"
   },
   {
    "file": "CITATION.cff",
-   "sha256": "0def6dcc4fc6e04d18d2667ee32a81d2b16d51afbf73e295b2d17996105e169f"
+   "sha256": "0b035845af073f146af580aea84efd6ef10d30e541a3ba938d2da3356ed07aca"
   },
   {
    "file": "CODE_OF_CONDUCT.md",
@@ -104,27 +104,27 @@
   },
   {
    "file": "README.es.md",
-   "sha256": "2fd96d789fa46ae31c4d5db225b07d8769fb2572509e506e720e8134cdbaed38"
+   "sha256": "cb998c9f2b65cd01b1dc64b53c4178a8e8bb0897a804000c8e991ee6e3c76794"
   },
   {
    "file": "README.he.md",
-   "sha256": "7a1e94e7c5a36e603afe68304c2d4471a0281a4c9b80d5d8fa06ae83d364b103"
+   "sha256": "640b855e1403e3694881769593aaa052fd23a46f94ec3ff97faa7986db0ca1ec"
   },
   {
    "file": "README.it.md",
-   "sha256": "7bef1748fa61e129fa871c1e6728d1b45b2b321a1a2b0e73e37487b028bb41e2"
+   "sha256": "190fb278e15d144e307cb7c1682ed0efd77d3c9e1fe37edff6758cbf0412bff8"
   },
   {
    "file": "README.md",
-   "sha256": "ba487fb2a9a11bbafa77e4630fafb1d91dfb2ada4bb0534a2873061e25dfb629"
+   "sha256": "5577a2568c968992bfa9c9171d7150b2382635d2116da19a75d4f2110298a599"
   },
   {
    "file": "README.pt-BR.md",
-   "sha256": "e2f974abb9f91efd5d2ebf056afda6d860b07457101419da2fe0876ce971fbed"
+   "sha256": "c8554a6f31018e76ed405a596ab7cc3af0a1c39f8f4a4b6c2d5d9bbeff7e0679"
   },
   {
    "file": "REPRODUCIBILITY.md",
-   "sha256": "fe42eeefcb0fc8cfdb0a028e5d0c5eb238667602f158a5257b28de7954e34bf9"
+   "sha256": "51fdc0c34feb726f5f8dfcfd70e8d26bcabf6ac0b0535964f86c2ce49ff7e199"
   },
   {
    "file": "REUSE.toml",
@@ -132,7 +132,7 @@
   },
   {
    "file": "SECURITY.md",
-   "sha256": "f5662838acacee19fe85745dbb116e2569f72d4aeda91e1e829c9794e7903489"
+   "sha256": "caf9687efd12f47b6999a6d2b6724ea300a09f29dc3ab9fd7e03e4514d78434c"
   },
   {
    "file": "assets/brand/banner-en-dark.svg",
@@ -268,7 +268,7 @@
   },
   {
    "file": "codemeta.json",
-   "sha256": "6c3de1f586efbeb3b886ad2900a04ea661dff4b38f468d90f70c220964117231"
+   "sha256": "e2fc373bc62371d5da6d88d811f7be0247c930dabed167f5a4fb9ffe32d58023"
   },
   {
    "file": "colab/replication.ipynb",
@@ -312,7 +312,7 @@
   },
   {
    "file": "docs/adr/0007-frozen-environment-lock-and-known-vulnerabilities.md",
-   "sha256": "5656629ea22e6548244d5b4c5f0a55837f0316099de2cc3a16f660b3f0da54fb"
+   "sha256": "c71611e10068665b64db5602849526fd200f4edec54643adb9730d4ff6655703"
   },
   {
    "file": "docs/adr/0008-community-health-files-and-a-private-conduct-channel.md",
@@ -321,6 +321,10 @@
   {
    "file": "docs/adr/0009-best-practices-badge-and-the-seal.md",
    "sha256": "0087f0e7780c1645d380093c618bcdfa9ccf8abd600a22c790838968bfe89c00"
+  },
+  {
+   "file": "docs/adr/0010-the-lock-moves-to-patched-versions.md",
+   "sha256": "4218c73a3c7e049ba4c7c703d1c57cfb5529dd3e73d604c1b65db8f4a59c4178"
   },
   {
    "file": "docs/code-reference.md",
@@ -364,7 +368,7 @@
   },
   {
    "file": "manifest/SHA256SUMS.txt",
-   "sha256": "2ccd27ae76caeabfb85356f44231c138a1c8a7df1d23ca6e20e3f01948d3bcd6"
+   "sha256": "8a949416f0dafb4692bce77cb650edb4857c37b73d976951877e55af4b10c385"
   },
   {
    "file": "manifest/SOURCE-2025.sha256",
@@ -748,11 +752,11 @@
   },
   {
    "file": "pyproject.toml",
-   "sha256": "4565fd91bd956318833e61131631af1da34cf9e57c4e309ebb84f18b6dd5cd34"
+   "sha256": "974f70e1807532858c4dae1eeca0a40db96220addad4f28917a72c69f9afcae5"
   },
   {
    "file": "requirements.lock",
-   "sha256": "3387fcf7f2b8312a7c681ae38153fb0bd46af637eabce15e85b0b109d68eef5b"
+   "sha256": "2cfb582c836eccf3fd51479e2c37b99eaabff27c805b2cb54adf8ae96ca13be4"
   },
   {
    "file": "requirements.txt",

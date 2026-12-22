@@ -11,7 +11,7 @@ authors:
     affiliation: "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
 type: software
 doi: "10.5281/zenodo.25532860"
-version: 1.0.0
+version: 1.0.1
 license:
   - Apache-2.0
   - CC-BY-4.0

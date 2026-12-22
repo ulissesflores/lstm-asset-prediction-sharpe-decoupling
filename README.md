@@ -39,8 +39,8 @@
 > were measured on min-max-normalized values, not on prices.
 >
 > Part II repeats the test under a protocol fixed before execution, on 56 exchange-rate and crypto-asset series, with a
-> rolling window and eight forecasters. The network loses to the random walk in all 56 series, no other forecaster beats
-> the random walk in the main test, and with the random walk alone the normalized unit orders 944 of 1540 pairs of
+> rolling window and eight forecasters. The network loses to the random walk in all 56 series, no other forecaster significantly beats
+> the random walk in the main test (Theta has a smaller error in 15 of the 56 series, none of them significant), and with the random walk alone the normalized unit orders 944 of 1540 pairs of
 > series opposite to price.
 
 ## The paper
@@ -59,7 +59,7 @@ which also checks the numbers printed in the paper against the frozen artifacts.
 1. **A deterministic re-execution with the whole chain exposed.** The pipeline of the original study (seven technical
    indicators, 10-day windows, one LSTM layer, a strategy simulation) is re-run on frozen data with a fixed seed, and
    every prediction is persisted, so every reported number can be re-derived from the frozen predictions without
-   TensorFlow by whoever holds the price data (except the data hashes, the fidelity bound and, for MSFT, the canonical MASE, the row counts and the dates, which are carried from the frozen file); the data and the predictions are not distributed, so in this repository the numbers are
+   TensorFlow by whoever holds the price data and the predictions archive (except the data hashes, the fidelity bound and, for MSFT, the canonical MASE, the row counts and the dates, which are carried from the frozen file; the multi-seed summary comes from the per-seed table `output/tables/multiseed_metrics.csv`, which is distributed); the data and the predictions are not distributed, so in this repository the numbers are
    frozen evidence (see "Frozen, not re-derivable by third parties").
 2. **The evaluation layers the original study omitted, on the same predictions.** Metrics in price units, the
    random-walk baseline with MASE, the Diebold-Mariano test with autocorrelation-robust variance, the
@@ -274,7 +274,7 @@ of processor time (see [`part2/README.md`](part2/README.md)).
 ## Integrity
 
 A SHA-256 chain hash seals every distributed file except the paper, the demonstration recordings, caches
-and the provider price files that are not distributed (`EXCLUDED_FILES` in `make_provenance.py`). The chain hash of
+the provider price files that are not distributed and the two files that record the seal itself (`EXCLUDED_FILES` in `make_provenance.py`), and no symbolic link is followed (`part2/repo` points back to the package root). The chain hash of
 this version is in [`output/hash-chain.md`](output/hash-chain.md).
 
 ```bash
@@ -336,7 +336,7 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brazi
   author  = {Flores, Carlos Ulisses},
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   doi     = {10.5281/zenodo.25532860},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
