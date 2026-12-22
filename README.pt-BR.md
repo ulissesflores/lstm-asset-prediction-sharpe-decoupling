@@ -71,7 +71,7 @@ contra os artefatos congelados; `verify_paper_numbers.py --paper` confere ainda 
    O artigo apresenta isso como uma instância de um princípio já formalizado na literatura de avaliação de previsões, não
    como um princípio novo; a contribuição é confirmatória e uma autoauditoria.
 4. **Um segundo teste sob regras fixadas antes de rodar (Parte II).** Um protocolo que diz o que confirmaria e o que
-   refutaria cada afirmação recebeu hash e carimbo externo de data (o registro do autor, não distribuído, coloca o início da execução depois do carimbo), e depois foi
+   refutaria cada afirmação recebeu hash e carimbo externo de data (o registro da execução, `part2/parte-ii/saida/execucao.jsonl.gz`, anota o início da execução depois do carimbo pelo próprio relógio; o registro declara esses horários por conta própria e não prova sozinho que a execução veio depois do carimbo), e depois foi
    executado em 56 séries. O registro congelado (protocolo com as emendas datadas, código, cadeia de hash, tabelas de
    resultado) está em [`part2/`](part2/README.md).
 
@@ -246,7 +246,7 @@ nenhuma das 392 decisões do teste sem correção.
 | Nesta reexecução o ordenamento entre ativos se inverte com a unidade da métrica | Que o mesmo valha para outros ativos, outros períodos ou um protocolo walk-forward: são dois ativos, uma partição fixa 70/30 e uma LSTM de camada única |
 | A acurácia direcional é indistinguível do acaso e fica abaixo da regra "sempre alta"; o Sharpe da estratégia executada é indistinguível de zero | Que os índices de Sharpe sejam corrigidos por múltiplos testes: não são; quatro dos seis intervalos do Sharpe diário excluem o zero no lado positivo (long-cash e comprar e manter, nos dois ativos), o que não sustenta afirmação de habilidade: a diferença pareada contra comprar e manter contém zero nos dois ativos |
 | Na Parte II, em 56 séries e sob critérios escritos antes de rodar, a LSTM de nível não ganha do passeio aleatório em nenhuma série, e o fator pelo qual a unidade normalizada multiplica o erro percentual pode ser calculado só com preços | Que a LSTM de nível seja o melhor que essa arquitetura consegue: ela roda com os hiperparâmetros originais, sem ajuste; o que se afirma é o desempenho histórico destas previsões nestes períodos |
-| O protocolo da Parte II foi congelado por hash e ancorado por carimbo externo de data; o registro do autor (não distribuído) coloca o lançamento da execução depois dele | Que a Parte II seja um pré-registro em registro público: é um protocolo datado por hash, escrito depois de o autor ver os preços e antes de qualquer previsão, segundo o registro do autor. Os carimbos mostram que o protocolo existia até o bloco de ancoragem; não datam o lançamento da execução nem excluem previsões anteriores, e a ordem dos elos seguintes (código, previsões, resultados) vem do registro do autor |
+| O protocolo da Parte II foi congelado por hash e ancorado por carimbo externo de data; o registro da execução (`part2/parte-ii/saida/execucao.jsonl.gz`) anota o lançamento da execução depois dele, pelo próprio relógio | Que a Parte II seja um pré-registro em registro público: é um protocolo datado por hash, escrito depois de o autor ver os preços e antes de qualquer previsão, segundo o registro do autor. Os carimbos mostram que o protocolo existia até o bloco de ancoragem; não datam o lançamento da execução nem excluem previsões anteriores, e a ordem dos elos seguintes (código, previsões, resultados) vem do registro do autor |
 | C1, C2 e P6 são conferências e uma medida, não previsões | Que as séries tenham sido escolhidas às cegas: a regra de admissão (comprimento mínimo, tamanho da janela, limiares) foi fixada depois de ver o fator da unidade calculado só com preços |
 | Todo número citado nesta página é carregado pelos artefatos congelados; com os dados e as previsões privados, `scripts/derive_results.py` rederiva os resultados da Parte I; `part2/parte-ii/numeros_texto.py` reescreve os números da Parte II a partir das tabelas de resultados distribuídas; as cifras do estudo original são constantes do código, e os limites históricos são calculados por `scripts/historical_bound.py` a partir das previsões arquivadas e guardados em `data/historical_bound.json`; numa cópia limpa todos são carregados dos resultados congelados | Que isto seja recomendação de investimento, ou que os custos aqui (lineares, 10 a 25 bps) sejam os de qualquer mercado real |
 
@@ -271,7 +271,7 @@ leitor, e horas de processador (ver [`part2/README.md`](part2/README.md)).
 
 ## Integridade
 
-Um hash de cadeia SHA-256 sela todo arquivo distribuído, exceto o artigo, as gravações do terminal, caches os arquivos de preço de terceiros não distribuídos e os dois arquivos que registram o próprio selo (`EXCLUDED_FILES` em `make_provenance.py`), e nenhum link simbólico é seguido (`part2/repo` aponta de volta para a raiz do pacote). O hash
+Um hash de cadeia SHA-256 sela todo arquivo distribuído, exceto o artigo, as gravações do terminal, caches, os arquivos de preço de terceiros não distribuídos e os dois arquivos que registram o próprio selo (`EXCLUDED_FILES` em `make_provenance.py`), e nenhum link simbólico é seguido (`part2/repo` aponta de volta para a raiz do pacote). O hash
 de cadeia desta versão está em [`output/hash-chain.md`](output/hash-chain.md).
 
 ```bash

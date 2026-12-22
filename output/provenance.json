@@ -1,6 +1,6 @@
 {
- "chain_hash": "6f89c60cad8d23662eafeabfadf748e21c7cdbe9756c9f31961281f4acf8c34e",
- "n_files": 218,
+ "chain_hash": "254e3125b63437090dc43bd62eb00b1fd9e66fda9d337705423728c1fa5d31a2",
+ "n_files": 220,
  "files": [
   {
    "file": ".bestpractices.json",
@@ -108,27 +108,27 @@
   },
   {
    "file": "README.es.md",
-   "sha256": "846d272db0763fecae0f597e315f64639236d8192d815747cf2687b1dd4a5d6c"
+   "sha256": "88c5a1e55cc3d9c54e4840b3661db8912f35f153a5d6c63aa3c75a3ea50fc628"
   },
   {
    "file": "README.he.md",
-   "sha256": "555034342c1a90916eae6661564a62786cfb99215afca83aae4590768900682f"
+   "sha256": "ae9da69930608a03981d619fda98b6c8d4d0614df7348134c4df6d9848e39652"
   },
   {
    "file": "README.it.md",
-   "sha256": "3727b46dba91e518029a825584e8dd9a4984106478e83f5b2856eb649c3e50ad"
+   "sha256": "19acd15381f6e1088a8002833061aa9177c26fc5d5116c397210bffa9ede0613"
   },
   {
    "file": "README.md",
-   "sha256": "fb52bc4f96e8306c3e8be66856622521838311f14795c4d9496305c515dee134"
+   "sha256": "0254162884f4bf3f65718db5998f7ec029891dd0d314edfc41a117ea844ae399"
   },
   {
    "file": "README.pt-BR.md",
-   "sha256": "5024610f4c98f091d359edbda17b3b47104c1d9ce239bbb1f864c0f40b0a0be4"
+   "sha256": "675318f7a02cc5cc208ffdc04dd028a2e0e7574f978e53b2779f928b05f3f724"
   },
   {
    "file": "REPRODUCIBILITY.md",
-   "sha256": "2b811f4a3c3d9bbbbde2ebfb136a848c5a3c1b218df640b7cab9c43c0e0dd6d6"
+   "sha256": "6668ac7274630e3797f15d76335b24a9962e2dd8078205d840104ae8600140c7"
   },
   {
    "file": "REUSE.toml",
@@ -372,7 +372,7 @@
   },
   {
    "file": "manifest/SHA256SUMS.txt",
-   "sha256": "e9a39fcb7e84a6026a3b7f2e9cc24139c80292e8490db7ef636b933b84a285d9"
+   "sha256": "7da1ad0f342b8a91bdbc1b78fc441029d5f7ce9bcf8d1f66f5e95f560d0bfe83"
   },
   {
    "file": "manifest/SOURCE-2025.sha256",
@@ -440,7 +440,7 @@
   },
   {
    "file": "part2/README.md",
-   "sha256": "24560423ef127db4cb6b3876ca26fe28be616a8f321d7eef76dcf62fb65729fd"
+   "sha256": "30f81494a3b89eab686e5133af98b3609350e7c7b1aaded6c0326286ea050327"
   },
   {
    "file": "part2/dados-parte-ii/MANIFESTO.sha256",
@@ -565,6 +565,10 @@
   {
    "file": "part2/parte-ii/rodar.py",
    "sha256": "929bcb458c82a32291dc2e62011830ed90050d3bc49a068f2972481a157ed145"
+  },
+  {
+   "file": "part2/parte-ii/saida/execucao.jsonl.gz",
+   "sha256": "db70abe82feb08dfa341554dfbb04f0e492b8e0b4ea9dd5bca344c2728310102"
   },
   {
    "file": "part2/parte-ii/saida/logs/conferencia-independente.txt",
@@ -841,6 +845,10 @@
   {
    "file": "tests/test_part2.py",
    "sha256": "f1d9876dde1a76e6ed6f3e0d167cb4214303848f2766991eeecf48a8fa839fa7"
+  },
+  {
+   "file": "tests/test_part2_execution_log.py",
+   "sha256": "17fa88af6c47bac856253ccaa3758dd946b1a2613aca7b369613956dc777d345"
   },
   {
    "file": "tests/test_part2_networks_trained.py",

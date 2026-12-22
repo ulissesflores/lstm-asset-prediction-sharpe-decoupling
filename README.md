@@ -70,7 +70,7 @@ which check them against the frozen artifacts; `verify_paper_numbers.py --paper`
    predictable than a blue-chip stock", and the exact price MAPEs of that historical ordering cannot be recovered without its prediction vectors, which are not available; under the documented same-test-days and same-scaler-minimum assumption, the archived normalized MAPEs imply that Bitcoin also had the lower price MAPE. The paper presents this as one instance of a principle already formalized in the forecast-evaluation
    literature, not as a new principle; the contribution is confirmatory and a self-audit.
 4. **A second test under rules fixed before running (Part II).** A protocol that states what would confirm and what
-   would refute each claim was hashed and externally timestamped (the author's record, not distributed, places the start of the execution after the stamp), and then run on 56
+   would refute each claim was hashed and externally timestamped (the execution log, `part2/parte-ii/saida/execucao.jsonl.gz`, records the start of the execution after the stamp by its own clock; the log declares those times itself and does not prove on its own that the execution came after the stamp), and then run on 56
    series. Its frozen record (protocol with its dated amendments, code, hash chain, result tables) is in
    [`part2/`](part2/README.md).
 
@@ -248,7 +248,7 @@ changes none of the 392 decisions of the uncorrected test.
 | In this re-execution the cross-asset ordering reverses with the unit of the metric | That the same holds for other assets, other periods or a walk-forward protocol: this is two assets, one fixed 70/30 split and one single-layer LSTM |
 | Directional accuracy is indistinguishable from chance and below the "always up" rule; the executed strategy's Sharpe ratio is indistinguishable from zero | That the Sharpe ratios are corrected for multiple testing: they are not; four of the six daily-Sharpe intervals exclude zero on the positive side (long-cash and buy-and-hold, both assets), which supports no claim of skill: the paired difference against buy-and-hold contains zero in both assets |
 | In Part II, on 56 series and under criteria written before running, the level LSTM does not beat the random walk in any series, and the factor by which the normalized unit multiplies the percentage error can be computed from prices alone | That the level LSTM is the best this architecture can do: it runs with the original hyperparameters, untuned; what is stated is the historical performance of these forecasts in these periods |
-| The protocol of Part II was frozen by hash and anchored by an external timestamp; the author's record (not distributed) places the launch of the execution after it | That Part II is a pre-registration in a public registry: it is a protocol dated by hash, written after the author had seen the prices and, on the author's record, before any forecast. The timestamps show that the protocol existed by the anchor block; they do not date the launch of the execution or rule out earlier forecasts, and the order of the later links (code, forecasts, results) rests on the author's record |
+| The protocol of Part II was frozen by hash and anchored by an external timestamp; the execution log (`part2/parte-ii/saida/execucao.jsonl.gz`) records the launch of the execution after it, by its own clock | That Part II is a pre-registration in a public registry: it is a protocol dated by hash, written after the author had seen the prices and, on the author's record, before any forecast. The timestamps show that the protocol existed by the anchor block; they do not date the launch of the execution or rule out earlier forecasts, and the order of the later links (code, forecasts, results) rests on the author's record |
 | C1, C2 and P6 are checks and a measurement, not predictions | That the series were chosen blind: the admission rule (minimum length, window size, thresholds) was fixed after seeing the unit factor computed from prices alone |
 | Every number quoted on this page is carried by the frozen artifacts; with the private data and predictions, `scripts/derive_results.py` re-derives the Part I results; `part2/parte-ii/numeros_texto.py` rewrites the Part II numbers from the distributed result tables; the original study's figures are constants of the code, and the historical bounds are computed by `scripts/historical_bound.py` from the archived predictions and stored in `data/historical_bound.json`; in a clean copy all of them are carried from the frozen results | That this is a trading recommendation, or that costs here (linear, 10 to 25 bps) are those of any real venue |
 
@@ -273,7 +273,7 @@ of processor time (see [`part2/README.md`](part2/README.md)).
 
 ## Integrity
 
-A SHA-256 chain hash seals every distributed file except the paper, the demonstration recordings, caches
+A SHA-256 chain hash seals every distributed file except the paper, the demonstration recordings, caches,
 the provider price files that are not distributed and the two files that record the seal itself (`EXCLUDED_FILES` in `make_provenance.py`), and no symbolic link is followed (`part2/repo` points back to the package root). The chain hash of
 this version is in [`output/hash-chain.md`](output/hash-chain.md).
 

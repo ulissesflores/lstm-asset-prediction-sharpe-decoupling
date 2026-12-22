@@ -63,7 +63,7 @@ provenance verified: <chain hash> (<n> files)
 numbers the paper prints (307 rows; `verify_paper_numbers.py --paper` checks that each is printed in the paper), and every multi-digit number
 the README quotes in its five languages, except the declared constants and the textual categories the extraction skips (as a set, not row by row), to the frozen files. The tests that need the price files
 or the prediction vectors (none distributed) are skipped, each with the name of the missing file,
-when they are absent. In a clean copy 27 of 700 tests are skipped in the pinned environment of `requirements.lock` (673 pass, two of them only with TensorFlow installed); each skip names the missing file (the
+when they are absent. In a clean copy 27 of 702 tests are skipped in the pinned environment of `requirements.lock` (675 pass, two of them only with TensorFlow installed); each skip names the missing file (the
 price files or the predictions archives), and together they cover the recomputation of the BTC and MSFT blocks,
 the protocol checks on the BTC data (split, scaler, windowing, no leakage) and the price-scale figures.
 `python -m pytest -q -rs` lists them; the count changes whenever tests are added. With the files, it also checks the protocol (split, scaler fitted on the training
@@ -98,7 +98,7 @@ The frozen environment is in `requirements.lock`; its header says how it was rec
 ## Part II: a frozen record
 
 Part II ran once, under a protocol that was hashed and externally timestamped; by the author's
-record (not distributed) the execution started after the stamp. `part2/` holds the files of that experiment byte for byte (which is why their names are
+log of the execution (`part2/parte-ii/saida/execucao.jsonl.gz`; its times are declared by the log itself) the execution started after the stamp. `part2/` holds the files of that experiment byte for byte (which is why their names are
 in Portuguese and nothing there is translated or reformatted): the protocol and its five dated
 amendments, the code, the hash chain with its OpenTimestamps receipts, and the result tables. The
 price files and the per-day forecast files are not distributed; their hashes are in the chain.
@@ -260,8 +260,8 @@ tables. None of them changes a published number or a verdict.
   `T-B-metricas.csv`, for both networks and all 56 series, `falhas_dias` and `falhas_dobras` are 0, `identico_rw` is
   False and the five seeds have a non-zero spread; a network that had fallen back to the random-walk forecast would be
   identical to it and would have no spread. `tests/test_part2_networks_trained.py` locks this. (2) The execution log
-  (`saida/execucao.jsonl`, not distributed; its SHA-256 `5399f84f…` is in line 7 of `CADEIA-2-previsoes.sha256` and
-  matches the file the maintainer holds) records, for each session of the run, the aggregate CPU time and the number of folds newly completed in it (from 1.7 to 16.6 seconds of CPU per completed fold, on aggregate; it does not time individual folds). The check that is distributed is
+  (distributed compressed as `saida/execucao.jsonl.gz`; the SHA-256 of the uncompressed file, `5399f84f…`, is in line 7 of `CADEIA-2-previsoes.sha256` and
+  `tests/test_part2_execution_log.py` checks it) records, for each session of the run, the aggregate CPU time and the number of folds newly completed in it (from 1.7 to 16.6 seconds of CPU per completed fold, on aggregate; it does not time individual folds). `tests/test_part2_execution_log.py` also recounts the folds from the log. The summary of the check is
   `part2/parte-ii/CADEIA-2-conferencia.txt`: for each network (280 units: 56 series, 5 seeds) it lists
   64,010 folds in all and zero failed folds, zero failed days and zero series with a failure.
   The older test `part2/parte-ii/testes/test_b_sem_futuro.py` does not show this: it discards the failure flags of

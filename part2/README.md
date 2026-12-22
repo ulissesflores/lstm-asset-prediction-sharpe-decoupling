@@ -2,12 +2,12 @@
 
 Part II extends the two-asset case of Part I to 56 exchange-rate and crypto-asset series, with a rolling
 window and eight forecasters, under a protocol that was written, reviewed, hashed and externally timestamped
-(the author's record, not distributed, places the execution after the stamp). This folder is the frozen record of that experiment.
+(the execution log, `saida/execucao.jsonl.gz`, records the execution after the stamp by its own clock; it declares those times itself and does not prove on its own that the execution came after the stamp). This folder is the frozen record of that experiment.
 
 The folder mirrors the layout in which the experiment ran, and its files are byte-for-byte the ones that were
 hashed. That is why file and folder names here are in Portuguese and why nothing in this folder is translated
 or reformatted: a dated protocol, frozen outputs and hash chains keep their original bytes. The link `repo`
-points to the package root, so that the relative paths written in the chain files resolve in place, except those that name files that are not distributed (the forecast files and `saida/execucao.jsonl`).
+points to the package root, so that the relative paths written in the chain files resolve in place, except those that name files that are not distributed (the forecast files); the execution log is distributed as `saida/execucao.jsonl.gz` and `gunzip -k` restores the path that the chain names.
 
 ## What is here
 
@@ -27,10 +27,10 @@ points to the package root, so that the relative paths written in the chain file
   crypto-asset set is the Kaggle set of Part I). `dados-parte-ii/MANIFESTO.sha256` gives the expected hashes.
 - **Per-day forecast files** (1,120 files). They hold or allow reconstructing the observed price. Their hashes
   are in `parte-ii/CADEIA-2-previsoes.sha256`.
-- **The execution log** (`saida/execucao.jsonl`, its hash is in line 7 of `parte-ii/CADEIA-2-previsoes.sha256`).
+- **The execution log** (distributed as `saida/execucao.jsonl.gz`, gzip with a zero modification time, 1,629,535 bytes, SHA-256 `db70abe82feb08dfa341554dfbb04f0e492b8e0b4ea9dd5bca344c2728310102`; the SHA-256 of the uncompressed file, `5399f84fecba029fdb24b0331751d66493f92749d45531d891829839ed19d984`, is in line 7 of `parte-ii/CADEIA-2-previsoes.sha256`).
   It holds no price: each line has a time, a process number, a series, a forecaster and counts; the line that closes a series also has
-  the number of folds, of failed folds and of failed days, the CPU time and the hash of the forecast file. It is not distributed; it is the
-  author's record of the order of the later links (see `REPRODUCIBILITY.md`, what each Part II receipt stamps).
+  the number of folds, of failed folds and of failed days, the CPU time and the hash of the forecast file. It is the record of the run
+  and of the order of the later links, with times that the log declares itself: it does not prove on its own that the execution came after the stamp (see `REPRODUCIBILITY.md`, what each Part II receipt stamps).
 - **`saida/logs/avaliar.log`**, listed in `CADEIA-3-resultados.sha256`: five lines, one of them a path of the
   author's machine.
 - The independent review of the protocol, listed by hash in `protocolo-parte-ii/CONGELAMENTO.sha256`; the protocol text names it and the version that preceded it (two files that are not distributed).
