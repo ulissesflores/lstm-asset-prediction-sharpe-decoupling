@@ -431,11 +431,11 @@ README_NUMBERS = [
     ("34.6", "MSFT['mase']['mase']", 1, 1),
     ("8.45", "MSFT['mase']['mase_oos_naive']", 1, 2),
     (
-        "2.16",
+        "2.155",
         "min(d[k]['dm_stat'] for d in (dmB, dmM) "
         "for k in ('squared_hac12', 'squared_hac20', 'ape_hac12', 'ape_hac20'))",
         1,
-        2,
+        3,
     ),
     ("10.59", "BTC['replicated_normalized_scale']['mape_pct']", 1, 2),
     ("10.49", "BTC['price_scale']['mape_pct']", 1, 2),

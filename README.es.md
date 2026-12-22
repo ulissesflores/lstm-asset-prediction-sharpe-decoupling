@@ -67,9 +67,10 @@ artículo.
    precio, la referencia del paseo aleatorio con MASE, la prueba de Diebold-Mariano con varianza robusta a la
    autocorrelación, la prueba direccional de Pesaran-Timmermann, costos de transacción, intervalos de Sharpe por block
    bootstrap y un estudio de estabilidad con 20 semillas.
-3. **Una anatomía medida de la distancia entre precisión y retorno.** En este caso, la unidad del MAPE por sí sola
-   produjo el orden entre los dos activos que el estudio original leyó como "criptoactivo más predecible que una acción
-   blue-chip". El artículo lo presenta como una instancia de un principio ya formalizado en la literatura de evaluación de
+3. **Una anatomía medida de la distancia entre precisión y retorno.** En esta reejecución, la unidad del MAPE por sí sola
+   invierte el orden entre los dos activos; el estudio original leyó su orden normalizado como "criptoactivo más
+   predecible que una acción blue-chip", y si la unidad también explica ese orden histórico no se decide sin sus
+   vectores de predicción, que no están disponibles. El artículo lo presenta como una instancia de un principio ya formalizado en la literatura de evaluación de
    pronósticos, no como un principio nuevo; la contribución es confirmatoria y una autoauditoría.
 4. **Una segunda prueba bajo reglas fijadas antes de ejecutar (Parte II).** Un protocolo que dice qué confirmaría y
    qué refutaría cada afirmación recibió hash y sello externo de fecha antes de que existiera pronóstico alguno, y
@@ -134,7 +135,7 @@ paseo aleatorio.
 | MASE, canónico / naive fuera de muestra | 36.6 / 5.43 | 1 (referencia) | 34.6 / 8.45 | 1 (referencia) |
 
 La prueba de Diebold-Mariano con varianza de Newey-West (12 y 20 rezagos) rechaza la igualdad de precisión a favor del
-paseo aleatorio en toda combinación de pérdida (cuadrática o porcentual) y activo: z de 2.16 o más, p inferior a 0.05.
+paseo aleatorio en toda combinación de pérdida (cuadrática o porcentual) y activo: z de al menos 2.155, p inferior a 0.05.
 
 **La unidad de la métrica.** MAPE (%) de las mismas predicciones en dos unidades.
 
@@ -246,7 +247,7 @@ La corrección de Harvey no cambia ninguna de las 392 decisiones de la prueba si
 | Afirmado | No afirmado |
 |---|---|
 | En este caso las cifras de precisión originales provenían de una unidad normalizada, y en unidades de precio la LSTM es peor que el paseo aleatorio en todo activo y pérdida probados | Que el aprendizaje profundo no pueda aportar valor en finanzas: la literatura lo encuentra en cortes transversales de muchos activos y en datos del libro de órdenes, que este estudio no toca |
-| En este caso el orden entre activos provino de la unidad de la métrica | Que lo mismo valga para otros activos, otros periodos o un protocolo walk-forward: son dos activos, una partición fija 70/30 y una LSTM de una capa |
+| En esta reejecución el orden entre activos se invierte con la unidad de la métrica | Que lo mismo valga para otros activos, otros periodos o un protocolo walk-forward: son dos activos, una partición fija 70/30 y una LSTM de una capa |
 | La precisión direccional es indistinguible del azar y queda por debajo de la regla "siempre al alza"; el Sharpe de la estrategia ejecutada es indistinguible de cero | Que las razones de Sharpe estén corregidas por pruebas múltiples: no lo están, lo que solo importa para una afirmación positiva, y toda afirmación de estrategia aquí es nula o negativa |
 | En la Parte II, en 56 series y bajo criterios escritos antes de ejecutar, la LSTM de nivel no le gana al paseo aleatorio en ninguna serie, y el factor por el que la unidad normalizada multiplica el error porcentual puede calcularse solo con precios | Que la LSTM de nivel sea lo mejor que esta arquitectura puede dar: se ejecuta con los hiperparámetros originales, sin ajuste; lo que se afirma es el desempeño histórico de estos pronósticos en estos períodos |
 | El protocolo de la Parte II se congeló por hash y se ancló con un sello externo de fecha antes de lanzar la ejecución | Que la Parte II sea un prerregistro en un registro público: es un protocolo fechado por hash, escrito después de que el autor viera los precios y antes de cualquier pronóstico. Los sellos prueban solo que el protocolo congelado precede al primer pronóstico; el orden de los eslabones siguientes (código, pronósticos, resultados) descansa en el registro del autor |

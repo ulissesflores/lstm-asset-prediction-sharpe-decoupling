@@ -66,8 +66,10 @@ números impressos no artigo contra os artefatos congelados. As figuras têm ró
    referência do passeio aleatório com MASE, o teste de Diebold-Mariano com variância robusta a autocorrelação, o teste
    direcional de Pesaran-Timmermann, custos de transação, intervalos de Sharpe por block bootstrap e um estudo de
    estabilidade com 20 sementes.
-3. **Uma anatomia medida da distância entre acurácia e retorno.** Neste caso, a unidade do MAPE sozinha produziu o
-   ordenamento entre os dois ativos que o estudo original leu como "criptoativo mais previsível que uma ação blue-chip".
+3. **Uma anatomia medida da distância entre acurácia e retorno.** Nesta reexecução, a unidade do MAPE sozinha inverte
+   o ordenamento entre os dois ativos; o estudo original leu o ordenamento normalizado como "criptoativo mais previsível
+   que uma ação blue-chip", e se a unidade também explica esse ordenamento histórico não se decide sem os vetores de
+   previsão dele, que não estão disponíveis.
    O artigo apresenta isso como uma instância de um princípio já formalizado na literatura de avaliação de previsões, não
    como um princípio novo; a contribuição é confirmatória e uma autoauditoria.
 4. **Um segundo teste sob regras fixadas antes de rodar (Parte II).** Um protocolo que diz o que confirmaria e o que
@@ -132,7 +134,7 @@ aleatório.
 | MASE, canônico / naive fora da amostra | 36.6 / 5.43 | 1 (referência) | 34.6 / 8.45 | 1 (referência) |
 
 O teste de Diebold-Mariano com variância de Newey-West (12 e 20 defasagens) rejeita a igualdade de acurácia em favor do
-passeio aleatório em todas as combinações de perda (quadrática ou percentual) e ativo: z de 2.16 ou mais, p abaixo de 0.05.
+passeio aleatório em todas as combinações de perda (quadrática ou percentual) e ativo: z de pelo menos 2.155, p abaixo de 0.05.
 
 **A unidade da métrica.** MAPE (%) das mesmas previsões em duas unidades.
 
@@ -240,7 +242,7 @@ nenhuma das 392 decisões do teste sem correção.
 | Afirmado | Não afirmado |
 |---|---|
 | Neste caso os números de acurácia originais vieram de uma unidade normalizada, e em unidades de preço a LSTM é pior que o passeio aleatório em todo ativo e perda testados | Que o aprendizado profundo não possa agregar valor em finanças: a literatura o encontra em cortes transversais de muitos ativos e em dados de livro de ordens, que este estudo não toca |
-| Neste caso o ordenamento entre ativos veio da unidade da métrica | Que o mesmo valha para outros ativos, outros períodos ou um protocolo walk-forward: são dois ativos, uma partição fixa 70/30 e uma LSTM de camada única |
+| Nesta reexecução o ordenamento entre ativos se inverte com a unidade da métrica | Que o mesmo valha para outros ativos, outros períodos ou um protocolo walk-forward: são dois ativos, uma partição fixa 70/30 e uma LSTM de camada única |
 | A acurácia direcional é indistinguível do acaso e fica abaixo da regra "sempre alta"; o Sharpe da estratégia executada é indistinguível de zero | Que os índices de Sharpe sejam corrigidos por múltiplos testes: não são, o que só importa para uma afirmação positiva, e toda afirmação de estratégia aqui é nula ou negativa |
 | Na Parte II, em 56 séries e sob critérios escritos antes de rodar, a LSTM de nível não ganha do passeio aleatório em nenhuma série, e o fator pelo qual a unidade normalizada multiplica o erro percentual pode ser calculado só com preços | Que a LSTM de nível seja o melhor que essa arquitetura consegue: ela roda com os hiperparâmetros originais, sem ajuste; o que se afirma é o desempenho histórico destas previsões nestes períodos |
 | O protocolo da Parte II foi congelado por hash e ancorado por carimbo externo de data antes de a execução ser lançada | Que a Parte II seja um pré-registro em registro público: é um protocolo datado por hash, escrito depois de o autor ver os preços e antes de qualquer previsão. Os carimbos provam só que o protocolo congelado precede a primeira previsão; a ordem dos elos seguintes (código, previsões, resultados) vem do registro do autor |

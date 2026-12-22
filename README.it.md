@@ -67,9 +67,10 @@ nell'articolo.
    prezzo, il riferimento della passeggiata casuale con MASE, il test di Diebold-Mariano con varianza robusta
    all'autocorrelazione, il test direzionale di Pesaran-Timmermann, costi di transazione, intervalli di Sharpe con block
    bootstrap e uno studio di stabilità con 20 semi.
-3. **Un'anatomia misurata della distanza tra accuratezza e rendimento.** In questo caso, l'unità del MAPE da sola ha
-   prodotto l'ordinamento tra i due asset che lo studio originale aveva letto come "criptovaluta più prevedibile di
-   un'azione blue-chip". L'articolo lo presenta come un'istanza di un principio già formalizzato nella letteratura sulla
+3. **Un'anatomia misurata della distanza tra accuratezza e rendimento.** In questa riesecuzione, l'unità del MAPE da sola
+   inverte l'ordinamento tra i due asset; lo studio originale aveva letto il suo ordinamento normalizzato come
+   "criptovaluta più prevedibile di un'azione blue-chip", e se l'unità spieghi anche quell'ordinamento storico non si
+   decide senza i suoi vettori di previsione, che non sono disponibili. L'articolo lo presenta come un'istanza di un principio già formalizzato nella letteratura sulla
    valutazione delle previsioni, non come un principio nuovo; il contributo è confermativo e un'autoverifica.
 4. **Un secondo test sotto regole fissate prima di eseguire (Parte II).** Un protocollo che dice che cosa
    confermerebbe e che cosa confuterebbe ciascuna affermazione ha ricevuto hash e marca temporale esterna prima che
@@ -133,7 +134,7 @@ contro la passeggiata casuale.
 | MASE, canonico / naive fuori campione | 36.6 / 5.43 | 1 (riferimento) | 34.6 / 8.45 | 1 (riferimento) |
 
 Il test di Diebold-Mariano con varianza di Newey-West (12 e 20 ritardi) rifiuta l'uguale accuratezza a favore della
-passeggiata casuale in ogni combinazione di perdita (quadratica o percentuale) e asset: z di 2.16 o più, p inferiore a
+passeggiata casuale in ogni combinazione di perdita (quadratica o percentuale) e asset: z di almeno 2.155, p inferiore a
 0.05.
 
 **L'unità della metrica.** MAPE (%) delle stesse previsioni in due unità.

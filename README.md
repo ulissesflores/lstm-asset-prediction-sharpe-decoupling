@@ -66,9 +66,10 @@ which also checks the numbers printed in the paper against the frozen artifacts.
    random-walk baseline with MASE, the Diebold-Mariano test with autocorrelation-robust variance, the
    Pesaran-Timmermann directional test, transaction costs, block-bootstrap Sharpe intervals and a 20-seed stability
    study.
-3. **A measured anatomy of the gap between accuracy and return.** In this case the unit of the MAPE alone produced the
-   ordering between the two assets that the original study read as "cryptocurrency more predictable than a blue-chip
-   stock". The paper presents this as one instance of a principle already formalized in the forecast-evaluation
+3. **A measured anatomy of the gap between accuracy and return.** In this re-execution the unit of the MAPE alone reverses
+   the ordering between the two assets; the original study read its normalized ordering as "cryptocurrency more
+   predictable than a blue-chip stock", and whether the unit also explains that historical ordering cannot be settled
+   without its prediction vectors, which are not available. The paper presents this as one instance of a principle already formalized in the forecast-evaluation
    literature, not as a new principle; the contribution is confirmatory and a self-audit.
 4. **A second test under rules fixed before running (Part II).** A protocol that states what would confirm and what
    would refute each claim was hashed and externally timestamped before any forecast existed, and then run on 56
@@ -131,7 +132,7 @@ All values are from the frozen run (seed 42) unless stated; test period, price u
 | MASE, canonical / out-of-sample naive | 36.6 / 5.43 | 1 (reference) | 34.6 / 8.45 | 1 (reference) |
 
 The Diebold-Mariano test with Newey-West variance (12 and 20 lags) rejects equal accuracy in favour of the random walk
-in every combination of loss (squared or percentage) and asset: z of 2.16 or more, p below 0.05.
+in every combination of loss (squared or percentage) and asset: z of at least 2.155, p below 0.05.
 
 **The unit of the metric.** MAPE (%) of the same predictions in two units.
 
@@ -241,7 +242,7 @@ changes none of the 392 decisions of the uncorrected test.
 | Claimed | Not claimed |
 |---|---|
 | In this case the original accuracy figures came from a normalized unit, and in price units the LSTM is worse than the random walk in every asset and loss tested | That deep learning cannot add value in finance: the literature finds it in cross-sections of many assets and in order-book data, which this study does not touch |
-| In this case the cross-asset ordering came from the unit of the metric | That the same holds for other assets, other periods or a walk-forward protocol: this is two assets, one fixed 70/30 split and one single-layer LSTM |
+| In this re-execution the cross-asset ordering reverses with the unit of the metric | That the same holds for other assets, other periods or a walk-forward protocol: this is two assets, one fixed 70/30 split and one single-layer LSTM |
 | Directional accuracy is indistinguishable from chance and below the "always up" rule; the executed strategy's Sharpe ratio is indistinguishable from zero | That the Sharpe ratios are corrected for multiple testing: they are not, which only matters for a positive claim, and every strategy claim here is null or negative |
 | In Part II, on 56 series and under criteria written before running, the level LSTM does not beat the random walk in any series, and the factor by which the normalized unit multiplies the percentage error can be computed from prices alone | That the level LSTM is the best this architecture can do: it runs with the original hyperparameters, untuned; what is stated is the historical performance of these forecasts in these periods |
 | The protocol of Part II was frozen by hash and anchored by an external timestamp before the execution was launched | That Part II is a pre-registration in a public registry: it is a protocol dated by hash, written after the author had seen the prices and before any forecast. The timestamps prove only that the frozen protocol precedes the first forecast; the order of the later links (code, forecasts, results) rests on the author's record |
