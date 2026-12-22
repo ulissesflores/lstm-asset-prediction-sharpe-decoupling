@@ -52,7 +52,7 @@ tensorflow_io_gcs_filesystem==0.37.1
 termcolor==3.3.0
 threadpoolctl==3.6.0
 typing_extensions==4.16.0
-urllib3==2.7.0
+urllib3==2.8.0
 werkzeug==3.1.8
 wheel==0.47.0
 wrapt==2.2.2
