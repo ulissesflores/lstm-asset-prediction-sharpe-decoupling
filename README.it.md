@@ -92,7 +92,7 @@ nell'articolo.
 | Parte II: serie | 56 serie giornaliere: 10 tassi di cambio contro il real brasiliano (Banco Central do Brasil, PTAX), 37 contro l'euro (Banca centrale europea) e 9 criptoattività (l'insieme Kaggle della Parte I) |
 | Parte II: schema | finestra mobile: ogni fold si addestra sulle 500 osservazioni precedenti e prevede i 21 giorni successivi, con lo scalatore adattato solo sulla finestra di addestramento del fold; 12802 fold, 268143 giorni previsti |
 | Parte II: previsori | passeggiata casuale, deriva, ARIMA, livellamento esponenziale, Theta, NLinear, la LSTM della Parte I con gli iperparametri originali (LSTM di livello) e la stessa LSTM con obiettivo in rendimento logaritmico; le LSTM sono eseguite con cinque semi e si usa la mediana delle previsioni |
-| Parte II: test principale | per serie, differenza media di perdita rispetto alla passeggiata casuale divisa per il suo errore standard di lungo periodo (Newey-West), bilaterale al 5%, correzione di Holm sulle 56 serie; in finestra mobile è il test incondizionato di Giacomini e White (2006) |
+| Parte II: test principale | per serie, differenza media dell'errore assoluto scalato (l'errore assoluto sulla variazione assoluta giornaliera media nella finestra di addestramento del fold) rispetto alla passeggiata casuale divisa per il suo errore standard di lungo periodo (Newey-West), bilaterale al 5%, correzione di Holm sulle 56 serie; in finestra mobile è il test incondizionato di Giacomini e White (2006) |
 
 ## Avvio rapido
 
@@ -147,8 +147,10 @@ passeggiata casuale in ogni combinazione di perdita (quadratica o percentuale) e
 
 Nell'unità normalizzata BTC ha il MAPE più basso in 16 semi su 20 (test t appaiato, p = 0.007), l'ordinamento che lo
 studio originale aveva trovato controintuitivo. In unità di prezzo BTC è più basso in 9 semi su 20 (p = 0.26, nessuna differenza rilevabile in questo campione), quindi l'ordine
-si inverte in 7 di quei 16 semi, come al seme 42. Le previsioni dello studio originale non sono state conservate: se l'unità
-abbia prodotto il suo ordine non è verificabile.
+si inverte in 7 di quei 16 semi, come al seme 42. Le previsioni dello studio originale non sono state conservate, ma i suoi MAPE normalizzati archiviati limitano il suo MAPE
+in prezzo (analisi aggiuntiva, `scripts/historical_bound.py`): da 9.9% a 10.2% per BTC e da 12.0% a 14.4% per MSFT, se
+l'esecuzione originale ha usato gli stessi giorni di test e lo stesso minimo dello scaler. BTC resta sotto MSFT in prezzo,
+quindi l'unità non spiega l'ordine che lo studio originale ha letto.
 
 ![Figura 1: MAPE per seme di addestramento nelle due unità](output/figures/fig1_scale_artifact.png)
 
@@ -183,7 +185,7 @@ collassa di livello: sul massimo di BTC del 2021-04-13 (US$ 63503) il modello ha
 
 Il protocollo ha fissato sei affermazioni, e che cosa confermerebbe ciascuna, prima che esistesse qualsiasi previsione.
 C indica una verifica, che dipende poco o nulla dai modelli e si poteva già vedere dai prezzi; P indica una previsione,
-che dipende da un output di modello che nessuno aveva visto. Nel seguito, *w* è il fattore per cui l'unità normalizzata
+che dipende da un output di modello che nessuno aveva visto; P6 è l'eccezione, una misura con i soli prezzi già vista. Nel seguito, *w* è il fattore per cui l'unità normalizzata
 moltiplica l'errore percentuale di un giorno (il prezzo diviso per la sua distanza dal minimo della finestra di
 addestramento; dipende solo dai prezzi), ρ è il rapporto tra il MAPE normalizzato e il MAPE in prezzo di una serie,
 *S* = 1 - MAE del previsore / MAE della passeggiata casuale (zero o meno significa che il previsore non vince), e *B* è
@@ -191,7 +193,7 @@ la distorsione relativa media di livello.
 
 | Affermazione | Criterio di conferma | Risultato | Verdetto |
 |---|---|---|---|
-| C1. Il rapporto ρ della LSTM di livello segue la mediana di *w*, calcolata con i soli prezzi (53 serie a cambio libero) | correlazione di rango di almeno 0.90 | 0.97, intervallo al 95% [0.94, 0.97] | confermata |
+| C1. Il rapporto ρ della LSTM di livello segue la mediana di *w*, calcolata con i soli prezzi (53 serie dello strato «libero»: rapporto massimo/minimo di almeno 1.10, che include USDT/USD) | correlazione di rango di almeno 0.90 | 0.97, intervallo al 95% [0.94, 0.97] | confermata |
 | C2. La condizione di discordanza classifica tutte le coppie | tutte le coppie | 12320 su 12320 | confermata |
 | C3. All'interno di ciascuna classe, l'errore in prezzo della LSTM di livello segue quello della passeggiata casuale | correlazione di rango di almeno 0.80 nelle tre classi | 0.77, 0.99, 0.68 | non conclusiva |
 | P4. La LSTM di livello non batte la passeggiata casuale in nessuna serie | *S* pari a zero o inferiore in tutte le 56 | nessuna serie con *S* positivo | confermata |
@@ -208,9 +210,9 @@ registrata come emendamento.
 | Grandezza | Contro il real | Contro l'euro | Criptoattività |
 |---|---|---|---|
 | Serie | 10 | 37 | 9 |
-| Fattore *w*, mediana, finestra mobile | 5.91 | 12.89 | 1.49 |
-| Fattore *w*, mediana, taglio unico 70/30 | 1.34 | 3.88 | 1.01 |
-| Giorni indefiniti (%) | 4.08 | 4.04 | 2.07 |
+| Fattore *w*, mediana entro ogni serie, finestra mobile | 5.91 | 12.89 | 1.49 |
+| Fattore *w*, media entro ogni serie, taglio unico 70/30 | 1.34 | 3.88 | 1.01 |
+| Giorni esclusi dalla regola, valore normalizzato fino a 0.01 (%) | 4.08 | 4.04 | 2.07 |
 | Passeggiata casuale: MAPE in prezzo (%) | 0.70 | 0.39 | 3.83 |
 | Passeggiata casuale: MAPE normalizzato (%) | 8.03 | 8.05 | 6.88 |
 | Passeggiata casuale: rapporto ρ | 11.70 | 21.72 | 1.70 |
@@ -340,7 +342,7 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brasi
   author  = {Flores, Carlos Ulisses},
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
-  version = {0.1.0},
+  version = {1.0.0},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
 ```

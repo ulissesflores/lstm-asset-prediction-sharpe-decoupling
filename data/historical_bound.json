@@ -1,0 +1,27 @@
+{
+  "archived_normalized_mape_pct": {
+    "BTC": 10.25914901137312,
+    "MSFT": 16.251900921605056
+  },
+  "assets": {
+    "BTC": {
+      "n_days_above_training_maximum": 144,
+      "n_test_days": 551,
+      "price_mape_lower_pct": 9.89,
+      "price_mape_upper_pct": 10.23,
+      "train_minimum_price": 178.1,
+      "w_max": 1.0372,
+      "w_min": 1.0028
+    },
+    "MSFT": {
+      "n_days_above_training_maximum": 550,
+      "n_test_days": 551,
+      "price_mape_lower_pct": 11.98,
+      "price_mape_upper_pct": 14.45,
+      "train_minimum_price": 29.82,
+      "w_max": 1.3568,
+      "w_min": 1.1249
+    }
+  },
+  "method": "price-unit MAPE of the original study bounded by archived normalized MAPE divided by the extremes of w = y/(y-m) over the test days; valid only if the original run used the same test days and scaler minimum as the re-execution"
+}

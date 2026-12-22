@@ -259,6 +259,7 @@ def ns() -> dict:
         "pB": btc["persistence"],
         "pM": msft["persistence"],
         "pk": btc["peak_analysis"],
+        "HB": json.loads((ROOT / "data" / "historical_bound.json").read_text(encoding="utf-8")),
         **_part2_names(),
     }
 
@@ -409,6 +410,46 @@ def test_unit_factor_classifies_the_ordering_of_every_seed():
     assert round(16.251900921605056 / f_msft.mean(), 1) == 13.8
 
 
+def test_original_price_ordering_is_bounded_by_the_archived_normalized_mape():
+    """Additional analysis, Section 5.1: the archived normalized MAPE bounds the price MAPE.
+
+    The daily normalized error is the price error times ``w``; the mean of the normalized errors
+    is archived, so the price MAPE lies between archived/max(w) and archived/min(w). The bound
+    assumes the original run used the same test days and scaler minimum as the re-execution.
+    """
+    record = json.loads((ROOT / "data" / "historical_bound.json").read_text(encoding="utf-8"))
+    archived = record["archived_normalized_mape_pct"]
+    assert (round(archived["BTC"], 2), round(archived["MSFT"], 2)) == (10.26, 16.25)
+    bounds = {}
+    for asset in ("BTC", "MSFT"):
+        row = record["assets"][asset]
+        assert 1 < row["w_min"] < row["w_max"]
+        low, high = archived[asset] / row["w_max"], archived[asset] / row["w_min"]
+        assert (round(low, 2), round(high, 2)) == (
+            row["price_mape_lower_pct"],
+            row["price_mape_upper_pct"],
+        )
+        bounds[asset] = (low, high)
+    assert (bounds["BTC"][0] > 9.8) and (bounds["BTC"][1] < 10.3)
+    assert (bounds["MSFT"][0] > 11.9) and (bounds["MSFT"][1] < 14.5)
+    assert bounds["BTC"][1] < bounds["MSFT"][0]  # BTC stays below MSFT in price units
+    # Section 5.5: test days above the training maximum, where the scaled value exceeds 1
+    above = {a: record["assets"][a]["n_days_above_training_maximum"] for a in ("BTC", "MSFT")}
+    days = {a: record["assets"][a]["n_test_days"] for a in ("BTC", "MSFT")}
+    assert (above["BTC"], days["BTC"], above["MSFT"], days["MSFT"]) == (144, 551, 550, 551)
+
+
+def test_historical_bound_matches_the_frozen_predictions(preds):
+    """The recorded factor ranges are recomputed from the frozen archive when it is present."""
+    from conftest import need_msft
+    from historical_bound import factor_range
+
+    need_msft(preds)
+    record = json.loads((ROOT / "data" / "historical_bound.json").read_text(encoding="utf-8"))
+    for asset in ("BTC", "MSFT"):
+        assert factor_range(preds, asset) == record["assets"][asset]
+
+
 def test_naive_wins_in_every_seed(ns):
     """Price MAPE of every one of the 20 retrained models is above the random walk's; MASE > 1."""
     table = pd.read_csv(ROOT / "output" / "tables" / "multiseed_metrics.csv")
@@ -484,6 +525,10 @@ README_NUMBERS = [
     ("9", "o['price']['frac_seeds_btc_lower']", 20, 0),
     ("0.007", "o['norm']['ttest_pvalue']", 1, 3),
     ("0.26", "o['price']['ttest_pvalue']", 1, 2),
+    ("9.9", "HB['archived_normalized_mape_pct']['BTC'] / HB['assets']['BTC']['w_max']", 1, 1),
+    ("10.2", "HB['archived_normalized_mape_pct']['BTC'] / HB['assets']['BTC']['w_min']", 1, 1),
+    ("12.0", "HB['archived_normalized_mape_pct']['MSFT'] / HB['assets']['MSFT']['w_max']", 1, 1),
+    ("14.4", "HB['archived_normalized_mape_pct']['MSFT'] / HB['assets']['MSFT']['w_min']", 1, 1),
     ("49.5", "dsB['hit_rate']", 100, 1),
     ("47.3", "dsM['hit_rate']", 100, 1),
     ("53.1", "dsB['always_up_rate']", 100, 1),
@@ -633,6 +678,8 @@ README_NUMBERS = [
 # Tokens that are not results: protocol constants (asserted below), thresholds, version and
 # licence numbers, and the years and volumes of the anchor references.
 README_ALLOWED = {
+    "0.01",  # protocol threshold on the normalized value (the rule that excludes days)
+    "1.10",  # protocol threshold of the free stratum (maximum-to-minimum ratio)
     "95",
     "25",
     "0",

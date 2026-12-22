@@ -1,6 +1,6 @@
 {
- "chain_hash": "1dbe2ee8d66cee73a02b6ad6a611b2f3c7fc23ec181d1165b566a16a51e28616",
- "n_files": 193,
+ "chain_hash": "f7350d48a2f39122f473e8c610794a25d6e6b0d6de6111e1c5fd8ad1d09a8ffa",
+ "n_files": 195,
  "files": [
   {
    "file": ".gitattributes",
@@ -44,11 +44,11 @@
   },
   {
    "file": ".zenodo.json",
-   "sha256": "0cf49886430e210d7386c93024566d2def3eb3357db02f939b7141f2f3b42b76"
+   "sha256": "89cb211865cd4da609f4cba61788655f3d6d118276e264a3ec283a35f9d0316c"
   },
   {
    "file": "CITATION.cff",
-   "sha256": "9dbeaae21a991198ce324d6ba1da8036a42986dedb36174a2bfddcf72d6a399d"
+   "sha256": "fa97e1f7ae4f4edca948d7f449e1f9cfae46ddcb47a52aab4a94cd6031b19ef4"
   },
   {
    "file": "CONTRIBUTING.md",
@@ -76,27 +76,27 @@
   },
   {
    "file": "README.es.md",
-   "sha256": "32b76268ad906bfbe92fa245c05441ce9a09c5df867c201811b818827f976b43"
+   "sha256": "d8a3f2141f54ba4751e75b1dae97b175d4f26d47621b6e86b6587074c8e0b373"
   },
   {
    "file": "README.he.md",
-   "sha256": "8042b6fcc37f3d84a02080862783ad4e2edecdf4cba0e9a95f0201e564a0818c"
+   "sha256": "a5404d4954478bcbc05aa6611bdaf3bbbc978694259c012ec397f719e7e98068"
   },
   {
    "file": "README.it.md",
-   "sha256": "a517e12420f1e4185fadd8b11750577b32e1876b13910abaad6a7bf3665269cb"
+   "sha256": "0faf7a2055ee1276519dfa6804aa8c811c41a06d2dd9e3068506a1e713c5bf33"
   },
   {
    "file": "README.md",
-   "sha256": "df688aae767ce0f7e170260b1cb96c75ecad32a25f4d5c7a4c51d878367ba97b"
+   "sha256": "9e70ee82a8827de62e1ecfa96701be342cb35644dd10d10a3d8d156adb99958a"
   },
   {
    "file": "README.pt-BR.md",
-   "sha256": "3ae51b96ad37b1bdd4e2a8d776e857d18c3aa146cdb924ab501986626d63f00c"
+   "sha256": "9644412c894aa3f6b59404a46399011246119486afe4bab03558b9f49dbe5d1a"
   },
   {
    "file": "REPRODUCIBILITY.md",
-   "sha256": "9241d0a091e75b67854d403911c41c8f94e164ad3bf0067ba44d3645320a0a8d"
+   "sha256": "930ed8a0e2b60fe535e4e04d8d2df8889f8dad50b0043f4ef5e09912066ac281"
   },
   {
    "file": "REUSE.toml",
@@ -240,7 +240,7 @@
   },
   {
    "file": "codemeta.json",
-   "sha256": "46e191806b0f23d5315dd140ef2d9c2b6504a5ee25627041fd85c8a6df38563c"
+   "sha256": "bdf7a499a46957b4d6ab73aa5eef7ed2aea9a31983e50150b8613bf558126de9"
   },
   {
    "file": "colab/replication.ipynb",
@@ -253,6 +253,10 @@
   {
    "file": "data/README.md",
    "sha256": "eda193c1acfedd331d5c0da6cdc77916c55891b1951e55a3554cf22a25c27eec"
+  },
+  {
+   "file": "data/historical_bound.json",
+   "sha256": "8d8b90cd0ee8c2b5d82d16c696439fafc96880a56ad88d6441e7873198463532"
   },
   {
    "file": "docs/adr/0001-provider-price-data-is-not-redistributed.md",
@@ -292,7 +296,7 @@
   },
   {
    "file": "manifest/SHA256SUMS.txt",
-   "sha256": "cefcee804e997b3909af13ef576796aca5b3e5794e411ad56f0dd42e27c09876"
+   "sha256": "ce71046e5df63a4cbbeb830dfcf9469559af2251032bee65b29bb3de07197b78"
   },
   {
    "file": "manifest/SOURCE-2025.sha256",
@@ -703,6 +707,10 @@
    "sha256": "c1531e2a93122392681504e80c4f77bb5db94c2c54677b69d370206a031cc6d4"
   },
   {
+   "file": "scripts/historical_bound.py",
+   "sha256": "adbc126dbdf4c6e8bc17522c967aa7b8172b230d0252bd804293a1617b053096"
+  },
+  {
    "file": "scripts/make_figures.py",
    "sha256": "7786f6076d114e35d2e926a73395d3dda8519206a84f0d22a2c8bd1562c93704"
   },
@@ -736,11 +744,11 @@
   },
   {
    "file": "tests/test_paper_numbers.py",
-   "sha256": "e4863b6450fea159ba5b4d4755305ccf38d7269d26068e4e7fce4a837758f63f"
+   "sha256": "cd41cf7cbfe2a2fbd9b403f4b1a22ccd414b1dcc2189f11b548874ce5282e4a9"
   },
   {
    "file": "tests/test_paper_numbers_part2.py",
-   "sha256": "9889b92bfe5e1bf6e133abfe4a484e184924222addd430f3817dbf8a08d84f7a"
+   "sha256": "0b5c6d2cc5911702a613947af283101bc93340d1288d3de2460706758548cce9"
   },
   {
    "file": "tests/test_part2.py",

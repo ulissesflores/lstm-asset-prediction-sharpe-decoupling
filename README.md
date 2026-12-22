@@ -91,7 +91,7 @@ which also checks the numbers printed in the paper against the frozen artifacts.
 | Part II: series | 56 daily series: 10 exchange rates against the Brazilian real (Banco Central do Brasil, PTAX), 37 against the euro (European Central Bank) and 9 crypto-assets (the Kaggle set of Part I) |
 | Part II: scheme | rolling window: each fold trains on the previous 500 observations and forecasts the next 21 days, with the scaler fitted on the fold's training window only; 12802 folds, 268143 forecast days |
 | Part II: forecasters | random walk, drift, ARIMA, exponential smoothing, Theta, NLinear, the LSTM of Part I with its original hyperparameters (level LSTM) and the same LSTM with a log-return target; the LSTMs run with five seeds and the median forecast is used |
-| Part II: main test | per series, mean loss difference against the random walk over its long-run standard error (Newey-West), two-sided at 5%, Holm correction over the 56 series; in a rolling window this is the unconditional test of Giacomini and White (2006) |
+| Part II: main test | per series, mean difference of the scaled absolute error (the absolute error over the mean absolute daily change in the fold's training window) against the random walk over its long-run standard error (Newey-West), two-sided at 5%, Holm correction over the 56 series; in a rolling window this is the unconditional test of Giacomini and White (2006) |
 
 ## Quick start
 
@@ -144,8 +144,10 @@ in every combination of loss (squared or percentage) and asset: z of at least 2.
 
 In the normalized unit BTC has the lower MAPE in 16 of 20 seeds (paired t-test, p = 0.007), the ordering the original
 study found counter-intuitive. In price units BTC is lower in 9 of 20 seeds (p = 0.26, no detectable difference in this sample), so the ordering
-reverses in 7 of those 16 seeds, as at seed 42. The original study's predictions were not preserved: whether the unit
-produced its ordering cannot be tested.
+reverses in 7 of those 16 seeds, as at seed 42. The original study's predictions were not preserved, but its archived normalized MAPEs bound its price MAPE (additional
+analysis, `scripts/historical_bound.py`): 9.9% to 10.2% for BTC and 12.0% to 14.4% for MSFT, if the original run used the
+same test days and scaler minimum. BTC stays below MSFT in price, so the unit does not explain the ordering the original
+study read.
 
 ![Figure 1: MAPE per training seed in the two units](output/figures/fig1_scale_artifact.png)
 
@@ -180,14 +182,14 @@ BTC peak of 2021-04-13 (US$ 63503) the model predicted US$ 35814, an error of -4
 
 The protocol fixed six claims, and what would confirm each, before any forecast existed. C marks a check, which depends
 little or not at all on the models and could already be seen from prices; P marks a prediction, which depends on model
-output nobody had seen. In what follows *w* is the factor by which the normalized unit multiplies a day's percentage
+output nobody had seen; P6 is the exception, a measurement from prices alone that had already been seen. In what follows *w* is the factor by which the normalized unit multiplies a day's percentage
 error (the price divided by its distance to the minimum of the training window; it depends on prices only), ρ is the
 ratio between a series' normalized and price MAPE, *S* = 1 - MAE of the forecaster / MAE of the random walk (zero or
 less means the forecaster does not win), and *B* is the mean relative level bias.
 
 | Claim | Criterion to confirm | Result | Verdict |
 |---|---|---|---|
-| C1. The ratio ρ of the level LSTM follows the median of *w*, computed from prices alone (53 free-floating series) | rank correlation of at least 0.90 | 0.97, 95% interval [0.94, 0.97] | confirmed |
+| C1. The ratio ρ of the level LSTM follows the median of *w*, computed from prices alone (53 series of the "free" stratum: maximum-to-minimum ratio of at least 1.10, which includes USDT/USD) | rank correlation of at least 0.90 | 0.97, 95% interval [0.94, 0.97] | confirmed |
 | C2. The discordance condition classifies every pair | all pairs | 12320 of 12320 | confirmed |
 | C3. Within each class, the price error of the level LSTM follows that of the random walk | rank correlation of at least 0.80 in the three classes | 0.77, 0.99, 0.68 | inconclusive |
 | P4. The level LSTM beats the random walk in no series | *S* of zero or less in all 56 | no series with positive *S* | confirmed |
@@ -203,9 +205,9 @@ of Part I; both readings satisfy it and the difference is recorded as an amendme
 | Quantity | Against the real | Against the euro | Crypto-assets |
 |---|---|---|---|
 | Series | 10 | 37 | 9 |
-| Factor *w*, median, rolling window | 5.91 | 12.89 | 1.49 |
-| Factor *w*, median, single 70/30 split | 1.34 | 3.88 | 1.01 |
-| Undefined days (%) | 4.08 | 4.04 | 2.07 |
+| Factor *w*, median within each series, rolling window | 5.91 | 12.89 | 1.49 |
+| Factor *w*, mean within each series, single 70/30 split | 1.34 | 3.88 | 1.01 |
+| Days excluded by the rule, normalized value up to 0.01 (%) | 4.08 | 4.04 | 2.07 |
 | Random walk: MAPE in price (%) | 0.70 | 0.39 | 3.83 |
 | Random walk: normalized MAPE (%) | 8.03 | 8.05 | 6.88 |
 | Random walk: ratio ρ | 11.70 | 21.72 | 1.70 |
@@ -336,7 +338,7 @@ Carlos Ulisses Flores · Codex Hash Research Laboratory, Codex Hash Ltda., Brazi
   author  = {Flores, Carlos Ulisses},
   title   = {Accuracy without economic edge: anatomy of an LSTM price forecaster audited against the random walk},
   year    = {2026},
-  version = {0.1.0},
+  version = {1.0.0},
   url     = {https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoupling}
 }
 ```

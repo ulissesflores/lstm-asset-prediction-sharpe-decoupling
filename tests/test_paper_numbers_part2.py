@@ -93,16 +93,38 @@ PART1_NUMBERS = [
     ("seeds where BTC wins in both units 9", "9", "int(both.sum())"),
     ("seeds where BTC loses in both units 4", "4", "int(neither.sum())"),
     ("seeds where BTC is lower in the normalized unit 16", "16", "int(lower.sum())"),
+    ("bound on the original BTC price MAPE, lower 9,9%", "9,9%", "HBA['BTC'] / HB['BTC']['w_max']"),
     (
-        "archival BTC MAPE carried to price units 10,2%",
+        "bound on the original BTC price MAPE, upper 10,2%",
         "10,2%",
-        "BTC['archival_reference']['mape_norm_pct'] / fB.mean()",
+        "HBA['BTC'] / HB['BTC']['w_min']",
     ),
     (
-        "archival MSFT MAPE carried to price units 13,8%",
-        "13,8%",
-        "MSFT['archival_reference']['mape_norm_pct'] / fM.mean()",
+        "bound on the original MSFT price MAPE, lower 12,0%",
+        "12,0%",
+        "HBA['MSFT'] / HB['MSFT']['w_max']",
     ),
+    (
+        "bound on the original MSFT price MAPE, upper 14,4%",
+        "14,4%",
+        "HBA['MSFT'] / HB['MSFT']['w_min']",
+    ),
+    ("test-day factor range BTC, lowest 1,003", "1,003", "HB['BTC']['w_min']"),
+    ("test-day factor range BTC, highest 1,037", "1,037", "HB['BTC']['w_max']"),
+    ("test-day factor range MSFT, lowest 1,125", "1,125", "HB['MSFT']['w_min']"),
+    ("test-day factor range MSFT, highest 1,357", "1,357", "HB['MSFT']['w_max']"),
+    (
+        "test days above the training maximum, BTC 144",
+        "144",
+        "HB['BTC']['n_days_above_training_maximum']",
+    ),
+    (
+        "test days above the training maximum, MSFT 550",
+        "550",
+        "HB['MSFT']['n_days_above_training_maximum']",
+    ),
+    ("USDT/USD rho, ETS 23,6", "23,6", "USDT['ETS']"),
+    ("USDT/USD rho, NLinear 108,4", "108,4", "USDT['NL']"),
     ("naive wins in every seed, BTC 20", "20", "int((MMB.mape_price_pct > nbB_mape).sum())"),
     ("naive wins in every seed, MSFT 20", "20", "int((MMM.mape_price_pct > nbM_mape).sum())"),
     ("MAPE ratio model/naive, BTC, rounds to 3", "3", "nbB['model_price']['mape_pct'] / nbB_mape"),
@@ -576,6 +598,9 @@ def _part1_namespace() -> dict:
     f_msft = mmm["mape_norm_pct"] / mmm["mape_price_pct"]
     price_ratio = mmb["mape_price_pct"] / mmm["mape_price_pct"]
     lower = mmb["mape_norm_pct"] < mmm["mape_norm_pct"]
+    _hb = json.loads((ROOT / "data" / "historical_bound.json").read_text(encoding="utf-8"))
+    _tb = pd.read_csv(RES / "T-B-metricas.csv")
+    _usdt = _tb[_tb.serie == "USDT/USD"].set_index("previsor")["rho"].to_dict()
     return {
         "BTC": btc,
         "MSFT": msft,
@@ -599,6 +624,9 @@ def _part1_namespace() -> dict:
             encoding="utf-8"
         ),
         "NPZ": load_predictions(ROOT),
+        "HB": _hb["assets"],
+        "HBA": _hb["archived_normalized_mape_pct"],
+        "USDT": _usdt,
         "lag1": _lag1,
         "ROOT": ROOT,
         "pd": pd,

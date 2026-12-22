@@ -212,7 +212,12 @@ tables. None of them changes a published number or a verdict.
   study.
 - **Scope of the unit-of-measure finding.** The re-execution shows that the unit of the MAPE reverses
   the ordering between the two assets on seed 42 and on 7 of the 20 further seeds. The original
-  study's predictions are not preserved, so what the unit did to its ordering cannot be tested.
+  study's predictions are not preserved, so its price MAPE cannot be recomputed; it can be bounded.
+  `scripts/historical_bound.py` divides the archived normalized MAPE by the extremes of the daily
+  factor `w` over the test days (`data/historical_bound.json`): 9.9% to 10.2% for BTC and 12.0% to
+  14.4% for MSFT, so BTC stays below MSFT in price. The bound holds only if the original run used the
+  same test days and scaler minimum as the re-execution, which `data/README.md` documents and nothing
+  here can prove. It is an additional analysis; the original data, protocol and seal do not change.
 - **What each Part II receipt stamps.** An OpenTimestamps receipt proves that the stamped bytes existed
   by the anchor block; it does not date the launch of the execution or the absence of earlier
   forecasts, which rest on the author's execution record. `PROTOCOLO-PARTE-II.md.ots` stamps the text
