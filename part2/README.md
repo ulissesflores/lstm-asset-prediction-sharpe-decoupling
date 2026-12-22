@@ -2,12 +2,12 @@
 
 Part II extends the two-asset case of Part I to 56 exchange-rate and crypto-asset series, with a rolling
 window and eight forecasters, under a protocol that was written, reviewed, hashed and externally timestamped
-before any forecast existed. This folder is the frozen record of that experiment.
+(the author's record, not distributed, places the execution after the stamp). This folder is the frozen record of that experiment.
 
 The folder mirrors the layout in which the experiment ran, and its files are byte-for-byte the ones that were
 hashed. That is why file and folder names here are in Portuguese and why nothing in this folder is translated
 or reformatted: a dated protocol, frozen outputs and hash chains keep their original bytes. The link `repo`
-points to the package root, so that every relative path written in the chain files resolves in place.
+points to the package root, so that the relative paths written in the chain files resolve in place, except those that name files that are not distributed (the forecast files and `saida/execucao.jsonl`).
 
 ## What is here
 
@@ -18,15 +18,19 @@ points to the package root, so that every relative path written in the chain fil
 | `dados-parte-ii/` | Scripts that obtain the exchange-rate data and build the series list, the manifest of the raw files and the list of the 74 candidate series (unit factor computed from prices only) |
 | `parte-ii/*.py`, `parte-ii/testes/` | Execution code (`rodar.py`, `previsores.py`, `series.py`), evaluation code (`avaliar.py`), the checks written after the results (`conferencia_independente.py`, `p5_datas_parte_i.py`, `numeros_texto.py`) and the tests of the code |
 | `parte-ii/CADEIA-*.sha256`, `*.ots` | The hash chain: code -> forecasts -> results -> amendment 5 -> numbers quoted in the text, each link carrying the hash of the previous one, each with its timestamp receipt |
-| `parte-ii/saida/resultados/` | Result tables T-A to T-E, per series and per forecaster, and the secondary analyses. The CSV tables are the authoritative representation of the p-values: the JSON tables are written at default precision and round some very small values to 0.0 (for example CHF/BRL, level LSTM: 2.98711335e-14 in the CSV, 0.0 in the JSON) |
+| `parte-ii/saida/resultados/` | Result tables T-A to T-E, per series and per forecaster, and the secondary analyses. The CSV tables are the authoritative representation of the p-values: the JSON tables are written at default precision and round some very small values to 0.0 (for example CHF/BRL, log-return LSTM: 2.98711335e-14 in the CSV, 0.0 in the JSON) |
 | `parte-ii/saida/texto/numeros-parte-ii.json` | The aggregates the paper quotes, derived from the result tables and from the P5 log `saida/logs/p5-datas-parte-i.txt` |
 
 ## What is not here, and why
 
 - **Price files.** The three data sources are obtained by the reader (`dados-parte-ii/baixar_cambio.py`; the
   crypto-asset set is the Kaggle set of Part I). `dados-parte-ii/MANIFESTO.sha256` gives the expected hashes.
-- **Per-day forecast files** (1,120 files) and the execution log. They hold or allow reconstructing the
-  observed price. Their hashes are in `parte-ii/CADEIA-2-previsoes.sha256`.
+- **Per-day forecast files** (1,120 files). They hold or allow reconstructing the observed price. Their hashes
+  are in `parte-ii/CADEIA-2-previsoes.sha256`.
+- **The execution log** (`saida/execucao.jsonl`, its hash is in line 7 of `parte-ii/CADEIA-2-previsoes.sha256`).
+  It holds no price: each line has a time, a process number, a series, a forecaster and counts; the line that closes a series also has
+  the number of folds, of failed folds and of failed days, the CPU time and the hash of the forecast file. It is not distributed; it is the
+  author's record of the order of the later links (see `REPRODUCIBILITY.md`, what each Part II receipt stamps).
 - **`saida/logs/avaliar.log`**, listed in `CADEIA-3-resultados.sha256`: five lines, one of them a path of the
   author's machine.
 - The independent review of the protocol, listed by hash in `protocolo-parte-ii/CONGELAMENTO.sha256`; the protocol text names it and the version that preceded it (two files that are not distributed).
@@ -63,14 +67,18 @@ read the package root through the link `part2/repo`, which `cp -R` keeps; paths 
 
 1. `mkdir -p dados-parte-ii/bcb-ptax dados-parte-ii/bce dados-parte-ii/cripto-kaggle` (the download script does
    not create these folders).
-2. `python -I dados-parte-ii/baixar_cambio.py dados-parte-ii` (from `part2/`). It downloads only the ECB zip
-   (`eurofxref-hist.zip`); extract the file the series loader reads with
-   `unzip -p bce/eurofxref-hist.zip eurofxref-hist.csv > bce/eurofxref-hist.csv`.
-3. Place the Kaggle file (version 3) as `cripto-kaggle/cryptocurrencypricehistory-v3.zip`.
-4. Read `baixar.log`: a failed download is a line marked `FALHA`, and the script still exits with status 0, so
-   any `FALHA` line means the data are incomplete.
-5. Compare the new `MANIFESTO.sha256` with the published one. The ECB file will differ, because the series
-   keeps growing, and the BCB cut is fixed at 2026-11-13; any other difference is a problem.
+2. `python -I dados-parte-ii/baixar_cambio.py dados-parte-ii` (from `part2/`). It downloads the BCB exchange-rate
+   files (PTAX, one file per currency, plus `Moedas.json`) and the ECB zip (`eurofxref-hist.zip`), and writes
+   `MANIFESTO.sha256` and `baixar.log` before the next two steps. Extract the file the series loader reads with
+   `unzip -p dados-parte-ii/bce/eurofxref-hist.zip eurofxref-hist.csv > dados-parte-ii/bce/eurofxref-hist.csv`.
+3. Place the Kaggle file (version 3) as `dados-parte-ii/cripto-kaggle/cryptocurrencypricehistory-v3.zip`.
+4. Read `dados-parte-ii/baixar.log`: a failed download is a line marked `FALHA`, and the script still exits with status 0, so
+   any `FALHA` line means the data are incomplete (a failure while fetching the initial currency list aborts the script before the log is written).
+5. Compare the new `MANIFESTO.sha256` with the published one by file name and hash (the new one has no leading
+   `./`). The BCB files and the ECB zip are the entries to compare; the ECB zip will differ, because the series
+   keeps growing, and the BCB request ends at 2026-11-14. The published manifest also lists files that the script
+   does not hash when it runs: the extracted ECB file, the Kaggle zip and the first version of the candidate-series
+   tables (`versao-1-antes-do-laudo/`, not distributed), so those entries are expected to be absent from the new one.
 6. Run `python series.py` in `parte-ii/`; it aborts if the length, the dates or the folds disagree with T-A.
 
 Notes on the launcher and on reruns:

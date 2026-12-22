@@ -6,7 +6,7 @@ restricted to the trading days of MSFT, a calendar intersection). Open, high, lo
 **None of the four price files is in this repository.** Both series are provider data whose terms do
 not allow redistribution to third parties (BTC: CoinMarketCap; MSFT: Yahoo Finance), and the same
 criterion was applied to both. The files stay in `.gitignore` and outside the provenance seal; the
-author keeps them locally. This directory holds only this file.
+author keeps them locally. This directory holds only this file and `historical_bound.json` (the historical bound of Part I).
 
 | File | In this repository | SHA-256 |
 |---|---|---|
@@ -46,7 +46,7 @@ in [`part2/README.md`](../part2/README.md) and `part2/dados-parte-ii/`.
 | Command | Needs | Can a third party obtain it? |
 |---|---|---|
 | `scripts/crop_btc.py` | `coin_Bitcoin.csv`, version 3, and a file with the 1890 trading dates (`data/msft.csv`) | the first, yes; the calendar, not distributed |
-| `scripts/derive_results.py`, full recomputation | the four price files and `output/predictions.npz` | the predictions archive is held by the author; its SHA-256 is below |
+| `scripts/derive_results.py`, recomputation of the Part I results (hashes, fidelity deviation, MSFT sample metadata and canonical MASE are copied) | the BTC feature file and `output/predictions.npz` (the MSFT block is recomputed only after the BTC block) | the predictions archive is held by the author; its SHA-256 is below |
 | `scripts/run_experiment.py` | the price files, with the recorded hashes | BTC yes; MSFT not identical |
 
 ## BTC: how to obtain it
@@ -82,7 +82,7 @@ deviation from the archived file is below 1e-9. That is a numerical match, not a
 re-serialised file has the same bytes; the SHA-256 above is the check of the archived file.
 
 If you obtain a file whose hash equals the one in the table and place it at the path in the table,
-the tests that read it stop being skipped and `scripts/derive_results.py` recomputes the BTC block.
+the tests that read it stop being skipped; `scripts/derive_results.py` recomputes the BTC block when the BTC feature file and the predictions archive are present as well.
 
 ## MSFT: frozen evidence, not redistributed
 
@@ -106,7 +106,9 @@ Not recorded and not recoverable from the package: the yfinance version, the fla
 columns, the rounding and serialization, and the trim to 2014-01-02..2021-07-06 (the notebook
 `step1_data_preparation.ipynb` is not distributed). Two procedures are open to a reader: (a) an exact check,
 holding a file whose SHA-256 equals the table above; (b) a new replication, downloading again, accepting
-different prices and rerunning `scripts/run_experiment.py`; the frozen numbers are then not expected to match.
+different prices, replacing the expected hashes in `configs/run.json` (`data.expected_sha256`; without this step
+`scripts/run_experiment.py` stops before training with `data snapshot mismatch`) and rerunning it; the frozen numbers
+are then not expected to match.
 
 Adjusted prices are recomputed by the provider whenever a dividend or split occurs, and the provider
 may revise history, so a fresh download will not reproduce these files bit for bit. The MSFT result

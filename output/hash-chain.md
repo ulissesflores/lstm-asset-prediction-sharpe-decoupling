@@ -1,11 +1,11 @@
 # Hash chain
 
-chain_hash: `0cce868d366e8ec54d9b91e1eff23aed3257d6054ffc66f8ae9ebc448350d6a6` (215 files)
+chain_hash: `6f89c60cad8d23662eafeabfadf748e21c7cdbe9756c9f31961281f4acf8c34e` (218 files)
 
 Verify: `python make_provenance.py --verify`
 
 ## Informational (NOT hashed)
 
-- Python 3.15.3 on Darwin arm64
-- numpy (not installed), pandas (not installed), scipy (not installed), matplotlib (not installed), scikit-learn (not installed), pytest (not installed)
+- Python 3.11.18 on Darwin arm64
+- numpy 2.1.3, pandas 3.0.3, scipy 1.17.1, matplotlib 3.11.0, scikit-learn 1.9.0, pytest 9.1.1
 - The environment of the frozen training run is in `requirements.lock`.
