@@ -366,6 +366,24 @@ def test_multiseed_spread_and_archival_inside_range(ns):
     assert sorted(table["seed"].unique().tolist()) == list(range(1, 21))
 
 
+def test_archival_gap_is_more_extreme_than_every_paired_retraining_gap():
+    """The archived BTC-minus-MSFT normalized MAPE gap lies below all 20 paired retraining gaps.
+
+    Each archived metric sits inside its marginal 20-seed range, but the archived paired gap
+    (-5.99 points) is more extreme than the most negative retraining gap (-5.23, seed 14), so the
+    marginal ranges do not establish joint typicality of the archived run.
+    """
+    table = pd.read_csv(ROOT / "output" / "tables" / "multiseed_metrics.csv")
+    btc = table[table["asset"] == "BTC"].set_index("seed")["mape_norm_pct"]
+    msft = table[table["asset"] == "MSFT"].set_index("seed")["mape_norm_pct"]
+    gaps = (btc - msft).sort_values()
+    archival_gap = 10.25914901137312 - 16.251900921605056
+    assert round(archival_gap, 2) == -5.99
+    assert (int(gaps.index[0]), round(float(gaps.iloc[0]), 2)) == (14, -5.23)
+    assert archival_gap < gaps.min()
+    assert len(gaps) == 20
+
+
 def test_every_seed_sharpe_inside_seed42_interval():
     """Each of the 20 seeds' long-short Sharpe lies inside the seed-42 block-bootstrap interval."""
     results = json.loads((ROOT / "output" / "results.json").read_text(encoding="utf-8"))

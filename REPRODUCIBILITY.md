@@ -175,6 +175,11 @@ hardware, so a re-run is compared with the frozen tables as a replication, not b
 These notes state conventions that the frozen code applies and that a reader needs to interpret the
 tables. None of them changes a published number or a verdict.
 
+- **Two MASE-style ratios.** `results.json` stores `mase.mase_oos_naive` (5.43 for BTC, 8.45 for MSFT), which divides the
+  model's mean absolute error over 551 test days by the reference's over 550. The article's 5.44 and 8.46 compare both on
+  the same 550-day common support, which is the comparison that decides. Canonical MASE (scaled by the training-set naive
+  error) is a different quantity: the model's value is read against the reference's own test value (6.73 and 4.09), not
+  against 1.
 - **Three signals, three equations.** The symmetric directional accuracy compares the sign of the change
   in the forecast (`ŷ_t - ŷ_{t-1}`) with the sign of the change in the price. The executed long-short
   strategy holds `+1` when `ŷ_t > y_t` and `-1` otherwise, and earns the return from `t` to `t+1`. The

@@ -1,5 +1,5 @@
 {
- "chain_hash": "a29308b308fa5fdc564b9a0157693a1977cc79a0b7bbe61ea712c282632645bd",
+ "chain_hash": "c692cf2e06199f3088fbc5e3b3ad5e5c9aa114a3fc2b6958bc7e773b4caefe04",
  "n_files": 197,
  "files": [
   {
@@ -96,7 +96,7 @@
   },
   {
    "file": "REPRODUCIBILITY.md",
-   "sha256": "1243a9dbafa8cabe15c202e088cda6f3207fecbdb9ac6050b41863df8511b160"
+   "sha256": "fe42eeefcb0fc8cfdb0a028e5d0c5eb238667602f158a5257b28de7954e34bf9"
   },
   {
    "file": "REUSE.toml",
@@ -296,7 +296,7 @@
   },
   {
    "file": "manifest/SHA256SUMS.txt",
-   "sha256": "43b59763fccd03f941314b38caec136346b0c46204efa0760e807c7e892199fc"
+   "sha256": "52fcea7494c3cb7b3038e30ed0de6e1e9cc3613b510cbdcc630666a5ce34bb9a"
   },
   {
    "file": "manifest/SOURCE-2025.sha256",
@@ -752,7 +752,7 @@
   },
   {
    "file": "tests/test_paper_numbers.py",
-   "sha256": "cd41cf7cbfe2a2fbd9b403f4b1a22ccd414b1dcc2189f11b548874ce5282e4a9"
+   "sha256": "300ee23dd75de0056d4ff82f23f58a3c558c7b9747c2ba667609b27a929018a0"
   },
   {
    "file": "tests/test_paper_numbers_part2.py",
