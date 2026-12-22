@@ -4,8 +4,7 @@
 # Record the README demo GIF (light theme): seal check, then the Track 1 replication.
 #
 # This VHS tape types two commands in a clean shell from the repository root: the check of the
-# SHA-256 seal, then run_all.py, which verifies the frozen files, re-derives the results from the
-# frozen predictions, runs the tests that lock every published number and checks the seal again.
+# SHA-256 seal, then run_all.py, which verifies the frozen files, checks the frozen results against each other, runs the tests that lock every published number and checks the seal again.
 # The BTC and MSFT price files are not distributed, so the tests that need them are skipped and
 # the run says so.
 #
@@ -49,7 +48,7 @@ Type "# 1. The seal: SHA-256 of every distributed file and one chain hash (stand
 Sleep 400ms
 Type "python3 -I make_provenance.py --verify" Enter
 Sleep 3s
-Type "# 2. Track 1: verify, re-derive from the frozen predictions, run the tests, verify again" Enter
+Type "# 2. Track 1: verify, check the frozen results, run the tests, verify again" Enter
 Sleep 400ms
 Type "uv run -q --no-project --python 3.11 --with-requirements requirements.txt --with pytest python -I run_all.py" Enter
 # wait for the pytest summary (the seal line follows at once), then hold the final screen

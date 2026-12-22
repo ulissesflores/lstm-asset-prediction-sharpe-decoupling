@@ -27,7 +27,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/replicate-dark.gif">
-  <img src="assets/demo/replicate-light.gif" width="100%" alt="Registrazione del terminale: make_provenance.py --verify controlla l'hash della catena dei file distribuiti, poi run_all.py rideriva i risultati, esegue i test che fissano i numeri pubblicati e termina con provenance verified.">
+  <img src="assets/demo/replicate-light.gif" width="100%" alt="Registrazione del terminale: make_provenance.py --verify controlla l'hash della catena dei file distribuiti, poi run_all.py confronta tra loro i risultati congelati, esegue i test che fissano i numeri pubblicati e termina con provenance verified.">
 </picture>
 <p align="center"><sub>Esecuzione reale, registrata con <a href="https://github.com/charmbracelet/vhs">vhs</a> dagli script in <a href="assets/demo/">assets/demo/</a> dopo il sigillo finale.</sub></p>
 
@@ -123,15 +123,16 @@ Tutti i valori provengono dall'esecuzione congelata (seme 42) salvo indicazione;
   <img src="assets/brand/results-it-light.svg" width="100%" alt="MAPE in unità di prezzo, LSTM contro la passeggiata casuale: BTC 10,51% e 3,31%; MSFT 10,04% e 1,40%.">
 </picture>
 
-**Errore contro la passeggiata casuale (supporto comune di 550 giorni).** Qualsiasi MASE superiore a 1 significa perdere
-contro la passeggiata casuale.
+**Errore contro la passeggiata casuale (supporto comune di 550 giorni).** Il MASE canonico si legge rispetto al valore della passeggiata casuale
+stessa (6.73 e 4.09), non rispetto a 1; il rapporto degli errori assoluti medi superiore a 1 significa perdere contro la passeggiata casuale.
 
 | Metrica | BTC LSTM | BTC passeggiata casuale | MSFT LSTM | MSFT passeggiata casuale |
 |---|---|---|---|---|
 | MAPE in prezzo (%) | 10.51 | 3.31 | 10.04 | 1.40 |
 | RMSE in prezzo (US$) | 7649 | 1270 | 27.18 | 3.57 |
 | MAE in prezzo (US$) | 3678 | 676 | 20.88 | 2.47 |
-| MASE, canonico / naive fuori campione | 36.6 / 5.43 | 1 (riferimento) | 34.6 / 8.45 | 1 (riferimento) |
+| MASE, canonico (denominatore dell'addestramento) | 36.6 | 6.73 | 34.6 | 4.09 |
+| Errore assoluto medio rispetto alla passeggiata casuale (denominatore del test) | 5.44 | 1 (riferimento) | 8.46 | 1 (riferimento) |
 
 Il test di Diebold-Mariano con varianza di Newey-West (12 e 20 ritardi) rifiuta l'uguale accuratezza a favore della
 passeggiata casuale in ogni combinazione di perdita (quadratica o percentuale) e asset: z di almeno 2.155, p inferiore a
@@ -145,8 +146,9 @@ passeggiata casuale in ogni combinazione di perdita (quadratica o percentuale) e
 | MSFT | 16.25 | 11.79 | 10.03 | 13.70 ± 2.10 | 11.63 ± 1.78 |
 
 Nell'unità normalizzata BTC ha il MAPE più basso in 16 semi su 20 (test t appaiato, p = 0.007), l'ordinamento che lo
-studio originale aveva trovato controintuitivo. In unità di prezzo BTC è più basso in 9 semi su 20 (p = 0.26): nessun
-ordinamento.
+studio originale aveva trovato controintuitivo. In unità di prezzo BTC è più basso in 9 semi su 20 (p = 0.26, nessuna differenza rilevabile in questo campione), quindi l'ordine
+si inverte in 7 di quei 16 semi, come al seme 42. Le previsioni dello studio originale non sono state conservate: se l'unità
+abbia prodotto il suo ordine non è verificabile.
 
 ![Figura 1: MAPE per seme di addestramento nelle due unità](output/figures/fig1_scale_artifact.png)
 
@@ -173,7 +175,7 @@ nessuno dei due asset (BTC +0.036, intervallo [-0.045, +0.109]; MSFT -0.009, int
 
 ![Rendimento cumulato delle strategie](output/figures/fig5_cumulative_strategies.png)
 
-**Due meccanismi.** La previsione è quasi una copia della chiusura precedente (correlazione con la chiusura di ieri
+**Due meccanismi.** La previsione segue la chiusura precedente con un ritardo modesto (correlazione con la chiusura di ieri
 0.9794 contro 0.9778 con quella di oggi, per BTC) e, fuori dall'intervallo che lo scaler ha visto nell'addestramento,
 collassa di livello: sul massimo di BTC del 2021-04-13 (US$ 63503) il modello ha previsto US$ 35814, un errore di -43.6%.
 
@@ -289,10 +291,10 @@ tradotti.
 
 ```bash
 cd part2/parte-ii
-shasum -a 256 -c CADEIA-3-resultados.sha256   # tutte le tabelle dei risultati; una riga (avaliar.log, non distribuito) risulta mancante
+shasum -a 256 -c CADEIA-3-resultados.sha256 2>&1 | grep -v ': OK$'   # stampa solo l'eccezione: avaliar.log non è distribuito (FAILED open or read)
 shasum -a 256 -c CADEIA-4-emenda5.sha256      # protocollo in vigore, la verifica di P5 e la verifica indipendente
 shasum -a 256 -c CADEIA-5-numeros-texto.sha256 # gli aggregati citati dall'articolo e lo script che li deriva
-ots verify CADEIA-3-resultados.sha256.ots     # richiede il client OpenTimestamps
+ots verify CADEIA-3-resultados.sha256.ots     # richiede il client OpenTimestamps e un nodo Bitcoin o un esploratore di blocchi
 ```
 
 ## Struttura

@@ -27,7 +27,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/replicate-dark.gif">
-  <img src="assets/demo/replicate-light.gif" width="100%" alt="Terminal recording: make_provenance.py --verify confirms the chain hash of the distributed files, then run_all.py re-derives the results, runs the tests that lock the published numbers and ends with provenance verified.">
+  <img src="assets/demo/replicate-light.gif" width="100%" alt="Terminal recording: make_provenance.py --verify confirms the chain hash of the distributed files, then run_all.py checks the frozen results against each other, runs the tests that lock the published numbers and ends with provenance verified.">
 </picture>
 <p align="center"><sub>Real run, recorded with <a href="https://github.com/charmbracelet/vhs">vhs</a> from the scripts in <a href="assets/demo/">assets/demo/</a> after the final seal.</sub></p>
 
@@ -122,14 +122,15 @@ All values are from the frozen run (seed 42) unless stated; test period, price u
   <img src="assets/brand/results-en-light.svg" width="100%" alt="MAPE in price units, LSTM against the random walk: BTC 10.51% and 3.31%; MSFT 10.04% and 1.40%.">
 </picture>
 
-**Error against the random walk (common support of 550 days).** Any MASE above 1 means losing to the random walk.
+**Error against the random walk (common support of 550 days).** The canonical MASE is read against the random walk's own value (6.73 and 4.09), not against 1; the ratio of mean absolute errors above 1 means losing to the random walk.
 
 | Metric | BTC LSTM | BTC random walk | MSFT LSTM | MSFT random walk |
 |---|---|---|---|---|
 | MAPE in price (%) | 10.51 | 3.31 | 10.04 | 1.40 |
 | RMSE in price (US$) | 7649 | 1270 | 27.18 | 3.57 |
 | MAE in price (US$) | 3678 | 676 | 20.88 | 2.47 |
-| MASE, canonical / out-of-sample naive | 36.6 / 5.43 | 1 (reference) | 34.6 / 8.45 | 1 (reference) |
+| MASE, canonical (training denominator) | 36.6 | 6.73 | 34.6 | 4.09 |
+| Mean absolute error against the random walk (test denominator) | 5.44 | 1 (reference) | 8.46 | 1 (reference) |
 
 The Diebold-Mariano test with Newey-West variance (12 and 20 lags) rejects equal accuracy in favour of the random walk
 in every combination of loss (squared or percentage) and asset: z of at least 2.155, p below 0.05.
@@ -142,7 +143,9 @@ in every combination of loss (squared or percentage) and asset: z of at least 2.
 | MSFT | 16.25 | 11.79 | 10.03 | 13.70 ± 2.10 | 11.63 ± 1.78 |
 
 In the normalized unit BTC has the lower MAPE in 16 of 20 seeds (paired t-test, p = 0.007), the ordering the original
-study found counter-intuitive. In price units BTC is lower in 9 of 20 seeds (p = 0.26): no ordering.
+study found counter-intuitive. In price units BTC is lower in 9 of 20 seeds (p = 0.26, no detectable difference in this sample), so the ordering
+reverses in 7 of those 16 seeds, as at seed 42. The original study's predictions were not preserved: whether the unit
+produced its ordering cannot be tested.
 
 ![Figure 1: MAPE per training seed in the two units](output/figures/fig1_scale_artifact.png)
 
@@ -169,7 +172,7 @@ fraction of the days (36.9% for BTC, 2.7% for MSFT).
 
 ![Cumulative return of the strategies](output/figures/fig5_cumulative_strategies.png)
 
-**Two mechanisms.** The forecast is close to a copy of the previous close (correlation with yesterday's close 0.9794
+**Two mechanisms.** The forecast tracks the previous close with a modest lag (correlation with yesterday's close 0.9794
 against 0.9778 with today's, for BTC), and outside the range the scaler saw in training it collapses in level: on the
 BTC peak of 2021-04-13 (US$ 63503) the model predicted US$ 35814, an error of -43.6%.
 
@@ -284,7 +287,7 @@ byte-for-byte the ones that were hashed, which is why they keep their Portuguese
 
 ```bash
 cd part2/parte-ii
-shasum -a 256 -c CADEIA-3-resultados.sha256   # every result table; one line (avaliar.log, not distributed) is reported missing
+shasum -a 256 -c CADEIA-3-resultados.sha256 2>&1 | grep -v ': OK$'   # prints only the exception: avaliar.log is not distributed (FAILED open or read)
 shasum -a 256 -c CADEIA-4-emenda5.sha256      # protocol in force, the P5 check and the independent check
 shasum -a 256 -c CADEIA-5-numeros-texto.sha256 # the aggregates the paper quotes and the script that derives them
 ots verify CADEIA-3-resultados.sha256.ots     # needs the OpenTimestamps client and a Bitcoin node or block explorer

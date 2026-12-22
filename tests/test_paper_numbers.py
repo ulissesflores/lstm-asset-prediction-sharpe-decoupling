@@ -87,8 +87,18 @@ PAPER_NUMBERS = [
     ("T1 naive MAE MSFT 2,47", "2,47", "nbM['naive_price']['mae']"),
     ("MASE BTC 36,6", "36,6", "BTC['mase']['mase']"),
     ("MASE MSFT 34,6", "34,6", "MSFT['mase']['mase']"),
-    ("MASE-OOS BTC 5,43", "5,43", "BTC['mase']['mase_oos_naive']"),
-    ("MASE-OOS MSFT 8,45", "8,45", "MSFT['mase']['mase_oos_naive']"),
+    ("MAE ratio BTC 5,44", "5,44", "nbB['model_price']['mae'] / nbB['naive_price']['mae']"),
+    ("MAE ratio MSFT 8,46", "8,46", "nbM['model_price']['mae'] / nbM['naive_price']['mae']"),
+    (
+        "MASE naive BTC 6,73",
+        "6,73",
+        "nbB['naive_price']['mae'] / (SM.loc['BTC', 'MAE_price'] / BTC['mase']['mase'])",
+    ),
+    (
+        "MASE naive MSFT 4,09",
+        "4,09",
+        "nbM['naive_price']['mae'] / (SM.loc['MSFT', 'MAE_price'] / MSFT['mase']['mase'])",
+    ),
     ("DM sq12 BTC 2,70", "2,70", "dmB['squared_hac12']['dm_stat']"),
     ("DM sq20 BTC 2,16", "2,16", "dmB['squared_hac20']['dm_stat']"),
     ("DM sq12 MSFT 5,30", "5,30", "dmM['squared_hac12']['dm_stat']"),
@@ -229,6 +239,7 @@ def ns() -> dict:
         "MSFT": msft,
         "MS": ms,
         "NPZ": load_predictions(ROOT),
+        "SM": pd.read_csv(ROOT / "output" / "tables" / "summary_metrics.csv").set_index("Ativo"),
         "pa": ms["per_asset"],
         "o": ms["ordering_btc_vs_msft"],
         "nbB": btc["naive_baseline_common_support"],
@@ -367,8 +378,12 @@ def test_every_seed_sharpe_inside_seed42_interval():
         assert lo <= sub.min() and sub.max() <= hi
 
 
-def test_unit_factor_explains_the_ordering_in_every_seed():
-    """Section 5.1: the per-seed factor is stable and its ratio classifies all 20 orderings."""
+def test_unit_factor_classifies_the_ordering_of_every_seed():
+    """Section 5.1: the per-seed factor is stable and its ratio classifies all 20 orderings.
+
+    This is a statement about the re-execution. The original study's predictions are not
+    preserved, so nothing here says what the unit did to the original ordering.
+    """
     table = pd.read_csv(ROOT / "output" / "tables" / "multiseed_metrics.csv")
     btc = table[table["asset"] == "BTC"].set_index("seed")
     msft = table[table["asset"] == "MSFT"].set_index("seed")
@@ -385,6 +400,10 @@ def test_unit_factor_explains_the_ordering_in_every_seed():
     threshold = f_msft / f_btc  # the ordering flips when 1 < price ratio < threshold
     assert (lower_norm == (price_ratio < threshold)).all()
     assert (round(threshold.min(), 2), round(threshold.max(), 2)) == (1.16, 1.17)
+    # seed 42: the unit reverses the ordering (BTC lower in normalized units, higher in price)
+    sm = pd.read_csv(ROOT / "output" / "tables" / "summary_metrics.csv").set_index("Ativo")
+    assert sm.loc["BTC", "MAPE_norm_pct"] < sm.loc["MSFT", "MAPE_norm_pct"]
+    assert sm.loc["BTC", "MAPE_price_pct"] > sm.loc["MSFT", "MAPE_price_pct"]
     # archival MAPEs carried to price units with the mean factors: an estimate, about 10.2 and 13.8
     assert round(10.25914901137312 / f_btc.mean(), 1) == 10.2
     assert round(16.251900921605056 / f_msft.mean(), 1) == 13.8
@@ -427,9 +446,21 @@ README_NUMBERS = [
     ("20.88", "nbM['model_price']['mae']", 1, 2),
     ("2.47", "nbM['naive_price']['mae']", 1, 2),
     ("36.6", "BTC['mase']['mase']", 1, 1),
-    ("5.43", "BTC['mase']['mase_oos_naive']", 1, 2),
+    ("5.44", "nbB['model_price']['mae'] / nbB['naive_price']['mae']", 1, 2),
+    (
+        "6.73",
+        "nbB['naive_price']['mae'] / (SM.loc['BTC', 'MAE_price'] / BTC['mase']['mase'])",
+        1,
+        2,
+    ),
     ("34.6", "MSFT['mase']['mase']", 1, 1),
-    ("8.45", "MSFT['mase']['mase_oos_naive']", 1, 2),
+    ("8.46", "nbM['model_price']['mae'] / nbM['naive_price']['mae']", 1, 2),
+    (
+        "4.09",
+        "nbM['naive_price']['mae'] / (SM.loc['MSFT', 'MAE_price'] / MSFT['mase']['mase'])",
+        1,
+        2,
+    ),
     (
         "2.155",
         "min(d[k]['dm_stat'] for d in (dmB, dmM) "
@@ -695,3 +726,27 @@ def test_protocol_constants_quoted_in_readme(cfg):
     assert ext["bootstrap_block_days"] == 20
     assert ext["bootstrap_ci"] == 0.95
     assert ext["transaction_costs_bps"] == [0, 10, 25]
+
+
+def test_paired_difference_of_mape_between_assets_has_no_detectable_sign_in_price():
+    """Additional analysis: the paired MAPE difference (BTC minus MSFT) over the 20 seeds.
+
+    In price units the 95% t-interval of the mean difference contains zero; in the normalized
+    unit it excludes zero. Descriptive, computed from the frozen per-seed table.
+    """
+    from scipy import stats
+
+    table = pd.read_csv(ROOT / "output" / "tables" / "multiseed_metrics.csv")
+    btc = table[table["asset"] == "BTC"].set_index("seed")
+    msft = table[table["asset"] == "MSFT"].set_index("seed")
+    out = {}
+    for col in ("mape_price_pct", "mape_norm_pct"):
+        diff = (btc[col] - msft[col]).to_numpy()
+        half = stats.t.ppf(0.975, len(diff) - 1) * diff.std(ddof=1) / len(diff) ** 0.5
+        out[col] = (
+            round(diff.mean(), 3),
+            round(diff.mean() - half, 3),
+            round(diff.mean() + half, 3),
+        )
+    assert out["mape_price_pct"] == (0.494, -0.406, 1.394)
+    assert out["mape_norm_pct"] == (-1.46, -2.48, -0.44)

@@ -27,7 +27,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/replicate-dark.gif">
-  <img src="assets/demo/replicate-light.gif" width="100%" alt="הקלטת מסוף: make_provenance.py --verify בודק את גיבוב השרשרת של הקבצים המופצים, ואז run_all.py גוזר מחדש את התוצאות, מריץ את הבדיקות שמקבעות את המספרים שפורסמו ומסתיים ב-provenance verified.">
+  <img src="assets/demo/replicate-light.gif" width="100%" alt="הקלטת מסוף: make_provenance.py --verify בודק את גיבוב השרשרת של הקבצים המופצים, ואז run_all.py משווה את התוצאות הקפואות זו לזו, מריץ את הבדיקות שמקבעות את המספרים שפורסמו ומסתיים ב-provenance verified.">
 </picture>
 <p align="center"><sub>הרצה אמיתית, הוקלטה עם <a href="https://github.com/charmbracelet/vhs">vhs</a> מהסקריפטים ב-<a href="assets/demo/">assets/demo/</a> לאחר החותם הסופי.</sub></p>
 
@@ -118,14 +118,15 @@ provenance verified: <chain hash> (<n> files)
   <img src="assets/brand/results-he-light.svg" width="100%" alt="MAPE ביחידות מחיר, LSTM מול ההילוך האקראי: BTC ‏10.51% ו־3.31%; MSFT ‏10.04% ו־1.40%.">
 </picture>
 
-**שגיאה מול ההילוך האקראי (תמיכה משותפת של 550 ימים).** כל MASE מעל 1 פירושו הפסד להילוך האקראי.
+**שגיאה מול ההילוך האקראי (תמיכה משותפת של 550 ימים).** ה-MASE הקנוני נקרא מול ערכו של ההילוך האקראי עצמו (6.73 ו־4.09), לא מול 1; יחס השגיאות המוחלטות הממוצעות מעל 1 פירושו הפסד להילוך האקראי.
 
 | מדד | BTC LSTM | BTC הילוך אקראי | MSFT LSTM | MSFT הילוך אקראי |
 |---|---|---|---|---|
 | MAPE במחיר (%) | 10.51 | 3.31 | 10.04 | 1.40 |
 | RMSE במחיר (US$) | 7649 | 1270 | 27.18 | 3.57 |
 | MAE במחיר (US$) | 3678 | 676 | 20.88 | 2.47 |
-| MASE, קנוני / נאיבי מחוץ למדגם | 36.6 / 5.43 | 1 (ייחוס) | 34.6 / 8.45 | 1 (ייחוס) |
+| MASE קנוני (מכנה מהאימון) | 36.6 | 6.73 | 34.6 | 4.09 |
+| שגיאה מוחלטת ממוצעת מול ההילוך האקראי (מכנה מהמבחן) | 5.44 | 1 (ייחוס) | 8.46 | 1 (ייחוס) |
 
 מבחן Diebold-Mariano עם שונות Newey-West (12 ו־20 פיגורים) דוחה שוויון דיוק לטובת ההילוך האקראי בכל שילוב של פונקציית
 הפסד (ריבועית או באחוזים) ונכס: z של 2.155 לפחות, p מתחת ל־0.05.
@@ -138,7 +139,7 @@ provenance verified: <chain hash> (<n> files)
 | MSFT | 16.25 | 11.79 | 10.03 | 13.70 ± 2.10 | 11.63 ± 1.78 |
 
 ביחידה המנורמלת ל-BTC יש MAPE נמוך יותר ב־16 מתוך 20 זרעים (מבחן t מזווג, p = 0.007), הסדר שהמחקר המקורי מצא מנוגד
-לאינטואיציה. ביחידות מחיר BTC נמוך יותר ב־9 מתוך 20 זרעים (p = 0.26): אין סדר.
+לאינטואיציה. ביחידות מחיר BTC נמוך יותר ב־9 מתוך 20 זרעים (p = 0.26, ללא הבדל ניתן לזיהוי במדגם זה), ולכן הסדר מתהפך ב־7 מאותם 16 זרעים, כמו בזרע 42. תחזיות המחקר המקורי לא נשמרו: אי אפשר לבדוק אם היחידה יצרה את הסדר שלו.
 
 ![איור 1: MAPE לכל זרע אימון בשתי היחידות](output/figures/fig1_scale_artifact.png)
 
@@ -162,7 +163,7 @@ provenance verified: <chain hash> (<n> files)
 
 ![תשואה מצטברת של האסטרטגיות](output/figures/fig5_cumulative_strategies.png)
 
-**שני מנגנונים.** התחזית היא כמעט העתק של הסגירה הקודמת (מתאם עם סגירת האתמול 0.9794 מול 0.9778 עם סגירת היום, ב-BTC),
+**שני מנגנונים.** התחזית עוקבת אחרי הסגירה הקודמת בפיגור מתון (מתאם עם סגירת האתמול 0.9794 מול 0.9778 עם סגירת היום, ב-BTC),
 ומחוץ לטווח שהסקיילר ראה באימון היא קורסת ברמה: בשיא ה-BTC של 2021-04-13 (US$ 63503) המודל חזה US$ 35814, שגיאה של
 -43.6%.
 
@@ -270,10 +271,10 @@ python make_provenance.py --verify
 
 ```bash
 cd part2/parte-ii
-shasum -a 256 -c CADEIA-3-resultados.sha256   # כל טבלאות התוצאות; שורה אחת (avaliar.log, שאינו מופץ) מדווחת כחסרה
+shasum -a 256 -c CADEIA-3-resultados.sha256 2>&1 | grep -v ': OK$'   # מדפיס רק את החריג: avaliar.log אינו מופץ (FAILED open or read)
 shasum -a 256 -c CADEIA-4-emenda5.sha256      # הפרוטוקול התקף, בדיקת P5 והבדיקה הבלתי תלויה
 shasum -a 256 -c CADEIA-5-numeros-texto.sha256 # הנתונים המצרפיים שהמאמר מצטט והסקריפט שמפיק אותם
-ots verify CADEIA-3-resultados.sha256.ots     # דורש את לקוח OpenTimestamps
+ots verify CADEIA-3-resultados.sha256.ots     # דורש את לקוח OpenTimestamps וצומת Bitcoin או סייר בלוקים
 ```
 
 ## מבנה

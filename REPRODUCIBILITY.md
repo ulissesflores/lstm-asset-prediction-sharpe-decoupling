@@ -58,7 +58,8 @@ integrity check again. A successful run ends with:
 provenance verified: <chain hash> (<n> files)
 ```
 
-`pytest` (`tests/test_paper_numbers.py`) locks every number the paper prints, and every number
+`pytest` (`tests/test_paper_numbers.py`, `tests/test_paper_numbers_part2.py`) locks the enumerated list of
+numbers the paper prints (297 rows; `verify_paper_numbers.py --paper` checks that each is printed in the paper), and every number
 the README quotes in its five languages, to the frozen files. The tests that need the price files
 or the prediction vectors (none distributed) are skipped, each with the name of the missing file,
 when they are absent. With them, it also checks the protocol (split, scaler fitted on the training
@@ -107,7 +108,7 @@ What a third party can redo without any data:
 ```bash
 python -m pytest tests/test_part2.py          # chain links against the files, verdicts, aggregates against the tables
 cd part2/parte-ii
-shasum -a 256 -c CADEIA-3-resultados.sha256   # every result table; one line (avaliar.log, not distributed) is reported missing
+shasum -a 256 -c CADEIA-3-resultados.sha256 2>&1 | grep -v ': OK$'   # prints only the exception: avaliar.log is not distributed (FAILED open or read)
 shasum -a 256 -c CADEIA-4-emenda5.sha256      # protocol in force, the P5 check and the independent check
 shasum -a 256 -c CADEIA-5-numeros-texto.sha256 # the aggregates the paper quotes and the script that derives them
 ots verify CADEIA-3-resultados.sha256.ots     # needs the OpenTimestamps client and access to a Bitcoin node or explorer
@@ -162,3 +163,68 @@ hardware, so a re-run is compared with the frozen tables as a replication, not b
 - Part II is not re-run by `run_all.py` or by CI: only its record is checked.
 - The figures keep the Portuguese labels of the paper; they were not regenerated for this
   repository, and Track 1 re-renders them only to a temporary directory (figures 2, 3, 5 and 6 only with the private predictions).
+
+## Conventions and limits of the numbers
+
+These notes state conventions that the frozen code applies and that a reader needs to interpret the
+tables. None of them changes a published number or a verdict.
+
+- **Three signals, three equations.** The symmetric directional accuracy compares the sign of the change
+  in the forecast (`ŷ_t - ŷ_{t-1}`) with the sign of the change in the price. The executed long-short
+  strategy holds `+1` when `ŷ_t > y_t` and `-1` otherwise, and earns the return from `t` to `t+1`. The
+  described long-cash strategy holds the asset when `ŷ_{t+1} > y_t`. The directional test of the
+  long-cash signal is also frozen in `output/results.json` and points the same way.
+- **Execution is idealized.** Trades happen at the close that formed the signal, with a linear cost
+  per unit of turnover and no delay, financing or liquidation at the end; the position is not closed on
+  the last day, which bounds the omitted cost at one unit of turnover.
+- **Two Sharpe conventions.** The archival figures follow the notebook (cumulative product, differenced,
+  first return dropped); the 20-seed study uses the full daily series. On seed 42 the two differ by
+  about 0.0004 (BTC) and 0.0018 (MSFT), an order of magnitude below the distance between the archival
+  values and the edges of the 20-seed range.
+- **Exploratory intervals.** Four of the six daily-Sharpe intervals (long-cash and buy-and-hold, both
+  assets) exclude zero on the positive side. None is adjusted for multiplicity and they reflect the drift
+  of the assets; the only comparison that measures the model is the paired difference against
+  buy-and-hold, and its interval contains zero in both assets.
+- **Counts are descriptions.** "16 of 20" and "9 of 20" describe seeds. The paired tests are on the mean
+  difference of the per-seed MAPE; in price units its 95% interval is wide (about plus or minus 1.4
+  percentage points), so "no ordering" means "no detectable difference in this sample".
+- **The `hit_rate` of the 20-seed study** is the hit rate of the long-cash signal, not the symmetric
+  directional accuracy quoted in the paper. MSFT seed 20 never takes a position, so its long-cash
+  Sharpe ratio and its Pesaran-Timmermann p-value are undefined: those two means use 19 seeds.
+- **Newey-West divisors.** Part I divides the lagged cross-products by `n - lag`; Part II divides by
+  `n`. The difference is at most 3.8% per lag term.
+- **Exact p-values.** `pipeline.py` computes the normal p-value as `2(1 - Phi(|z|))`, which cancels to
+  `0.0` for very large `z` (BTC and MSFT with the plain variance: about 1.3e-20 and 2.0e-75 by
+  `erfc`). Part II's JSON tables round some p-values to `0.0`; the CSV tables are the authoritative
+  representation. No decision depends on these digits.
+- **Part II definitions.** `mape` is the percentage error over all forecast days; `mape_def` uses only
+  the days on which the normalized value exceeds 0.01. The class table uses `mape`, the pair counts
+  use `mape_def` (with every day the counts are 945, 858 and 7363 instead of 944, 859 and 7357). The
+  "undefined" days are those excluded by that threshold, not only the days of a zero denominator.
+  The check C2 is an algebraic identity verified in the code; the empirical result is the frequency of
+  reversals.
+- **Stratum "free".** It means a maximum-to-minimum ratio of at least 1.10 in the segment, not a
+  floating exchange-rate regime (it includes USDT/USD).
+- **Holm.** The Clark-West count labelled Holm in the text tables applies a single Bonferroni
+  threshold; the step-down Holm correction gives the same single survivor (USDT/USD, a stablecoin).
+- **Validation data.** The test set is passed to the training call as `validation_data` for monitoring
+  only: there is no callback and no early stopping, and the 20 epochs are inherited from the original
+  study.
+- **Scope of the unit-of-measure finding.** The re-execution shows that the unit of the MAPE reverses
+  the ordering between the two assets on seed 42 and on 7 of the 20 further seeds. The original
+  study's predictions are not preserved, so what the unit did to its ordering cannot be tested.
+- **What each Part II receipt stamps.** An OpenTimestamps receipt proves that the stamped bytes existed
+  by the anchor block; it does not date the launch of the execution or the absence of earlier
+  forecasts, which rest on the author's execution record. `PROTOCOLO-PARTE-II.md.ots` stamps the text
+  as amended four times (SHA-256 `c25d3db9…`), not the current file (amendment 5, which the
+  `CADEIA-4` link covers); `CADEIA-1-codigo.sha256.ots` stamps the earlier
+  `CADEIA-1-codigo.carimbado-0c5580dd.sha256`; the forecast and result links share an anchor block.
+  The intermediate protocol versions that the hash records name are rebuilt, and checked against
+  those records, by `python scripts/reconstruct_protocol_versions.py` (each is the first 210, 222
+  or 250 lines of the current protocol).
+- **What `run_all.py` recomputes in a clean copy.** Nothing that needs the predictions or the price
+  files, which are not distributed: there `scripts/derive_results.py` carries the frozen
+  `results.json` blocks, checks the frozen files against each other (the 20-seed summary and the
+  tables) and checks that the figures that need no price series can be drawn. With the author's
+  predictions and price files it recomputes every metric, test and strategy simulation, with the same
+  functions and the same seeded generator.
