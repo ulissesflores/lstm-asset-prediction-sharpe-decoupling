@@ -36,6 +36,7 @@ Repository: https://github.com/ulissesflores/lstm-asset-prediction-sharpe-decoup
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -576,10 +577,34 @@ README_NUMBERS = [
     ("9", "o['price']['frac_seeds_btc_lower']", 20, 0),
     ("0.007", "o['norm']['ttest_pvalue']", 1, 3),
     ("0.26", "o['price']['ttest_pvalue']", 1, 2),
-    ("9.9", "HB['archived_normalized_mape_pct']['BTC'] / HB['assets']['BTC']['w_max']", 1, 1),
-    ("10.2", "HB['archived_normalized_mape_pct']['BTC'] / HB['assets']['BTC']['w_min']", 1, 1),
-    ("12.0", "HB['archived_normalized_mape_pct']['MSFT'] / HB['assets']['MSFT']['w_max']", 1, 1),
-    ("14.4", "HB['archived_normalized_mape_pct']['MSFT'] / HB['assets']['MSFT']['w_min']", 1, 1),
+    (
+        "9.8",
+        "math.floor(10 * HB['archived_normalized_mape_pct']['BTC']"
+        " / HB['assets']['BTC']['w_max']) / 10",
+        1,
+        1,
+    ),
+    (
+        "10.3",
+        "math.ceil(10 * HB['archived_normalized_mape_pct']['BTC']"
+        " / HB['assets']['BTC']['w_min']) / 10",
+        1,
+        1,
+    ),
+    (
+        "11.9",
+        "math.floor(10 * HB['archived_normalized_mape_pct']['MSFT']"
+        " / HB['assets']['MSFT']['w_max']) / 10",
+        1,
+        1,
+    ),
+    (
+        "14.5",
+        "math.ceil(10 * HB['archived_normalized_mape_pct']['MSFT']"
+        " / HB['assets']['MSFT']['w_min']) / 10",
+        1,
+        1,
+    ),
     ("49.5", "dsB['hit_rate']", 100, 1),
     ("47.3", "dsM['hit_rate']", 100, 1),
     ("53.1", "dsB['always_up_rate']", 100, 1),
@@ -738,6 +763,9 @@ README_NUMBERS = [
 # licence numbers, and the years and volumes of the anchor references.
 README_ALLOWED = {
     "36",  # page of the article that the README points to
+    "858",  # printed on that page, corrected in ERRATA.md
+    "945",  # same
+    "7363",  # same
     "0.01",  # protocol threshold on the normalized value (the rule that excludes days)
     "1.10",  # protocol threshold of the free stratum (maximum-to-minimum ratio)
     "95",
@@ -802,7 +830,9 @@ def _numeric_tokens(text: str) -> set[str]:
 def test_readme_number_matches_artifact(ns, token, expr, scale, decimals):
     """Each number the README quotes equals the frozen artifact value, rounded as printed."""
     _skip_if_input_missing(expr, ns)
-    value = eval(expr, {"float": float, "min": min, "len": len, "pd": pd, "ROOT": ROOT}, ns)  # noqa: S307
+    value = eval(
+        expr, {"float": float, "min": min, "len": len, "math": math, "pd": pd, "ROOT": ROOT}, ns
+    )  # noqa: S307
     assert f"{value * scale:.{decimals}f}" == token.lstrip("+")
 
 

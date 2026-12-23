@@ -31,23 +31,19 @@
 <p align="center"><sub>Real run, recorded with <a href="https://github.com/charmbracelet/vhs">vhs</a> from the scripts in <a href="assets/demo/">assets/demo/</a> after the final seal.</sub></p>
 
 > [!IMPORTANT]
-> In a case study by the same author, an LSTM forecast the daily price of Bitcoin (BTC) and Microsoft (MSFT) and reported
-> a MAPE of 10.26% and 16.25%, next to Sharpe ratios of +0.0064 and -0.0322. Re-executed deterministically and measured
-> in price units against the random walk that repeats yesterday's price, the model's MAPE is 10.51% against 3.31% (BTC)
-> and 10.04% against 1.40% (MSFT). The 95% interval of the executed long-short strategy's daily Sharpe ratio contains
-> zero in both assets, and with 25 basis points of costs the cumulative return is -49.8% and -32.1%. The original errors
-> were measured on min-max-normalized values, not on prices.
+> An LSTM that forecast the daily price of Bitcoin and Microsoft was re-executed and measured in price units against a
+> rule that repeats yesterday's price, the random walk. The network loses in both: on Bitcoin its MAPE is 10.51% against
+> 3.31%. After costs the long-short strategy built on it loses money in both assets. The original case study, by the same author, had
+> measured errors on normalized values, not on prices.
 >
-> Part II repeats the test under a protocol fixed before execution, on 56 exchange-rate and crypto-asset series, with a
-> rolling window and eight forecasters. The network loses to the random walk in all 56 series, no other forecaster significantly beats
-> the random walk in the main test (Theta has a smaller error in 15 of the 56 series, none of them significant), and with the random walk alone the normalized unit orders 944 of 1540 pairs of
-> series opposite to price.
+> Part II repeats the test on other data, under a protocol fixed, by the author's record, before execution: the network loses to the random walk in
+> all 56 exchange-rate and crypto-asset series, and none of the other forecasters beats it significantly in the main test.
 
 ## The paper
 
 The paper behind this repository (Portuguese, with an English abstract) is distributed in [`docs/paper/`](docs/paper/) (PDF and DOCX), with the DOI of its own record: https://doi.org/10.5281/zenodo.25532922.
 Every number of two or more digits quoted on this page, except a few declared constants (for example page 36 and the year 2006) and some textual categories that the extraction skips (checked as a set, not row by row), is listed, with the artifact expression that computes it, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) and [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py),
-which check them against the frozen artifacts; `verify_paper_numbers.py --paper` also checks that each listed number is printed in the paper (the reverse, a number of the paper that no test lists, is not checked). The figures carry Portuguese labels, as in the paper.
+which check them against the frozen artifacts (checks that need the undistributed data are skipped); `python verify_paper_numbers.py --paper PATH` searches the Markdown of the article, which is not distributed, for the listed table numbers, without checking sign or context. The figures carry Portuguese labels, as in the paper.
 
 | Edition | Status |
 |---|---|
@@ -67,10 +63,10 @@ which check them against the frozen artifacts; `verify_paper_numbers.py --paper`
    study.
 3. **A measured anatomy of the gap between accuracy and return.** In this re-execution the unit of the MAPE alone reverses
    the ordering between the two assets; the original study read its normalized ordering as "cryptocurrency more
-   predictable than a blue-chip stock", and the exact price MAPEs of that historical ordering cannot be recovered without its prediction vectors, which are not available; under the documented same-test-days and same-scaler-minimum assumption, the archived normalized MAPEs imply that Bitcoin also had the lower price MAPE. The paper presents this as one instance of a principle already formalized in the forecast-evaluation
+   predictable than a blue-chip stock", and the exact price MAPEs of that historical ordering cannot be recovered without its prediction vectors, which are not available; assuming the same test prices and the same scaler minimum, the archived normalized MAPEs imply that Bitcoin also had the lower price MAPE. The paper presents this as one instance of a principle already formalized in the forecast-evaluation
    literature, not as a new principle; the contribution is confirmatory and a self-audit.
-4. **A second test under rules fixed before running (Part II).** A protocol that states what would confirm and what
-   would refute each claim was hashed and externally timestamped (the execution log, `part2/parte-ii/saida/execucao.jsonl.gz`, records the start of the execution after the stamp by its own clock; the log declares those times itself and does not prove on its own that the execution came after the stamp), and then run on 56
+4. **A second test under rules fixed before running (Part II).** A protocol with decision criteria for five of its six claims (the sixth is
+   a measurement) was hashed and externally timestamped (the execution log, `part2/parte-ii/saida/execucao.jsonl.gz`, records the start of the execution after the stamp by its own clock; the log declares those times itself and does not prove on its own that the execution came after the stamp), and then run on 56
    series. Its frozen record (protocol with its dated amendments, code, hash chain, result tables) is in
    [`part2/`](part2/README.md).
 
@@ -106,7 +102,8 @@ derivation verified
 provenance verified: <chain hash> (<n> files)
 ```
 
-Track 2 (retraining, needs TensorFlow, slow): `python run_all.py --full`. What each track proves, and what cannot be
+Track 2 (retraining, slow) needs TensorFlow and the original price and feature files of at least one asset, which are
+not distributed: `python run_all.py --full`. What each track proves, and what cannot be
 re-run, is in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 No local setup: [`colab/replication.ipynb`](colab/replication.ipynb) ([open in Colab](https://colab.research.google.com/github/ulissesflores/lstm-asset-prediction-sharpe-decoupling/blob/main/colab/replication.ipynb)) clones the repository, installs the hash-pinned requirements and runs Track 1, with the same limits (no price data is distributed).
@@ -120,7 +117,7 @@ All values are from the frozen run (seed 42) unless stated; test period, price u
   <img src="assets/brand/results-en-light.svg" width="100%" alt="MAPE in price units, LSTM against the random walk: BTC 10.51% and 3.31%; MSFT 10.04% and 1.40%.">
 </picture>
 
-**Error against the random walk (common support of 550 days).** The canonical MASE is read against the random walk's own value (6.73 and 4.09), not against 1; the ratio of mean absolute errors above 1 means losing to the random walk.
+**Error against the random walk (550 common days; the canonical MASE of the LSTM uses its 551).** The canonical MASE is read against the random walk's own value (6.73 and 4.09), not against 1; the ratio of mean absolute errors above 1 means losing to the random walk.
 
 | Metric | BTC LSTM | BTC random walk | MSFT LSTM | MSFT random walk |
 |---|---|---|---|---|
@@ -133,7 +130,7 @@ All values are from the frozen run (seed 42) unless stated; test period, price u
 The Diebold-Mariano test with Newey-West variance (12 and 20 lags) rejects equal accuracy in favour of the random walk
 in every combination of loss (squared or percentage) and asset: z of at least 2.155, p below 0.05.
 
-**The unit of the metric.** MAPE (%) of the same predictions in two units.
+**The unit of the metric.** MAPE (%) of the same 551 predictions in two units.
 
 | | Original study (normalized) | Re-execution, normalized | Re-execution, price | 20 seeds, normalized | 20 seeds, price |
 |---|---|---|---|---|---|
@@ -143,8 +140,8 @@ in every combination of loss (squared or percentage) and asset: z of at least 2.
 In the normalized unit BTC has the lower MAPE in 16 of 20 seeds (paired t-test, p = 0.007), the ordering the original
 study found counter-intuitive. In price units BTC is lower in 9 of 20 seeds (p = 0.26, no detectable difference in this sample), so the ordering
 reverses in 7 of those 16 seeds, as at seed 42. The original study's predictions were not preserved, but its archived normalized MAPEs bound its price MAPE (additional
-analysis, `scripts/historical_bound.py`): 9.9% to 10.2% for BTC and 12.0% to 14.4% for MSFT, if the original run used the
-same test days and scaler minimum. BTC stays below MSFT in price, so the unit does not explain the ordering the original
+analysis, `scripts/historical_bound.py`): between 9.8% and 10.3% for BTC and between 11.9% and 14.5% for MSFT, if the original run used
+the same test prices and scaler minimum. BTC stays below MSFT in price, so the unit does not explain the ordering the original
 study read.
 
 ![Figure 1: MAPE per training seed in the two units](output/figures/fig1_scale_artifact.png)
@@ -178,11 +175,11 @@ BTC peak of 2021-04-13 (US$ 63503) the model predicted US$ 35814, an error of -4
 
 ### Part II: 56 series under rules fixed before running
 
-The protocol fixed six claims, and what would confirm each, in a document frozen before the execution (by the author's record). C marks a check, which depends
+The protocol fixed six claims, five with the criterion that would confirm them and one (P6) as a measurement, in a document frozen before the execution (by the author's record). C marks a check, which depends
 little or not at all on the models' skill (only *w* comes from prices alone; C1 and C3 compare quantities with the errors of the forecasts, and the empirical count of C2 classifies the comparisons by those errors, although C2 itself is an algebraic identity); P marks a prediction, which depends on model
 output that, on the author's record, nobody had seen; P6 is the exception, a measurement from prices alone that had already been seen. In what follows *w* is the factor by which the normalized unit multiplies a day's percentage
 error (the price divided by its distance to the minimum of the training window; it depends on prices only), ρ is the
-ratio between a series' normalized and price MAPE, *S* = 1 - MAE of the forecaster / MAE of the random walk (zero or
+ratio between a series' normalized and price MAPE on the same eligible days (normalized value above 0.01; the price MAPE rows below use all days), *S* = 1 - MAE of the forecaster / MAE of the random walk (zero or
 less means the forecaster does not win), and *B* is the mean relative level bias.
 
 | Claim | Criterion to confirm | Result | Verdict |
@@ -192,7 +189,7 @@ less means the forecaster does not win), and *B* is the mean relative level bias
 | C3. Within each class, the price error of the level LSTM follows that of the random walk | rank correlation of at least 0.80 in the three classes | 0.77, 0.99, 0.68 | inconclusive |
 | P4. The level LSTM beats the random walk in no series | *S* of zero or less in all 56 | no series with positive *S* | confirmed |
 | P5. With the scaler refitted at every fold, the level collapse on BTC shrinks | absolute *B* below 0.0366 and *S* above -4.4425 | 0.0017 and -1.03 (the 551 test dates of Part I); 0.0028 and -1.20 (the 799 calendar days of the same span) | confirmed |
-| P6. In a rolling window the normalized unit is undefined on part of the days | measured, no criterion | median of 3.7% of the days | reported |
+| P6. In a rolling window the rule on small normalized values excludes part of the days | measured, no criterion | median of 3.7% of the days | reported |
 
 In C3 the three correlations are, in order, exchange rates against the real, against the euro, and crypto-assets. In P5
 the evaluation program applied the criterion to the 799 calendar days where the protocol text said the 551 test dates
@@ -204,7 +201,7 @@ of Part I; both readings satisfy it and the difference is recorded as an amendme
 |---|---|---|---|
 | Series | 10 | 37 | 9 |
 | Factor *w*, median within each series, rolling window | 5.91 | 12.89 | 1.49 |
-| Factor *w*, mean within each series, single 70/30 split | 1.34 | 3.88 | 1.01 |
+| Factor *w*, mean within each series over the days above the training minimum, single 70/30 split | 1.34 | 3.88 | 1.01 |
 | Days excluded by the rule, normalized value up to 0.01 (%) | 4.08 | 4.04 | 2.07 |
 | Random walk: MAPE in price (%) | 0.70 | 0.39 | 3.83 |
 | Random walk: normalized MAPE (%) | 8.03 | 8.05 | 6.88 |
@@ -214,11 +211,11 @@ of Part I; both readings satisfy it and the difference is recorded as an amendme
 | Level LSTM: ratio ρ | 11.12 | 21.19 | 1.80 |
 | Level LSTM: gain *S* | -0.72 | -0.70 | -1.26 |
 
-With no model at all, the normalized unit makes crypto-assets the class of lowest error, while in price their error is
+With the random walk alone, the normalized unit makes crypto-assets the class of lowest error, while in price their error is
 five to ten times that of the exchange rates. Across the eight forecasters, 7357 of the 12320 comparisons between two
 series are ordered by the normalized unit opposite to price: 944 of the 1540 pairs with the random walk and 859 with
-the level LSTM. The rule that excludes days with a normalized value of at most 0.01 removes a median of 3.7% of the days (at most 19.1%), and 51 of the 56
-series have at least one such day. Counting every day on which the price differs from the window minimum, the same comparisons give 785 of the 1540 pairs with the random walk, 749 with the level LSTM and 6265 of the 12320: 51.0% of the pairs with the random walk, 48.6% with the level LSTM and 50.9% of all comparisons, against 61%, 56% and 60% under the protocol's rule: the reversal stays a bare majority in aggregate and falls below half for the level LSTM (page 36 of the article prints other values for this check; see `ERRATA.md`).
+the level LSTM. The rule that excludes days with a normalized value of at most 0.01 removes a median of 3.7% of the days (about 19.1% in the series with most), and 51 of the 56
+series have at least one such day. Counting every day on which the price differs from the window minimum, the same comparisons give 785 of the 1540 pairs with the random walk, 749 with the level LSTM and 6265 of the 12320: 51.0% of the pairs with the random walk, 48.6% with the level LSTM and 50.9% of all comparisons, against 61%, 56% and 60% under the protocol's rule: the reversal stays a bare majority in aggregate and falls below half for the level LSTM.
 
 **The seven forecasters against the random walk** (main test after Holm correction over the 56 series; "against" when
 the forecaster's mean loss is the larger one).
@@ -250,7 +247,7 @@ changes none of the 392 decisions of the uncorrected test.
 | In Part II, on 56 series and under criteria written before running, the level LSTM does not beat the random walk in any series, and the factor by which the normalized unit multiplies the percentage error can be computed from prices alone | That the level LSTM is the best this architecture can do: it runs with the original hyperparameters, untuned; what is stated is the historical performance of these forecasts in these periods |
 | The protocol of Part II was frozen by hash and anchored by an external timestamp; the execution log (`part2/parte-ii/saida/execucao.jsonl.gz`) records the launch of the execution after it, by its own clock | That Part II is a pre-registration in a public registry: it is a protocol dated by hash, written after the author had seen the prices and, on the author's record, before any forecast. The timestamps show that the protocol existed by the anchor block; they do not date the launch of the execution or rule out earlier forecasts, and the order of the later links (code, forecasts, results) rests on the author's record |
 | C1, C2 and P6 are checks and a measurement, not predictions | That the series were chosen blind: the admission rule (minimum length, window size, thresholds) was fixed after seeing the unit factor computed from prices alone |
-| Every number quoted on this page is carried by the frozen artifacts; with the private data and predictions, `scripts/derive_results.py` re-derives the Part I results; `part2/parte-ii/numeros_texto.py` rewrites the Part II numbers from the distributed result tables; the original study's figures are constants of the code, and the historical bounds are computed by `scripts/historical_bound.py` from the archived predictions and stored in `data/historical_bound.json`; in a clean copy all of them are carried from the frozen results | That this is a trading recommendation, or that costs here (linear, 10 to 25 bps) are those of any real venue |
+| Every number quoted on this page is carried by the frozen artifacts; with the private data and predictions, `scripts/derive_results.py` re-derives most Part I results; `part2/parte-ii/numeros_texto.py` rewrites the Part II aggregates of the article from the distributed result tables and the P5 log, and `tests/test_errata_numbers.py` computes the counts over every day; the original study's figures are constants of the code, and the historical bounds are computed by `scripts/historical_bound.py` from the archived predictions and stored in `data/historical_bound.json`; in a clean copy all of them are carried from the frozen results | That this is a trading recommendation, or that costs here (linear, 10 to 25 bps) are those of any real venue |
 
 **Frozen, not re-derivable by third parties.** Both series: the BTC and MSFT price files are provider data and are not in
 this repository (BTC: CoinMarketCap terms forbid redistribution, and the CC0 label of the Kaggle listing does not cure
@@ -368,3 +365,7 @@ The laboratory's mark (`assets/brand/lab-lockup-*.png`) is not covered by either
   https://doi.org/10.1111/j.1468-0262.2006.00718.x
 - Makridakis, S. et al. (2025). The M6 forecasting competition: bridging the gap between forecasting and investment
   decisions. *International Journal of Forecasting*, 41(4), 1315-1354. https://doi.org/10.1016/j.ijforecast.2024.11.002
+
+## Correction
+
+2026-12-22. Page 36 of the article prints 945, 858 and 7363 for the check that counts every day; the right counts are 785, 749 and 6265. The conclusions stand, with a smaller majority. See [`ERRATA.md`](ERRATA.md).

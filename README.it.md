@@ -31,23 +31,19 @@
 <p align="center"><sub>Esecuzione reale, registrata con <a href="https://github.com/charmbracelet/vhs">vhs</a> dagli script in <a href="assets/demo/">assets/demo/</a> dopo il sigillo finale.</sub></p>
 
 > [!IMPORTANT]
-> In uno studio di caso dello stesso autore, una LSTM ha previsto il prezzo giornaliero di Bitcoin (BTC) e di Microsoft
-> (MSFT) e ha riportato un MAPE di 10.26% e 16.25%, accanto a indici di Sharpe di +0.0064 e -0.0322. Rieseguito in modo
-> deterministico e misurato in unità di prezzo contro la passeggiata casuale, che ripete il prezzo di ieri, il MAPE del
-> modello è 10.51% contro 3.31% (BTC) e 10.04% contro 1.40% (MSFT). L'intervallo al 95% dello Sharpe giornaliero della
-> strategia long-short eseguita contiene lo zero in entrambi gli asset, e con 25 punti base di costi il rendimento
-> cumulato è -49.8% e -32.1%. Gli errori originali erano misurati su valori normalizzati min-max, non su prezzi.
+> Una LSTM che aveva previsto il prezzo giornaliero di Bitcoin e di Microsoft è stata rieseguita e misurata in unità di
+> prezzo contro una regola che ripete il prezzo di ieri, la passeggiata casuale. La rete perde in entrambi: su Bitcoin il
+> suo MAPE è 10.51% contro 3.31%. Dopo i costi, la strategia long-short basata su di essa perde denaro in entrambi gli asset.
+> Il caso di studio originale, dello stesso autore, aveva misurato gli errori su valori normalizzati, non su prezzi.
 >
-> La Parte II ripete il test sotto un protocollo fissato prima dell'esecuzione, su 56 serie di tassi di cambio e di
-> criptoattività, con finestra mobile e otto previsori. La rete perde contro la passeggiata casuale in tutte le 56 serie,
-> nessun altro previsore batte in modo significativo la passeggiata casuale nel test principale (Theta ha un errore minore in 15 delle 56 serie, nessuna significativa), e con la sola passeggiata casuale l'unità
-> normalizzata ordina 944 delle 1540 coppie di serie in modo opposto al prezzo.
+> La Parte II ripete il test su altri dati, sotto un protocollo fissato, secondo il registro dell'autore, prima dell'esecuzione: la rete perde contro la
+> passeggiata casuale in tutte le 56 serie di tassi di cambio e di criptoattività, e nessuno degli altri previsori la batte
+> in modo significativo nel test principale.
 
 ## L'articolo
 
 L'articolo alla base di questo repository (in portoghese, con abstract in inglese) è distribuito in [`docs/paper/`](docs/paper/) (PDF e DOCX), con il DOI del proprio record: https://doi.org/10.5281/zenodo.25532922.
-Ogni numero di due o più cifre citato in questa pagina (tranne alcune costanti dichiarate, come la pagina 36 e l'anno 2006, e certe categorie testuali che l'estrazione salta; verificato come insieme, non riga per riga) è elencato, con l'espressione dell'artefatto che lo calcola, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), che
-li verifica rispetto agli artefatti congelati; `verify_paper_numbers.py --paper` verifica inoltre che ogni numero elencato sia stampato nell'articolo (l'inverso, un numero dell'articolo che nessun test elenca, non è verificato). Le figure hanno etichette in portoghese, come
+Ogni numero di due o più cifre citato in questa pagina (tranne alcune costanti dichiarate, come la pagina 36 e l'anno 2006, e certe categorie testuali che l'estrazione salta; verificato come insieme, non riga per riga) è elencato, con l'espressione dell'artefatto che lo calcola, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), che li verificano rispetto agli artefatti congelati (le verifiche che richiedono i dati non distribuiti sono saltate); `python verify_paper_numbers.py --paper PERCORSO` cerca nel Markdown dell'articolo, che non è distribuito, i numeri di tabella elencati, senza verificare segno né contesto. Le figure hanno etichette in portoghese, come
 nell'articolo.
 
 | Edizione | Stato |
@@ -68,10 +64,10 @@ nell'articolo.
    bootstrap e uno studio di stabilità con 20 semi.
 3. **Un'anatomia misurata della distanza tra accuratezza e rendimento.** In questa riesecuzione, l'unità del MAPE da sola
    inverte l'ordinamento tra i due asset; lo studio originale aveva letto il suo ordinamento normalizzato come
-   "criptovaluta più prevedibile di un'azione blue-chip", e i MAPE esatti in prezzo di quell'ordinamento storico non si recuperano senza i suoi vettori di previsione, che non sono disponibili; sotto l'ipotesi documentata di stessi giorni di test e stesso minimo di addestramento, i MAPE normalizzati archiviati implicano che anche Bitcoin avesse il MAPE più basso in prezzo. L'articolo lo presenta come un'istanza di un principio già formalizzato nella letteratura sulla
+   "criptovaluta più prevedibile di un'azione blue-chip", e i MAPE esatti in prezzo di quell'ordinamento storico non si recuperano senza i suoi vettori di previsione, che non sono disponibili; supponendo gli stessi prezzi di test e lo stesso minimo di addestramento, i MAPE normalizzati archiviati implicano che anche Bitcoin avesse il MAPE più basso in prezzo. L'articolo lo presenta come un'istanza di un principio già formalizzato nella letteratura sulla
    valutazione delle previsioni, non come un principio nuovo; il contributo è confermativo e un'autoverifica.
-4. **Un secondo test sotto regole fissate prima di eseguire (Parte II).** Un protocollo che dice che cosa
-   confermerebbe e che cosa confuterebbe ciascuna affermazione ha ricevuto hash e marca temporale esterna (il registro dell'esecuzione, `part2/parte-ii/saida/execucao.jsonl.gz`, annota l'inizio dell'esecuzione dopo la marca secondo il proprio orologio; il registro dichiara da sé quegli orari e non prova da solo che l'esecuzione sia venuta dopo la marca), ed è stato poi eseguito su 56 serie. Il registro congelato (protocollo con i suoi
+4. **Un secondo test sotto regole fissate prima di eseguire (Parte II).** Un protocollo con un criterio di decisione per
+   cinque delle sei affermazioni (la sesta è una misura) ha ricevuto hash e marca temporale esterna (il registro dell'esecuzione, `part2/parte-ii/saida/execucao.jsonl.gz`, annota l'inizio dell'esecuzione dopo la marca secondo il proprio orologio; il registro dichiara da sé quegli orari e non prova da solo che l'esecuzione sia venuta dopo la marca), ed è stato poi eseguito su 56 serie. Il registro congelato (protocollo con i suoi
    emendamenti datati, codice, catena di hash, tabelle dei risultati) è in [`part2/`](part2/README.md).
 
 ## In sintesi
@@ -106,7 +102,8 @@ derivation verified
 provenance verified: <chain hash> (<n> files)
 ```
 
-Percorso 2 (riaddestramento, richiede TensorFlow, lento): `python run_all.py --full`. Che cosa dimostra ciascun percorso,
+Percorso 2 (riaddestramento, lento) richiede TensorFlow e i file originali di prezzi e attributi di almeno un asset, che
+non sono distribuiti: `python run_all.py --full`. Che cosa dimostra ciascun percorso,
 e che cosa non può essere rieseguito, è in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) (in inglese).
 
 Senza installare nulla: [`colab/replication.ipynb`](colab/replication.ipynb) ([apri in Colab](https://colab.research.google.com/github/ulissesflores/lstm-asset-prediction-sharpe-decoupling/blob/main/colab/replication.ipynb)) clona il repository, installa i requisiti fissati per hash ed esegue il Percorso 1, con gli stessi limiti (nessun dato di prezzo è distribuito).
@@ -120,7 +117,7 @@ Tutti i valori provengono dall'esecuzione congelata (seme 42) salvo indicazione;
   <img src="assets/brand/results-it-light.svg" width="100%" alt="MAPE in unità di prezzo, LSTM contro la passeggiata casuale: BTC 10,51% e 3,31%; MSFT 10,04% e 1,40%.">
 </picture>
 
-**Errore contro la passeggiata casuale (supporto comune di 550 giorni).** Il MASE canonico si legge rispetto al valore della passeggiata casuale
+**Errore contro la passeggiata casuale (550 giorni comuni; il MASE canonico della LSTM usa i suoi 551).** Il MASE canonico si legge rispetto al valore della passeggiata casuale
 stessa (6.73 e 4.09), non rispetto a 1; il rapporto degli errori assoluti medi superiore a 1 significa perdere contro la passeggiata casuale.
 
 | Metrica | BTC LSTM | BTC passeggiata casuale | MSFT LSTM | MSFT passeggiata casuale |
@@ -135,7 +132,7 @@ Il test di Diebold-Mariano con varianza di Newey-West (12 e 20 ritardi) rifiuta 
 passeggiata casuale in ogni combinazione di perdita (quadratica o percentuale) e asset: z di almeno 2.155, p inferiore a
 0.05.
 
-**L'unità della metrica.** MAPE (%) delle stesse previsioni in due unità.
+**L'unità della metrica.** MAPE (%) delle stesse 551 previsioni in due unità.
 
 | | Studio originale (normalizzato) | Riesecuzione, normalizzato | Riesecuzione, prezzo | 20 semi, normalizzato | 20 semi, prezzo |
 |---|---|---|---|---|---|
@@ -145,8 +142,8 @@ passeggiata casuale in ogni combinazione di perdita (quadratica o percentuale) e
 Nell'unità normalizzata BTC ha il MAPE più basso in 16 semi su 20 (test t appaiato, p = 0.007), l'ordinamento che lo
 studio originale aveva trovato controintuitivo. In unità di prezzo BTC è più basso in 9 semi su 20 (p = 0.26, nessuna differenza rilevabile in questo campione), quindi l'ordine
 si inverte in 7 di quei 16 semi, come al seme 42. Le previsioni dello studio originale non sono state conservate, ma i suoi MAPE normalizzati archiviati limitano il suo MAPE
-in prezzo (analisi aggiuntiva, `scripts/historical_bound.py`): da 9.9% a 10.2% per BTC e da 12.0% a 14.4% per MSFT, se
-l'esecuzione originale ha usato gli stessi giorni di test e lo stesso minimo dello scaler. BTC resta sotto MSFT in prezzo,
+in prezzo (analisi aggiuntiva, `scripts/historical_bound.py`): tra 9.8% e 10.3% per BTC e tra 11.9% e 14.5% per MSFT, se
+l'esecuzione originale ha usato gli stessi prezzi di test e lo stesso minimo dello scaler. BTC resta sotto MSFT in prezzo,
 quindi l'unità non spiega l'ordine che lo studio originale ha letto.
 
 ![Figura 1: MAPE per seme di addestramento nelle due unità](output/figures/fig1_scale_artifact.png)
@@ -180,11 +177,11 @@ collassa di livello: sul massimo di BTC del 2021-04-13 (US$ 63503) il modello ha
 
 ### Parte II: 56 serie sotto regole fissate prima di eseguire
 
-Il protocollo ha fissato sei affermazioni, e che cosa confermerebbe ciascuna, in un documento congelato prima dell'esecuzione (secondo il registro dell'autore).
+Il protocollo ha fissato sei affermazioni, cinque con il criterio che le confermerebbe e una (P6) come misura, in un documento congelato prima dell'esecuzione (secondo il registro dell'autore).
 C indica una verifica, che dipende poco o nulla dall'abilità dei modelli (solo *w* viene dai soli prezzi; C1 e C3 confrontano grandezze con gli errori delle previsioni, e il conteggio empirico di C2 classifica i confronti secondo quegli errori, anche se C2 in sé è un'identità algebrica); P indica una previsione,
 che dipende da un output di modello che, secondo il registro dell'autore, nessuno aveva visto; P6 è l'eccezione, una misura con i soli prezzi già vista. Nel seguito, *w* è il fattore per cui l'unità normalizzata
 moltiplica l'errore percentuale di un giorno (il prezzo diviso per la sua distanza dal minimo della finestra di
-addestramento; dipende solo dai prezzi), ρ è il rapporto tra il MAPE normalizzato e il MAPE in prezzo di una serie,
+addestramento; dipende solo dai prezzi), ρ è il rapporto tra il MAPE normalizzato e il MAPE in prezzo di una serie negli stessi giorni ammissibili (valore normalizzato sopra 0.01; le righe di MAPE in prezzo qui sotto usano tutti i giorni),
 *S* = 1 - MAE del previsore / MAE della passeggiata casuale (zero o meno significa che il previsore non vince), e *B* è
 la distorsione relativa media di livello.
 
@@ -195,7 +192,7 @@ la distorsione relativa media di livello.
 | C3. All'interno di ciascuna classe, l'errore in prezzo della LSTM di livello segue quello della passeggiata casuale | correlazione di rango di almeno 0.80 nelle tre classi | 0.77, 0.99, 0.68 | non conclusiva |
 | P4. La LSTM di livello non batte la passeggiata casuale in nessuna serie | *S* pari a zero o inferiore in tutte le 56 | nessuna serie con *S* positivo | confermata |
 | P5. Con lo scalatore riadattato a ogni fold, il collasso di livello su BTC si riduce | *B* sotto 0.0366 in valore assoluto e *S* sopra -4.4425 | 0.0017 e -1.03 (le 551 date di test della Parte I); 0.0028 e -1.20 (i 799 giorni di calendario dello stesso intervallo) | confermata |
-| P6. In finestra mobile l'unità normalizzata è indefinita in una parte dei giorni | misurata, senza criterio | mediana del 3.7% dei giorni | riportata |
+| P6. In finestra mobile la regola sui valori normalizzati piccoli esclude una parte dei giorni | misurata, senza criterio | mediana del 3.7% dei giorni | riportata |
 
 In C3 le tre correlazioni sono, nell'ordine, quelle del cambio contro il real, del cambio contro l'euro e delle
 criptoattività. In P5 il programma di valutazione ha applicato il criterio ai 799 giorni di calendario dove il testo del
@@ -208,7 +205,7 @@ registrata come emendamento.
 |---|---|---|---|
 | Serie | 10 | 37 | 9 |
 | Fattore *w*, mediana entro ogni serie, finestra mobile | 5.91 | 12.89 | 1.49 |
-| Fattore *w*, media entro ogni serie, taglio unico 70/30 | 1.34 | 3.88 | 1.01 |
+| Fattore *w*, media entro ogni serie nei giorni sopra il minimo di addestramento, taglio unico 70/30 | 1.34 | 3.88 | 1.01 |
 | Giorni esclusi dalla regola, valore normalizzato fino a 0.01 (%) | 4.08 | 4.04 | 2.07 |
 | Passeggiata casuale: MAPE in prezzo (%) | 0.70 | 0.39 | 3.83 |
 | Passeggiata casuale: MAPE normalizzato (%) | 8.03 | 8.05 | 6.88 |
@@ -218,10 +215,10 @@ registrata come emendamento.
 | LSTM di livello: rapporto ρ | 11.12 | 21.19 | 1.80 |
 | LSTM di livello: guadagno *S* | -0.72 | -0.70 | -1.26 |
 
-Senza alcun modello, l'unità normalizzata fa delle criptoattività la classe con l'errore più basso, mentre in prezzo il
+Con la sola passeggiata casuale, l'unità normalizzata fa delle criptoattività la classe con l'errore più basso, mentre in prezzo il
 loro errore è da cinque a dieci volte quello dei tassi di cambio. Sugli otto previsori, 7357 dei 12320 confronti tra
 due serie sono ordinati dall'unità normalizzata in modo opposto al prezzo: 944 delle 1540 coppie con la passeggiata
-casuale e 859 con la LSTM di livello. La regola che esclude i giorni con valore normalizzato fino a 0.01 elimina una mediana del 3.7% dei giorni (al massimo 19.1%), e 51 delle 56 serie hanno almeno un giorno così. Contando tutti i giorni in cui il prezzo differisce dal minimo della finestra, gli stessi confronti danno 785 delle 1540 coppie con la passeggiata casuale, 749 con la LSTM di livello e 6265 delle 12320: 51.0% delle coppie con la passeggiata casuale, 48.6% con la LSTM di livello e 50.9% di tutti i confronti, contro 61%, 56% e 60% con la regola del protocollo: l'inversione resta una maggioranza risicata nell'aggregato e scende sotto la metà per la LSTM di livello (la pagina 36 dell'articolo stampa altri valori per questo controllo; vedi `ERRATA.md`).
+casuale e 859 con la LSTM di livello. La regola che esclude i giorni con valore normalizzato fino a 0.01 elimina una mediana del 3.7% dei giorni (circa il 19.1% nella serie che ne ha di più), e 51 delle 56 serie hanno almeno un giorno così. Contando tutti i giorni in cui il prezzo differisce dal minimo della finestra, gli stessi confronti danno 785 delle 1540 coppie con la passeggiata casuale, 749 con la LSTM di livello e 6265 delle 12320: 51.0% delle coppie con la passeggiata casuale, 48.6% con la LSTM di livello e 50.9% di tutti i confronti, contro 61%, 56% e 60% con la regola del protocollo: l'inversione resta una maggioranza risicata nell'aggregato e scende sotto la metà per la LSTM di livello.
 
 **I sette previsori contro la passeggiata casuale** (test principale dopo la correzione di Holm sulle 56 serie;
 "contro" quando la perdita media del previsore è la maggiore).
@@ -246,12 +243,12 @@ l'euro). La correzione di Harvey non cambia nessuna delle 392 decisioni del test
 | Affermato | Non affermato |
 |---|---|
 | In questo caso le cifre di accuratezza originali provenivano da un'unità normalizzata, e in unità di prezzo la LSTM è peggiore della passeggiata casuale in ogni asset e perdita provati | Che il deep learning non possa aggiungere valore in finanza: la letteratura lo trova in sezioni trasversali di molti asset e in dati del book di negoziazione, che questo studio non tocca |
-| In questo caso l'ordinamento tra asset derivava dall'unità della metrica | Che lo stesso valga per altri asset, altri periodi o un protocollo walk-forward: sono due asset, una partizione fissa 70/30 e una LSTM a uno strato |
+| In questa riesecuzione l'ordinamento tra gli asset si inverte con l'unità della metrica | Che lo stesso valga per altri asset, altri periodi o un protocollo walk-forward: sono due asset, una partizione fissa 70/30 e una LSTM a uno strato |
 | L'accuratezza direzionale è indistinguibile dal caso e sta sotto la regola "sempre al rialzo"; lo Sharpe della strategia eseguita è indistinguibile da zero | Che gli indici di Sharpe siano corretti per test multipli: non lo sono, quattro dei sei intervalli dello Sharpe giornaliero escludono lo zero sul lato positivo (long-cash e compra e mantieni, in entrambi gli asset), il che non sostiene alcuna affermazione di abilità: la differenza appaiata contro compra e mantieni contiene lo zero in entrambi gli asset |
 | Nella Parte II, su 56 serie e sotto criteri scritti prima di eseguire, la LSTM di livello non batte la passeggiata casuale in nessuna serie, e il fattore per cui l'unità normalizzata moltiplica l'errore percentuale si può calcolare con i soli prezzi | Che la LSTM di livello sia il meglio che questa architettura può dare: è eseguita con gli iperparametri originali, senza messa a punto; ciò che si afferma è la prestazione storica di queste previsioni in questi periodi |
 | Il protocollo della Parte II è stato congelato tramite hash e ancorato da una marca temporale esterna; il registro dell'esecuzione (`part2/parte-ii/saida/execucao.jsonl.gz`) annota il lancio dell'esecuzione dopo di essa, secondo il proprio orologio | Che la Parte II sia una preregistrazione in un registro pubblico: è un protocollo datato tramite hash, scritto dopo che l'autore aveva visto i prezzi e prima di qualsiasi previsione, secondo il registro dell'autore. Le marche temporali mostrano che il protocollo esisteva entro il blocco di ancoraggio; non datano il lancio dell'esecuzione né escludono previsioni precedenti, e l'ordine degli anelli successivi (codice, previsioni, risultati) poggia sul registro dell'autore |
 | C1, C2 e P6 sono verifiche e una misura, non previsioni | Che le serie siano state scelte alla cieca: la regola di ammissione (lunghezza minima, dimensione della finestra, soglie) è stata fissata dopo aver visto il fattore dell'unità calcolato con i soli prezzi |
-| Ogni numero citato in questa pagina è portato dagli artefatti congelati; con i dati e le previsioni privati, `scripts/derive_results.py` ridetermina i risultati della Parte I; `part2/parte-ii/numeros_texto.py` riscrive i numeri della Parte II dalle tabelle dei risultati distribuite; le cifre dello studio originale sono costanti del codice, e i limiti storici sono calcolati da `scripts/historical_bound.py` dalle previsioni archiviate e salvati in `data/historical_bound.json`; in una copia pulita tutti sono caricati dai risultati congelati | Che questa sia una raccomandazione di investimento, o che i costi qui (lineari, da 10 a 25 bps) siano quelli di un mercato reale |
+| Ogni numero citato in questa pagina è portato dagli artefatti congelati; con i dati e le previsioni privati, `scripts/derive_results.py` ridetermina la maggior parte dei risultati della Parte I; `part2/parte-ii/numeros_texto.py` riscrive gli aggregati della Parte II dell'articolo dalle tabelle dei risultati distribuite e dal registro di P5, e `tests/test_errata_numbers.py` calcola i conteggi su tutti i giorni; le cifre dello studio originale sono costanti del codice, e i limiti storici sono calcolati da `scripts/historical_bound.py` dalle previsioni archiviate e salvati in `data/historical_bound.json`; in una copia pulita tutti sono caricati dai risultati congelati | Che questa sia una raccomandazione di investimento, o che i costi qui (lineari, da 10 a 25 bps) siano quelli di un mercato reale |
 
 **Congelato, non rideterminabile da terzi.** Entrambe le serie: i file dei prezzi di BTC e di MSFT sono dati del fornitore e
 non sono in questo repository (BTC: i termini di CoinMarketCap vietano la ridistribuzione, e l'etichetta CC0 della scheda di
@@ -369,3 +366,7 @@ Il marchio del laboratorio (`assets/brand/lab-lockup-*.png`) non è coperto da n
   https://doi.org/10.1111/j.1468-0262.2006.00718.x
 - Makridakis, S. et al. (2025). The M6 forecasting competition: bridging the gap between forecasting and investment
   decisions. *International Journal of Forecasting*, 41(4), 1315-1354. https://doi.org/10.1016/j.ijforecast.2024.11.002
+
+## Nota di correzione
+
+2026-12-22. La pagina 36 dell'articolo stampa 945, 858 e 7363 nel controllo che conta tutti i giorni; i conteggi giusti sono 785, 749 e 6265. Le conclusioni restano, con una maggioranza minore. Vedi [`ERRATA.md`](ERRATA.md).

@@ -31,23 +31,19 @@
 <p align="center"><sub>Execução real, gravada com <a href="https://github.com/charmbracelet/vhs">vhs</a> a partir dos roteiros em <a href="assets/demo/">assets/demo/</a> depois do selo final.</sub></p>
 
 > [!IMPORTANT]
-> Em um estudo de caso do mesmo autor, uma LSTM previu o preço diário do Bitcoin (BTC) e da Microsoft (MSFT) e reportou
-> um MAPE de 10.26% e 16.25%, ao lado de índices de Sharpe de +0.0064 e -0.0322. Reexecutado de forma determinística e
-> medido em unidades de preço contra o passeio aleatório, que repete o preço de ontem, o MAPE do modelo é 10.51% contra
-> 3.31% (BTC) e 10.04% contra 1.40% (MSFT). O intervalo de 95% do Sharpe diário da estratégia long-short executada contém
-> zero nos dois ativos, e com 25 pontos-base de custos o retorno acumulado é -49.8% e -32.1%. Os erros originais foram
-> medidos em valores normalizados por min-max, não em preços.
+> Uma LSTM que previu o preço diário do Bitcoin e da Microsoft foi reexecutada e medida em unidades de preço contra uma
+> regra que repete o preço de ontem, o passeio aleatório. A rede perde nos dois: no Bitcoin o MAPE dela é 10.51% contra
+> 3.31%. Depois dos custos, a estratégia long-short baseada nela perde dinheiro nos dois ativos. O estudo de caso original, do mesmo autor,
+> tinha medido os erros em valores normalizados, não em preços.
 >
-> A Parte II repete o teste sob um protocolo fixado antes da execução, em 56 séries de câmbio e de criptoativos, com
-> janela móvel e oito previsores. A rede perde para o passeio aleatório nas 56 séries, nenhum outro previsor ganha de forma significativa do
-> passeio aleatório no teste principal (o Theta tem erro menor em 15 das 56 séries, nenhuma significativa), e só com o passeio aleatório a unidade normalizada ordena 944 de 1540 pares de
-> séries de modo oposto ao preço.
+> A Parte II repete o teste em outros dados, sob um protocolo fixado, pelo registro do autor, antes da execução: a rede perde para o passeio
+> aleatório nas 56 séries de câmbio e de criptoativos, e nenhum dos outros previsores o supera de forma significativa no
+> teste principal.
 
 ## O artigo
 
 O artigo por trás deste repositório (em português, com resumo em inglês) é distribuído em [`docs/paper/`](docs/paper/) (PDF e DOCX), com o DOI do seu próprio registro: https://doi.org/10.5281/zenodo.25532922. Todo número
-de dois ou mais dígitos citado nesta página (exceto algumas constantes declaradas, como a página 36 e o ano 2006, e certas categorias textuais que a extração ignora; conferido como conjunto, não linha a linha) está listado, com a expressão do artefato que o calcula, em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que os confere
-contra os artefatos congelados; `verify_paper_numbers.py --paper` confere ainda que cada número listado está impresso no artigo (o inverso, um número do artigo que nenhum teste lista, não é conferido). As figuras têm rótulos em português, como no artigo.
+de dois ou mais dígitos citado nesta página (exceto algumas constantes declaradas, como a página 36 e o ano 2006, e certas categorias textuais que a extração ignora; conferido como conjunto, não linha a linha) está listado, com a expressão do artefato que o calcula, em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que os conferem contra os artefatos congelados (as conferências que exigem os dados não distribuídos são puladas); `python verify_paper_numbers.py --paper CAMINHO` procura no Markdown do artigo, que não é distribuído, os números de tabela listados, sem conferir sinal nem contexto. As figuras têm rótulos em português, como no artigo.
 
 | Edição | Situação |
 |---|---|
@@ -67,11 +63,11 @@ contra os artefatos congelados; `verify_paper_numbers.py --paper` confere ainda 
    estabilidade com 20 sementes.
 3. **Uma anatomia medida da distância entre acurácia e retorno.** Nesta reexecução, a unidade do MAPE sozinha inverte
    o ordenamento entre os dois ativos; o estudo original leu o ordenamento normalizado como "criptoativo mais previsível
-   que uma ação blue-chip", e os MAPE exatos em preço desse ordenamento histórico não se recuperam sem os vetores de previsão dele, que não estão disponíveis; sob a hipótese documentada de mesmos dias de teste e mesmo mínimo de treino, os MAPE normalizados arquivados implicam que o Bitcoin também tinha o menor MAPE em preço.
+   que uma ação blue-chip", e os MAPE exatos em preço desse ordenamento histórico não se recuperam sem os vetores de previsão dele, que não estão disponíveis; supondo os mesmos preços de teste e o mesmo mínimo de treino, os MAPE normalizados arquivados implicam que o Bitcoin também tinha o menor MAPE em preço.
    O artigo apresenta isso como uma instância de um princípio já formalizado na literatura de avaliação de previsões, não
    como um princípio novo; a contribuição é confirmatória e uma autoauditoria.
-4. **Um segundo teste sob regras fixadas antes de rodar (Parte II).** Um protocolo que diz o que confirmaria e o que
-   refutaria cada afirmação recebeu hash e carimbo externo de data (o registro da execução, `part2/parte-ii/saida/execucao.jsonl.gz`, anota o início da execução depois do carimbo pelo próprio relógio; o registro declara esses horários por conta própria e não prova sozinho que a execução veio depois do carimbo), e depois foi
+4. **Um segundo teste sob regras fixadas antes de rodar (Parte II).** Um protocolo com critério de decisão para cinco das seis
+   afirmações (a sexta é uma medida) recebeu hash e carimbo externo de data (o registro da execução, `part2/parte-ii/saida/execucao.jsonl.gz`, anota o início da execução depois do carimbo pelo próprio relógio; o registro declara esses horários por conta própria e não prova sozinho que a execução veio depois do carimbo), e depois foi
    executado em 56 séries. O registro congelado (protocolo com as emendas datadas, código, cadeia de hash, tabelas de
    resultado) está em [`part2/`](part2/README.md).
 
@@ -107,7 +103,8 @@ derivation verified
 provenance verified: <chain hash> (<n> files)
 ```
 
-Trilha 2 (retreino, exige TensorFlow, lenta): `python run_all.py --full`. O que cada trilha prova, e o que não pode ser
+Trilha 2 (retreino, lenta) exige TensorFlow e os arquivos originais de preços e atributos de ao menos um ativo, que não
+são distribuídos: `python run_all.py --full`. O que cada trilha prova, e o que não pode ser
 reexecutado, está em [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) (em inglês).
 
 Sem instalar nada: [`colab/replication.ipynb`](colab/replication.ipynb) ([abrir no Colab](https://colab.research.google.com/github/ulissesflores/lstm-asset-prediction-sharpe-decoupling/blob/main/colab/replication.ipynb)) clona o repositório, instala os requisitos fixados por hash e roda a Trilha 1, com os mesmos limites (nenhum dado de preço é distribuído).
@@ -121,7 +118,7 @@ Todos os valores vêm da execução congelada (semente 42), salvo indicação; p
   <img src="assets/brand/results-pt-BR-light.svg" width="100%" alt="MAPE em unidades de preço, LSTM contra o passeio aleatório: BTC 10,51% e 3,31%; MSFT 10,04% e 1,40%.">
 </picture>
 
-**Erro contra o passeio aleatório (suporte comum de 550 dias).** O MASE canônico se lê contra o valor do próprio passeio aleatório
+**Erro contra o passeio aleatório (550 dias comuns; o MASE canônico da LSTM usa os seus 551).** O MASE canônico se lê contra o valor do próprio passeio aleatório
 (6.73 e 4.09), não contra 1; a razão dos erros absolutos médios acima de 1 significa perder para o passeio aleatório.
 
 | Métrica | BTC LSTM | BTC passeio aleatório | MSFT LSTM | MSFT passeio aleatório |
@@ -135,7 +132,7 @@ Todos os valores vêm da execução congelada (semente 42), salvo indicação; p
 O teste de Diebold-Mariano com variância de Newey-West (12 e 20 defasagens) rejeita a igualdade de acurácia em favor do
 passeio aleatório em todas as combinações de perda (quadrática ou percentual) e ativo: z de pelo menos 2.155, p abaixo de 0.05.
 
-**A unidade da métrica.** MAPE (%) das mesmas previsões em duas unidades.
+**A unidade da métrica.** MAPE (%) das mesmas 551 previsões em duas unidades.
 
 | | Estudo original (normalizado) | Reexecução, normalizado | Reexecução, preço | 20 sementes, normalizado | 20 sementes, preço |
 |---|---|---|---|---|---|
@@ -145,8 +142,8 @@ passeio aleatório em todas as combinações de perda (quadrática ou percentual
 Na unidade normalizada o BTC tem o MAPE menor em 16 de 20 sementes (teste t pareado, p = 0.007), o ordenamento que o
 estudo original achou contraintuitivo. Em unidades de preço o BTC é menor em 9 de 20 sementes (p = 0.26, sem diferença detectável nesta amostra), de modo que o
 ordenamento se inverte em 7 dessas 16 sementes, como na semente 42. As previsões do estudo original não foram preservadas, mas os MAPE normalizados arquivados limitam o MAPE dele em preço
-(análise adicional, `scripts/historical_bound.py`): de 9.9% a 10.2% no BTC e de 12.0% a 14.4% na MSFT, se a execução original
-usou os mesmos dias de teste e o mesmo mínimo do escalonador. O BTC fica abaixo da MSFT em preço, de modo que a unidade
+(análise adicional, `scripts/historical_bound.py`): entre 9.8% e 10.3% no BTC e entre 11.9% e 14.5% na MSFT, se a execução original
+usou os mesmos preços de teste e o mesmo mínimo do escalonador. O BTC fica abaixo da MSFT em preço, de modo que a unidade
 não explica o ordenamento que o estudo original leu.
 
 ![Figura 1: MAPE por semente de treino nas duas unidades](output/figures/fig1_scale_artifact.png)
@@ -178,11 +175,11 @@ de 2021-04-13 (US$ 63503) o modelo previu US$ 35814, um erro de -43.6%.
 
 ### Parte II: 56 séries sob regras fixadas antes de rodar
 
-O protocolo fixou seis afirmações, e o que confirmaria cada uma, num documento congelado antes da execução (pelo registro do autor). C marca uma
+O protocolo fixou seis afirmações, cinco com o critério que as confirmaria e uma (P6) como medida, num documento congelado antes da execução (pelo registro do autor). C marca uma
 conferência, que depende pouco ou nada da habilidade dos modelos (só *w* vem apenas dos preços; C1 e C3 comparam grandezas com os erros das previsões, e a contagem empírica da C2 classifica as comparações por esses erros, embora a C2 em si seja uma identidade algébrica); P marca uma previsão, que depende
 de saída de modelo que, segundo o registro do autor, ninguém tinha visto; P6 é a exceção, uma medida só com preços que já tinha sido vista. A seguir, *w* é o fator pelo qual a unidade normalizada multiplica o erro
 percentual de um dia (o preço dividido pela sua distância ao mínimo da janela de treino; depende só dos preços), ρ é a
-razão entre o MAPE normalizado e o MAPE em preço de uma série, *S* = 1 - MAE do previsor / MAE do passeio aleatório
+razão entre o MAPE normalizado e o MAPE em preço de uma série nos mesmos dias elegíveis (valor normalizado acima de 0.01; as linhas de MAPE em preço abaixo usam todos os dias), *S* = 1 - MAE do previsor / MAE do passeio aleatório
 (zero ou menos significa que o previsor não ganha), e *B* é o viés relativo médio de nível.
 
 | Afirmação | Critério para confirmar | Resultado | Veredito |
@@ -192,7 +189,7 @@ razão entre o MAPE normalizado e o MAPE em preço de uma série, *S* = 1 - MAE 
 | C3. Dentro de cada classe, o erro em preço da LSTM de nível acompanha o do passeio aleatório | correlação de postos de ao menos 0.80 nas três classes | 0.77, 0.99, 0.68 | inconclusivo |
 | P4. A LSTM de nível não ganha do passeio aleatório em nenhuma série | *S* igual a zero ou menor nas 56 | nenhuma série com *S* positivo | confirma |
 | P5. Com o escalonador reajustado a cada dobra, o colapso de nível no BTC diminui | *B* abaixo de 0.0366 em módulo e *S* acima de -4.4425 | 0.0017 e -1.03 (as 551 datas de teste da Parte I); 0.0028 e -1.20 (os 799 dias corridos do mesmo intervalo) | confirma |
-| P6. Em janela móvel a unidade normalizada fica indefinida em parte dos dias | medida, sem critério | mediana de 3.7% dos dias | relatada |
+| P6. Em janela móvel a regra sobre valores normalizados pequenos exclui parte dos dias | medida, sem critério | mediana de 3.7% dos dias | relatada |
 
 Em C3 as três correlações são, na ordem, as do câmbio contra o real, do câmbio contra o euro e dos criptoativos. Em P5
 o programa de avaliação aplicou o critério aos 799 dias corridos onde o texto do protocolo dizia as 551 datas de teste
@@ -204,7 +201,7 @@ da Parte I; as duas leituras satisfazem o critério e a diferença está registr
 |---|---|---|---|
 | Séries | 10 | 37 | 9 |
 | Fator *w*, mediana dentro de cada série, janela móvel | 5.91 | 12.89 | 1.49 |
-| Fator *w*, média dentro de cada série, corte único 70/30 | 1.34 | 3.88 | 1.01 |
+| Fator *w*, média dentro de cada série nos dias acima do mínimo de treino, corte único 70/30 | 1.34 | 3.88 | 1.01 |
 | Dias excluídos pela regra, valor normalizado até 0.01 (%) | 4.08 | 4.04 | 2.07 |
 | Passeio aleatório: MAPE em preço (%) | 0.70 | 0.39 | 3.83 |
 | Passeio aleatório: MAPE normalizado (%) | 8.03 | 8.05 | 6.88 |
@@ -214,10 +211,10 @@ da Parte I; as duas leituras satisfazem o critério e a diferença está registr
 | LSTM de nível: razão ρ | 11.12 | 21.19 | 1.80 |
 | LSTM de nível: ganho *S* | -0.72 | -0.70 | -1.26 |
 
-Sem modelo algum, a unidade normalizada faz dos criptoativos a classe de menor erro, quando em preço o erro deles é de
+Só com o passeio aleatório, a unidade normalizada faz dos criptoativos a classe de menor erro, quando em preço o erro deles é de
 cinco a dez vezes o do câmbio. Nos oito previsores, 7357 das 12320 comparações entre duas séries são ordenadas pela
-unidade normalizada de modo oposto ao preço: 944 dos 1540 pares com o passeio aleatório e 859 com a LSTM de nível. A regra que exclui os dias com valor normalizado de até 0.01 retira uma mediana de 3.7% dos dias (no máximo 19.1%), e 51 das 56 séries têm ao menos
-um dia assim. Contando todos os dias em que o preço difere do mínimo da janela, as mesmas comparações dão 785 dos 1540 pares com o passeio aleatório, 749 com a LSTM de nível e 6265 das 12320: 51.0% dos pares com o passeio aleatório, 48.6% com a LSTM de nível e 50.9% de todas as comparações, contra 61%, 56% e 60% pela regra do protocolo: a inversão continua uma maioria magra no agregado e cai abaixo da metade para a LSTM de nível (a página 36 do artigo imprime outros valores para essa conferência; veja `ERRATA.md`).
+unidade normalizada de modo oposto ao preço: 944 dos 1540 pares com o passeio aleatório e 859 com a LSTM de nível. A regra que exclui os dias com valor normalizado de até 0.01 retira uma mediana de 3.7% dos dias (cerca de 19.1% na série com mais), e 51 das 56 séries têm ao menos
+um dia assim. Contando todos os dias em que o preço difere do mínimo da janela, as mesmas comparações dão 785 dos 1540 pares com o passeio aleatório, 749 com a LSTM de nível e 6265 das 12320: 51.0% dos pares com o passeio aleatório, 48.6% com a LSTM de nível e 50.9% de todas as comparações, contra 61%, 56% e 60% pela regra do protocolo: a inversão continua uma maioria magra no agregado e cai abaixo da metade para a LSTM de nível.
 
 **Os sete previsores contra o passeio aleatório** (teste principal depois da correção de Holm sobre as 56 séries;
 "contra" quando a perda média do previsor é a maior).
@@ -248,7 +245,7 @@ nenhuma das 392 decisões do teste sem correção.
 | Na Parte II, em 56 séries e sob critérios escritos antes de rodar, a LSTM de nível não ganha do passeio aleatório em nenhuma série, e o fator pelo qual a unidade normalizada multiplica o erro percentual pode ser calculado só com preços | Que a LSTM de nível seja o melhor que essa arquitetura consegue: ela roda com os hiperparâmetros originais, sem ajuste; o que se afirma é o desempenho histórico destas previsões nestes períodos |
 | O protocolo da Parte II foi congelado por hash e ancorado por carimbo externo de data; o registro da execução (`part2/parte-ii/saida/execucao.jsonl.gz`) anota o lançamento da execução depois dele, pelo próprio relógio | Que a Parte II seja um pré-registro em registro público: é um protocolo datado por hash, escrito depois de o autor ver os preços e antes de qualquer previsão, segundo o registro do autor. Os carimbos mostram que o protocolo existia até o bloco de ancoragem; não datam o lançamento da execução nem excluem previsões anteriores, e a ordem dos elos seguintes (código, previsões, resultados) vem do registro do autor |
 | C1, C2 e P6 são conferências e uma medida, não previsões | Que as séries tenham sido escolhidas às cegas: a regra de admissão (comprimento mínimo, tamanho da janela, limiares) foi fixada depois de ver o fator da unidade calculado só com preços |
-| Todo número citado nesta página é carregado pelos artefatos congelados; com os dados e as previsões privados, `scripts/derive_results.py` rederiva os resultados da Parte I; `part2/parte-ii/numeros_texto.py` reescreve os números da Parte II a partir das tabelas de resultados distribuídas; as cifras do estudo original são constantes do código, e os limites históricos são calculados por `scripts/historical_bound.py` a partir das previsões arquivadas e guardados em `data/historical_bound.json`; numa cópia limpa todos são carregados dos resultados congelados | Que isto seja recomendação de investimento, ou que os custos aqui (lineares, 10 a 25 bps) sejam os de qualquer mercado real |
+| Todo número citado nesta página é carregado pelos artefatos congelados; com os dados e as previsões privados, `scripts/derive_results.py` rederiva a maior parte dos resultados da Parte I; `part2/parte-ii/numeros_texto.py` reescreve os agregados da Parte II do artigo a partir das tabelas de resultados distribuídas e do registro da P5, e `tests/test_errata_numbers.py` calcula as contagens com todos os dias; as cifras do estudo original são constantes do código, e os limites históricos são calculados por `scripts/historical_bound.py` a partir das previsões arquivadas e guardados em `data/historical_bound.json`; numa cópia limpa todos são carregados dos resultados congelados | Que isto seja recomendação de investimento, ou que os custos aqui (lineares, 10 a 25 bps) sejam os de qualquer mercado real |
 
 **Congelado, não rederivável por terceiros.** As duas séries: os arquivos de preço do BTC e da MSFT são dados do provedor e
 não estão neste repositório (BTC: os termos da CoinMarketCap proíbem a redistribuição, e o rótulo CC0 da listagem do Kaggle não
@@ -365,3 +362,7 @@ A marca do laboratório (`assets/brand/lab-lockup-*.png`) não é coberta por ne
   https://doi.org/10.1111/j.1468-0262.2006.00718.x
 - Makridakis, S. et al. (2025). The M6 forecasting competition: bridging the gap between forecasting and investment
   decisions. *International Journal of Forecasting*, 41(4), 1315-1354. https://doi.org/10.1016/j.ijforecast.2024.11.002
+
+## Nota de correção
+
+2026-12-22. A página 36 do artigo imprime 945, 858 e 7363 na conferência que conta todos os dias; as contagens certas são 785, 749 e 6265. As conclusões se mantêm, com maioria menor. Veja [`ERRATA.md`](ERRATA.md).
