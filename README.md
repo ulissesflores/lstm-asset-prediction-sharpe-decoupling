@@ -33,17 +33,17 @@
 > [!IMPORTANT]
 > An LSTM that forecast the daily price of Bitcoin and Microsoft was re-executed and measured in price units against a
 > rule that repeats yesterday's price, the random walk. The network loses in both: on Bitcoin its MAPE is 10.51% against
-> 3.31%. After costs its trading strategy loses money in both assets. The original case study, by the same author, had
+> 3.31%. After costs the long-short strategy built on it loses money in both assets. The original case study, by the same author, had
 > measured errors on normalized values, not on prices.
 >
-> Part II repeats the test on other data, under a protocol fixed before execution: the network loses to the random walk in
+> Part II repeats the test on other data, under a protocol fixed, by the author's record, before execution: the network loses to the random walk in
 > all 56 exchange-rate and crypto-asset series, and none of the other forecasters beats it significantly in the main test.
 
 ## The paper
 
 The paper behind this repository (Portuguese, with an English abstract) is distributed in [`docs/paper/`](docs/paper/) (PDF and DOCX), with the DOI of its own record: https://doi.org/10.5281/zenodo.25532922.
 Every number of two or more digits quoted on this page, except a few declared constants (for example page 36 and the year 2006) and some textual categories that the extraction skips (checked as a set, not row by row), is listed, with the artifact expression that computes it, in [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) and [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py),
-which check them against the frozen artifacts; `python verify_paper_numbers.py --paper PATH` searches the Markdown of the article, which is not distributed, for the listed table numbers, without checking sign or context. The figures carry Portuguese labels, as in the paper.
+which check them against the frozen artifacts (checks that need the undistributed data are skipped); `python verify_paper_numbers.py --paper PATH` searches the Markdown of the article, which is not distributed, for the listed table numbers, without checking sign or context. The figures carry Portuguese labels, as in the paper.
 
 | Edition | Status |
 |---|---|
@@ -140,7 +140,7 @@ in every combination of loss (squared or percentage) and asset: z of at least 2.
 In the normalized unit BTC has the lower MAPE in 16 of 20 seeds (paired t-test, p = 0.007), the ordering the original
 study found counter-intuitive. In price units BTC is lower in 9 of 20 seeds (p = 0.26, no detectable difference in this sample), so the ordering
 reverses in 7 of those 16 seeds, as at seed 42. The original study's predictions were not preserved, but its archived normalized MAPEs bound its price MAPE (additional
-analysis, `scripts/historical_bound.py`): within 9.8% to 10.3% for BTC and within 11.9% to 14.5% for MSFT, if the original run used
+analysis, `scripts/historical_bound.py`): between 9.8% and 10.3% for BTC and between 11.9% and 14.5% for MSFT, if the original run used
 the same test prices and scaler minimum. BTC stays below MSFT in price, so the unit does not explain the ordering the original
 study read.
 
@@ -215,7 +215,7 @@ With the random walk alone, the normalized unit makes crypto-assets the class of
 five to ten times that of the exchange rates. Across the eight forecasters, 7357 of the 12320 comparisons between two
 series are ordered by the normalized unit opposite to price: 944 of the 1540 pairs with the random walk and 859 with
 the level LSTM. The rule that excludes days with a normalized value of at most 0.01 removes a median of 3.7% of the days (about 19.1% in the series with most), and 51 of the 56
-series have at least one such day. Counting every day on which the price differs from the window minimum, the same comparisons give 785 of the 1540 pairs with the random walk, 749 with the level LSTM and 6265 of the 12320: 51.0% of the pairs with the random walk, 48.6% with the level LSTM and 50.9% of all comparisons, against 61%, 56% and 60% under the protocol's rule: the reversal stays a bare majority in aggregate and falls below half for the level LSTM .
+series have at least one such day. Counting every day on which the price differs from the window minimum, the same comparisons give 785 of the 1540 pairs with the random walk, 749 with the level LSTM and 6265 of the 12320: 51.0% of the pairs with the random walk, 48.6% with the level LSTM and 50.9% of all comparisons, against 61%, 56% and 60% under the protocol's rule: the reversal stays a bare majority in aggregate and falls below half for the level LSTM.
 
 **The seven forecasters against the random walk** (main test after Holm correction over the 56 series; "against" when
 the forecaster's mean loss is the larger one).
@@ -247,7 +247,7 @@ changes none of the 392 decisions of the uncorrected test.
 | In Part II, on 56 series and under criteria written before running, the level LSTM does not beat the random walk in any series, and the factor by which the normalized unit multiplies the percentage error can be computed from prices alone | That the level LSTM is the best this architecture can do: it runs with the original hyperparameters, untuned; what is stated is the historical performance of these forecasts in these periods |
 | The protocol of Part II was frozen by hash and anchored by an external timestamp; the execution log (`part2/parte-ii/saida/execucao.jsonl.gz`) records the launch of the execution after it, by its own clock | That Part II is a pre-registration in a public registry: it is a protocol dated by hash, written after the author had seen the prices and, on the author's record, before any forecast. The timestamps show that the protocol existed by the anchor block; they do not date the launch of the execution or rule out earlier forecasts, and the order of the later links (code, forecasts, results) rests on the author's record |
 | C1, C2 and P6 are checks and a measurement, not predictions | That the series were chosen blind: the admission rule (minimum length, window size, thresholds) was fixed after seeing the unit factor computed from prices alone |
-| Every number quoted on this page is carried by the frozen artifacts; with the private data and predictions, `scripts/derive_results.py` re-derives the Part I results; `part2/parte-ii/numeros_texto.py` rewrites the Part II aggregates of the article from the distributed result tables and the P5 log, and `tests/test_errata_numbers.py` computes the counts over every day; the original study's figures are constants of the code, and the historical bounds are computed by `scripts/historical_bound.py` from the archived predictions and stored in `data/historical_bound.json`; in a clean copy all of them are carried from the frozen results | That this is a trading recommendation, or that costs here (linear, 10 to 25 bps) are those of any real venue |
+| Every number quoted on this page is carried by the frozen artifacts; with the private data and predictions, `scripts/derive_results.py` re-derives most Part I results; `part2/parte-ii/numeros_texto.py` rewrites the Part II aggregates of the article from the distributed result tables and the P5 log, and `tests/test_errata_numbers.py` computes the counts over every day; the original study's figures are constants of the code, and the historical bounds are computed by `scripts/historical_bound.py` from the archived predictions and stored in `data/historical_bound.json`; in a clean copy all of them are carried from the frozen results | That this is a trading recommendation, or that costs here (linear, 10 to 25 bps) are those of any real venue |
 
 **Frozen, not re-derivable by third parties.** Both series: the BTC and MSFT price files are provider data and are not in
 this repository (BTC: CoinMarketCap terms forbid redistribution, and the CC0 label of the Kaggle listing does not cure

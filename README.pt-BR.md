@@ -33,17 +33,17 @@
 > [!IMPORTANT]
 > Uma LSTM que previu o preço diário do Bitcoin e da Microsoft foi reexecutada e medida em unidades de preço contra uma
 > regra que repete o preço de ontem, o passeio aleatório. A rede perde nos dois: no Bitcoin o MAPE dela é 10.51% contra
-> 3.31%. Depois dos custos, a estratégia dela perde dinheiro nos dois ativos. O estudo de caso original, do mesmo autor,
+> 3.31%. Depois dos custos, a estratégia long-short baseada nela perde dinheiro nos dois ativos. O estudo de caso original, do mesmo autor,
 > tinha medido os erros em valores normalizados, não em preços.
 >
-> A Parte II repete o teste em outros dados, sob um protocolo fixado antes da execução: a rede perde para o passeio
+> A Parte II repete o teste em outros dados, sob um protocolo fixado, pelo registro do autor, antes da execução: a rede perde para o passeio
 > aleatório nas 56 séries de câmbio e de criptoativos, e nenhum dos outros previsores o supera de forma significativa no
 > teste principal.
 
 ## O artigo
 
 O artigo por trás deste repositório (em português, com resumo em inglês) é distribuído em [`docs/paper/`](docs/paper/) (PDF e DOCX), com o DOI do seu próprio registro: https://doi.org/10.5281/zenodo.25532922. Todo número
-de dois ou mais dígitos citado nesta página (exceto algumas constantes declaradas, como a página 36 e o ano 2006, e certas categorias textuais que a extração ignora; conferido como conjunto, não linha a linha) está listado, com a expressão do artefato que o calcula, em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que os conferem contra os artefatos congelados; `python verify_paper_numbers.py --paper CAMINHO` procura no Markdown do artigo, que não é distribuído, os números de tabela listados, sem conferir sinal nem contexto. As figuras têm rótulos em português, como no artigo.
+de dois ou mais dígitos citado nesta página (exceto algumas constantes declaradas, como a página 36 e o ano 2006, e certas categorias textuais que a extração ignora; conferido como conjunto, não linha a linha) está listado, com a expressão do artefato que o calcula, em [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) e [`tests/test_paper_numbers_part2.py`](tests/test_paper_numbers_part2.py), que os conferem contra os artefatos congelados (as conferências que exigem os dados não distribuídos são puladas); `python verify_paper_numbers.py --paper CAMINHO` procura no Markdown do artigo, que não é distribuído, os números de tabela listados, sem conferir sinal nem contexto. As figuras têm rótulos em português, como no artigo.
 
 | Edição | Situação |
 |---|---|
@@ -214,7 +214,7 @@ da Parte I; as duas leituras satisfazem o critério e a diferença está registr
 Só com o passeio aleatório, a unidade normalizada faz dos criptoativos a classe de menor erro, quando em preço o erro deles é de
 cinco a dez vezes o do câmbio. Nos oito previsores, 7357 das 12320 comparações entre duas séries são ordenadas pela
 unidade normalizada de modo oposto ao preço: 944 dos 1540 pares com o passeio aleatório e 859 com a LSTM de nível. A regra que exclui os dias com valor normalizado de até 0.01 retira uma mediana de 3.7% dos dias (cerca de 19.1% na série com mais), e 51 das 56 séries têm ao menos
-um dia assim. Contando todos os dias em que o preço difere do mínimo da janela, as mesmas comparações dão 785 dos 1540 pares com o passeio aleatório, 749 com a LSTM de nível e 6265 das 12320: 51.0% dos pares com o passeio aleatório, 48.6% com a LSTM de nível e 50.9% de todas as comparações, contra 61%, 56% e 60% pela regra do protocolo: a inversão continua uma maioria magra no agregado e cai abaixo da metade para a LSTM de nível .
+um dia assim. Contando todos os dias em que o preço difere do mínimo da janela, as mesmas comparações dão 785 dos 1540 pares com o passeio aleatório, 749 com a LSTM de nível e 6265 das 12320: 51.0% dos pares com o passeio aleatório, 48.6% com a LSTM de nível e 50.9% de todas as comparações, contra 61%, 56% e 60% pela regra do protocolo: a inversão continua uma maioria magra no agregado e cai abaixo da metade para a LSTM de nível.
 
 **Os sete previsores contra o passeio aleatório** (teste principal depois da correção de Holm sobre as 56 séries;
 "contra" quando a perda média do previsor é a maior).
@@ -245,7 +245,7 @@ nenhuma das 392 decisões do teste sem correção.
 | Na Parte II, em 56 séries e sob critérios escritos antes de rodar, a LSTM de nível não ganha do passeio aleatório em nenhuma série, e o fator pelo qual a unidade normalizada multiplica o erro percentual pode ser calculado só com preços | Que a LSTM de nível seja o melhor que essa arquitetura consegue: ela roda com os hiperparâmetros originais, sem ajuste; o que se afirma é o desempenho histórico destas previsões nestes períodos |
 | O protocolo da Parte II foi congelado por hash e ancorado por carimbo externo de data; o registro da execução (`part2/parte-ii/saida/execucao.jsonl.gz`) anota o lançamento da execução depois dele, pelo próprio relógio | Que a Parte II seja um pré-registro em registro público: é um protocolo datado por hash, escrito depois de o autor ver os preços e antes de qualquer previsão, segundo o registro do autor. Os carimbos mostram que o protocolo existia até o bloco de ancoragem; não datam o lançamento da execução nem excluem previsões anteriores, e a ordem dos elos seguintes (código, previsões, resultados) vem do registro do autor |
 | C1, C2 e P6 são conferências e uma medida, não previsões | Que as séries tenham sido escolhidas às cegas: a regra de admissão (comprimento mínimo, tamanho da janela, limiares) foi fixada depois de ver o fator da unidade calculado só com preços |
-| Todo número citado nesta página é carregado pelos artefatos congelados; com os dados e as previsões privados, `scripts/derive_results.py` rederiva os resultados da Parte I; `part2/parte-ii/numeros_texto.py` reescreve os agregados da Parte II do artigo a partir das tabelas de resultados distribuídas e do registro da P5, e `tests/test_errata_numbers.py` calcula as contagens com todos os dias; as cifras do estudo original são constantes do código, e os limites históricos são calculados por `scripts/historical_bound.py` a partir das previsões arquivadas e guardados em `data/historical_bound.json`; numa cópia limpa todos são carregados dos resultados congelados | Que isto seja recomendação de investimento, ou que os custos aqui (lineares, 10 a 25 bps) sejam os de qualquer mercado real |
+| Todo número citado nesta página é carregado pelos artefatos congelados; com os dados e as previsões privados, `scripts/derive_results.py` rederiva a maior parte dos resultados da Parte I; `part2/parte-ii/numeros_texto.py` reescreve os agregados da Parte II do artigo a partir das tabelas de resultados distribuídas e do registro da P5, e `tests/test_errata_numbers.py` calcula as contagens com todos os dias; as cifras do estudo original são constantes do código, e os limites históricos são calculados por `scripts/historical_bound.py` a partir das previsões arquivadas e guardados em `data/historical_bound.json`; numa cópia limpa todos são carregados dos resultados congelados | Que isto seja recomendação de investimento, ou que os custos aqui (lineares, 10 a 25 bps) sejam os de qualquer mercado real |
 
 **Congelado, não rederivável por terceiros.** As duas séries: os arquivos de preço do BTC e da MSFT são dados do provedor e
 não estão neste repositório (BTC: os termos da CoinMarketCap proíbem a redistribuição, e o rótulo CC0 da listagem do Kaggle não
