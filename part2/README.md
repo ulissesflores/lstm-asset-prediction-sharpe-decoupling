@@ -60,7 +60,9 @@ With the data obtained and placed as `dados-parte-ii/` expects, `parte-ii/lancar
 `python parte-ii/numeros_texto.py` rebuilds the aggregates from the tables and the P5 log in this folder without
 any price data. After re-running `avaliar.py`, rerun `p5_datas_parte_i.py` first (it needs `data/btc_usd.csv` and
 the forecast files), then `numeros_texto.py`; otherwise new tables meet the historical P5 log.
-Python 3.11 and the versions in `parte-ii/requirements-parte-ii.txt`.
+Python 3.11. `parte-ii/requirements-parte-ii.txt` is the frozen record of the versions of the original run; five of them have
+public advisories, so it is kept as a record. For a new run install `requirements-rerun.txt`, which raises those five: in the disposable copy, copy it
+over `parte-ii/requirements-parte-ii.txt`, the file that `lancar2.sh` reads. The forecasts were not re-run with it.
 
 Getting the data (do this in a disposable copy of the package, never in the historical folder; the routines
 read the package root through the link `part2/repo`, which `cp -R` keeps; paths below are relative to `part2/`):

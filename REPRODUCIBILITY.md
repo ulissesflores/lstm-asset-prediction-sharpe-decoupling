@@ -145,7 +145,7 @@ What a third party cannot redo without obtaining the data is in the table below.
 placed as `part2/dados-parte-ii/` expects (see [`part2/README.md`](part2/README.md)),
 `part2/parte-ii/lancar2.sh` runs the forecasts (about 128,000 network fits; hours of processor
 time) and `part2/parte-ii/avaliar.py` rebuilds the tables, in the environment of
-`part2/parte-ii/requirements-parte-ii.txt` (Python 3.11). Network training is not bit-exact across
+`part2/requirements-rerun.txt` (Python 3.11; `part2/parte-ii/requirements-parte-ii.txt` is the frozen record of the versions of the original run). Network training is not bit-exact across
 hardware, so a re-run is compared with the frozen tables as a replication, not byte for byte.
 
 ## What cannot be re-run
